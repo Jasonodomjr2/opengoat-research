@@ -1,0 +1,67 @@
+import Std
+/-! Explicit obstructions for cycle attachments in the radius-four proof.
+A four-cycle may have chords. An eight-vertex path must have no chords.
+Masks have bit i set precisely when the vertex is adjacent to cycle vertex i. -/
+namespace WOW133.Cycles
+set_option maxRecDepth 100000
+set_option maxHeartbeats 10000000
+
+inductive Case where
+  | one (a : Nat)
+  | two (a b : Nat) (linked : Bool)
+  | hex (a b : Nat)
+deriving Repr
+
+def bins : List (List Nat) :=
+  [[144,145,152,153],[34,38,98,102,132,196],[72,76,200,204],[17,66,140],
+   [19,36,49,136],[33,35,68,70,100],[18,137],[9,25,50,51]]
+
+def hexTypes : List Nat :=
+  ((List.range 6).map (fun i => 2^i)) ++
+  ((List.range 6).map (fun i => 2^i + 2^((i+1)%6)))
+
+def oneKeys (h : Nat) : List Case :=
+  (((List.range 16).map (fun i => h*16+i)).filter
+    (fun m => m != 0 && !(bins.flatten.contains m))).map Case.one
+
+def twoKeys (i : Nat) : List Case := Id.run do
+  let mut out := []
+  for a in bins[i]! do
+    for b in bins[i]! do
+      if a ≤ b then out := out ++ [.two a b false, .two a b true]
+  return out
+
+def hexKeys (i : Nat) : List Case :=
+  let a := hexTypes[i]!
+  (hexTypes.filter (fun b => a != b || !((List.range 6).any (fun j => a == 2^j)))).map (.hex a)
+
+def inCycle (n i j : Nat) : Bool := (i+1)%n == j || (j+1)%n == i
+
+def edgeAux (n a b : Nat) (hasY linked leaves : Bool) (i j : Nat) : Bool :=
+  if i == j then false
+  else if j < n then inCycle n i j
+  else if i < n then
+    if j == n then a.testBit i
+    else if j == n+1 then hasY && b.testBit i
+    else leaves && j == n+2+i && a != 2^i && b != 2^i
+  else i == n && j == n+1 && linked
+
+def edge (k : Case) (u v : Nat) : Bool :=
+  let i := min u v
+  let j := max u v
+  match k with
+  | .one a => edgeAux 8 a 0 false false false i j
+  | .two a b link => edgeAux 8 a b true link false i j
+  | .hex a b => edgeAux 6 a b true true true i j
+
+def witness (k : Case) (w : List Nat) : Bool := Id.run do
+  let size := match k with | .one _ => 9 | .two .. => 10 | .hex .. => 14
+  if !(decide w.Nodup) || !(w.all (fun v => v < size)) then return false
+  if w.length == 4 then
+    return (List.range 4).all (fun i => edge k w[i]! w[(i+1)%4]!)
+  if w.length != 8 then return false
+  return (List.range 8).all (fun i => (List.range 8).all
+    (fun j => i >= j || edge k w[i]! w[j]! == (j == i+1)))
+
+def valid (keys : List Case) (proofs : List (List Nat)) : Bool :=
+  keys.length == proofs.length && (keys.zip proofs).all (fun (k,w) => witness k w)

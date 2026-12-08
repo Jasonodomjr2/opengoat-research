@@ -1,0 +1,4 @@
+'WOW133.first_gap' depends on axioms: [propext, Quot.sound]
+'WOW133.successive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WOW133.packing' depends on axioms: [propext, Quot.sound]
+'WOW133.radius_conclusion' depends on axioms: [propext, Quot.sound]
