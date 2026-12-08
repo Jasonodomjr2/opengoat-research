@@ -1,0 +1,13 @@
+Dense families by best two-triple dictionary cost: [(4, 810), (5, 26520), (6, 127530), (7, 48450), (8, 180)]
+Replayed dense-family circuits: 203490
+Dense1 30 gates
+Dense2 29 gates
+Dense3 31 gates
+Dense4 31 gates
+FiveDistinct 23 gates
+InnerProduct 29 gates
+FullProfiles 29 gates
+At most five profiles: 2211341907705856
+At most six profiles: 139874984149647616
+Additional labeled tables: 137663642241941760
+3000 additional seeded cases replayed on all 64 cells.
