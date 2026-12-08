@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+replaying CompactColoring
+replaying ColoringLanguage
+replaying CompactReduction
+'OpenGoat.CompactColoring.verifier_in_polytime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.positive_verifier_in_polytime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.mask_verifier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.canonical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.encoded_language' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.serialize_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.graph_NPComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.positive_NPComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenGoat.CompactColoring.graph_in_P_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 76 graphs, 16933 individual certificates, 7 rejection cases
+PASS 10 declaration axiom audits
