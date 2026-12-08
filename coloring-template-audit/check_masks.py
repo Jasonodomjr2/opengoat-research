@@ -86,5 +86,16 @@ def main():
         if image is not None:
             assert all(tuple(sorted((image[u], image[v]))) in es for u, v in edges)
         print(f"mask {mask}: 57-rule={values[0]}, 54-rule={values[1]}, proper labeled three-colorings={count}")
+    # A larger odd-cycle base separates the fixed obstruction from the family repair.
+    cycle = 7
+    larger = {tuple(sorted(edge)) for i in range(cycle) for edge in
+              [(i, (i+1) % cycle), (i, cycle+(i+1) % cycle),
+               (i, cycle+(i-1) % cycle), (cycle+i, 2*cycle)]}
+    m = graph_mask(larger)
+    assert m == 40247916536788695278054951404069
+    assert find_image(15, m) is None
+    assert not any({(a,b), (a,c), (b,c)} <= larger for a,b,c in itertools.combinations(range(15),3))
+    print(f"mask {m}: no Grötzsch map; Mycielski base is a seven-cycle")
+
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
-# Two OpenGoat coloring rules miss every triangle-free graph
+# Two OpenGoat coloring algorithms accept every nonempty triangle-free graph
 
 The 57-rule ordered one-pin template in L-lib-7447 has a checked result on **every graph through six vertices**. Its known seven-vertex false positive is the Moser spindle. The 54-rule template in L-lib-7483 rejects that spindle. These are two specific executable rule lists, both with all-size guarantees that they accept every three-colorable graph. I selected the 57-rule list for its exhaustive range and the 54-rule list for its demonstrated ability to correct that failure. The archive also has other heuristics, tests on particular graph classes, and a separate family of pebble algorithms.
 
@@ -21,6 +21,8 @@ The first graph is the classical Grötzsch graph. Start from the cycle 0–1–2
 
 - **Recognize a family.** `mycielski_compact_iff` proves that the Mycielski construction on any base edge list with endpoints 0 ≤ u < v < n is three-colorable exactly when its base is bipartite. The construction is the same originals–shadows–apex pattern used above. Given the base, an ordinary two-color test resolves the whole family. For the negative example the base is a five-cycle. In any proposed three-coloring, recolor each original vertex that has the apex color using its shadow's color. This would two-color the five-cycle.
 - **Reject a certified obstruction inside any graph.** `obstruction` checks 11 vertex bounds and the 20 required edges of an offered image of the Grötzsch graph. A proper coloring of the target would pull back along this map. `repaired` uses that check ahead of both original filters. `preserves_colorable` proves it accepts every colorable input for every offered map. `strict_repair` verifies that the identity map already distinguishes this pair. The included `find_obstruction.py` searches for this map on any input by assigning the 11 pattern vertices in turn and checking edges as soon as both images are known. It allows repeated images for nonadjacent vertices. If the search finds no map, the two filters can still give a false positive.
+
+The next test is the 15-vertex Mycielski graph of a seven-cycle, mask `40247916536788695278054951404069`. The family theorem settles it immediately: a seven-cycle cannot be two-colored. Both original templates accept it by triangle-freeness, and the exhaustive Python map search finds no image of the 11-vertex Grötzsch graph in it. This gives agents a test that distinguishes the two repairs. The map-search result for this third graph was checked in Python.
 
 ## Walk tests
 
