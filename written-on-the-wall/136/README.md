@@ -2,6 +2,8 @@
 
 **Mathematical proof by Ermelinda DeLaViña.** This project checks the graph inequality in her October 28, 2026 manuscript *An induced path bound in terms of girth and the degrees on radial circles*. It is an independent Lean 4 formalization prepared by Codex at Jason Odom’s direction. DeLaViña describes the contributions to her original manuscript in its acknowledgments. [Manuscript](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowii-136.pdf) · [Written on the Wall II](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
 
+A [separate one-page proof and Lean verification](short-proof/) gives a shorter argument for DeLaViña’s theorem.
+
 ## The result
 
 For every finite, simple, connected graph containing a cycle, let $g$ be the length of a shortest cycle. Take every center of the graph, collect the vertices at distance equal to the radius from that center, and let $D$ be the largest **ambient graph degree** among all vertices collected. Then the number of vertices in a longest induced path is at least $(g+1)/D$.
@@ -16,7 +18,7 @@ The Lean theorem uses mathlib’s `SimpleGraph.girth`, `SimpleGraph.dist`, `Simp
 | `WOW136.leafCircle` | Theorem 3. If the chosen center’s entire radial circle consists of leaves, the graph contains an induced path on $g+1$ vertices |
 | `WOW136.corollary5` | Under the same leaf assumption, if $g=2r-1$, the graph contains an induced path on $2r$ vertices |
 
-The public statements and the conversions between indexed vertex sequences, mathlib walks, and induced graph embeddings are in [Statement.lean](WOW136/Statement.lean).
+The public statements and the conversions between indexed vertex sequences, mathlib walks, and induced graph embeddings are in [Statement.lean](WOW136/Statement.lean) and the [shared mathlib interface](WOW136/Interface.lean).
 
 ## How the verification follows the paper
 
