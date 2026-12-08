@@ -15,9 +15,9 @@ theorem Ring.halfDist {g : Nat} (C : G.Ring g) (D : G.Metric) (i j : Nat) :
 
 /-- Distance argument underlying (1) and (2) of Lemma 6. It only needs every
 vertex to be on the cycle or within one edge of it. Even girth is included. -/
-theorem Ring.cover {g r : Nat} (C : G.Ring g) (D : G.Metric) {c : V} (hc : Center D c r)
+theorem Ring.antipodalMarks {g r : Nat} (C : G.Ring g) (D : G.Metric) {c : V} (hc : Center D c r)
     (dom : ∀ x,C.Dominated x) (large : g/2<r) (j : Nat) :
-    C.Attached j ∨ C.Attached (j+1) := by
+    C.Attached j ∨ (g % 2 = 1 ∧ C.Attached (j+1)) := by
   let k := g/2
   let u := j+(g-k)
   obtain ⟨x,far⟩ := hc.minimal (C.p u)
@@ -47,7 +47,14 @@ theorem Ring.cover {g r : Nat} (C : G.Ring g) (D : G.Metric) {c : V} (hc : Cente
     · rw [ab,show u+k=j+g by dsimp [u,k]; omega,C.period] at eq
       exact Or.inl ⟨x,out,eq ▸ edge⟩
     · rw [ab,show u+(k+1)=(j+1)+g by dsimp [u,k]; omega,C.period] at eq
-      exact Or.inr ⟨x,out,eq ▸ edge⟩
+      exact Or.inr ⟨by dsimp [k] at *; omega, x, out, eq ▸ edge⟩
+
+/-- Every consecutive pair has a mark. At even girth the first alternative in
+`antipodalMarks` is forced for every index. -/
+theorem Ring.cover {g r : Nat} (C : G.Ring g) (D : G.Metric) {c : V} (hc : Center D c r)
+    (dom : ∀ x,C.Dominated x) (large : g/2<r) (j : Nat) :
+    C.Attached j ∨ C.Attached (j+1) :=
+  (C.antipodalMarks D hc dom large j).imp_right And.right
 
 /-- A direct version of the final cycle argument. For g ≥ 6, an extra edge
 between the two attachments would produce a 5-cycle shorter than g. For g = 5

@@ -72,14 +72,10 @@ predicate on natural indices, it gives two supported vertices two steps apart. -
 theorem two_apart (S : Nat → Prop) (cover : ∀ i, S i ∨ S (i+1)) :
     ∃ i, S i ∧ S (i+2) := by
   classical
-  apply Classical.byContradiction
-  intro hn
-  have h (a : Nat) (ha : S a) : ¬ S (a+2) := fun hb => hn ⟨a,ha,hb⟩
-  obtain ⟨a, ha⟩ : ∃ a, S a := (cover 0).elim (fun x => ⟨0,x⟩) (fun x => ⟨1,x⟩)
-  have h2 := h a ha
-  have h1 := (cover (a+1)).resolve_right h2
-  have h3 := (cover (a+2)).resolve_left h2
-  exact h (a+1) h1 h3
+  by_cases allMarked : ∀ i, S (i + 1)
+  · exact ⟨1, allMarked 0, allMarked 2⟩
+  · obtain ⟨i, missing⟩ := Classical.not_forall.mp allMarked
+    exact ⟨i, (cover i).resolve_right missing, (cover (i + 1)).resolve_left missing⟩
 
 end Graph
 end WOW136

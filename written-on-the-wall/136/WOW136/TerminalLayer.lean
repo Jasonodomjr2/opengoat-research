@@ -64,39 +64,8 @@ cycle neighbors, but at most one neighbor can be its parent. -/
 theorem cycle_uses_extra {a b : V}
     (extra : ∀ {x y}, G.adj x y → ¬T.TreeEdge x y → SameEdge x y a b)
     {p : Nat→V} {n : Nat} (cy : G.Cycle p n) : Uses p n a b := by
-  have sz := cy.size
-  obtain ⟨i,hi,maximum⟩ := maxIndex (fun j => D.d (p j) c) (n-1)
-  let left := if i=0 then n-1 else i-1
-  let right := if i=n-1 then 0 else i+1
-  have hl : left<n := by dsimp [left];split <;> omega
-  have hr : right<n := by dsimp [right];split <;> omega
-  have lt_i : i<n := by omega
-  have lc : i=left+1 ∨ (left=n-1 ∧ i=0) := by dsimp [left];split <;> omega
-  have rc : right=i+1 ∨ (i=n-1 ∧ right=0) := by dsimp [right];split <;> omega
-  have le : G.adj (p left) (p i) := by
-    rcases lc with eq|⟨l,r⟩
-    · exact eq ▸ cy.next left (by omega)
-    · rw [l,r]; exact cy.close
-  have re : G.adj (p i) (p right) := by
-    rcases rc with eq|⟨l,r⟩
-    · exact eq ▸ cy.next i (by omega)
-    · rw [l,r]; exact cy.close
-  by_cases el : T.TreeEdge (p left) (p i)
-  · by_cases er : T.TreeEdge (p i) (p right)
-    · have ml := maximum left (by omega)
-      have mr := maximum right (by omega)
-      have parentL : T.parent (p i)=p left := by
-        rcases el with ⟨ne,eq⟩ | ⟨_,eq⟩
-        · have d := T.desc _ ne;rw [eq] at d;omega
-        · exact eq
-      have parentR : T.parent (p i)=p right := by
-        rcases er with ⟨_,eq⟩ | ⟨ne,eq⟩
-        · exact eq
-        · have d := T.desc _ ne;rw [eq] at d;omega
-      have bad := cy.distinct _ _ hl hr (parentL.symm.trans parentR)
-      dsimp [left,right] at bad; split at bad <;> split at bad <;> omega
-    · exact ⟨i,right,lt_i,hr,rc,extra re er⟩
-  · exact ⟨left,i,hl,lt_i,lc,extra le el⟩
+  obtain ⟨i,j,hi,hj,consecutive,edge,off⟩ := T.exists_offTree_cycle_edge cy
+  exact ⟨i,j,hi,hj,consecutive,extra edge off⟩
 
 theorem noTriangle {g : Nat} (hg : G.IsGirth g) (h : 3<g) {a b v : V}
     (ab : G.adj a b) (bv : G.adj b v) (va : G.adj v a) : False := by
