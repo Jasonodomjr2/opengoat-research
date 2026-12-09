@@ -1,31 +1,18 @@
-# Partial results on Written on the Wall II, Conjecture 133
+# Written on the Wall II, Conjecture 133
 
-**The full conjecture remains open.** This note proves three cases of Conjecture 133 from Ermelinda DeLaViña’s *Written on the Wall II* collection. For a finite connected simple graph on at least two vertices, let λ(v) be the largest number of mutually nonadjacent neighbors of vertex v, and let k be the average of λ(v) over all vertices, rounded down. The conjecture gives a lower bound on the number of vertices of a longest induced path.
+**Partial results.** For Ermelinda DeLaViña’s Graffiti.pc conjecture, the collected arguments establish every radius through density parameter **k = 5**. At **k = 6**, only radius **six** remains unresolved in general. Eleven vertices are guaranteed there. The conjecture asks for twelve, and the bipartite case has all twelve.
 
-The bound holds for every graph satisfying any one of these conditions:
+[Four-page research note (PDF)](Conjecture_133_Collected_Results.pdf) · [Read the note on GitHub](Results.md) · [Proof guide](Proof-Guide.md) · [Download proofs and generators (ZIP)](Conjecture_133_Collected_Proofs.zip)
 
-- The graph has at most **27 vertices**.
-- **k ≤ 4**, for graphs of any order.
-- The graph has **no cycle of length 4, 5, 6, or 7**. Triangles are allowed.
+For each vertex, take the maximum size of a set of mutually nonadjacent neighbors. Average those numbers and round down to get k. In a connected graph with no four-cycle, the target is an induced path on at least the radius plus k vertices.
 
-The first parameter pair left open by this note is **k = 5 and radius 3**. In this case, a graph without a four-cycle must contain an induced path on eight vertices for the conjecture to hold. The note gives further necessary conditions for a counterexample and credits the earlier results used in the proof.
+- **Density six.** Average neighborhood independence at least six forces ten vertices at any radius and eleven at radius at least five. Triangles and five-cycles are allowed. The latter theorem is checked from its graph hypotheses through its conclusion in Lean.
+- **Unbounded parameters.** Among other cases, the full bound holds for every bipartite four-cycle-free graph with k ≥ 6 that excludes a theta(2,4,4). This configuration consists of three internally disjoint paths with common endpoints and lengths 2, 4 and 4.
+- **A limit on local repairs.** A qualifying 127-vertex graph contains an eleven-vertex induced path from which any twelve-vertex induced path can retain at most seven vertices. That limit is exact. A different part of the graph contains an induced path on 27 vertices.
+- **Finite orders.** Combining the parameter results with an elementary layer count proves the conjecture for graphs on at most 41 vertices. The count is given in the research note.
 
-[Read the proof note (PDF)](Conjecture_133_Research_Note.pdf) · [Read the proof on GitHub](Proof.md) · [Original conjecture collection](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)
+The full conjecture remains open. The note identifies the results proved end to end in Lean, the small-parameter arguments that use written reductions and checked certificates, and the classical radius theorem used in the classification. The archive contains the detailed proofs, examples and verification instructions for eleven groups of results.
 
-## What Lean verifies
+Jason Odom · AI-assisted research with OpenAI Codex · December 8, 2026
 
-[CycleCases.lean](CycleCases.lean) checks 531 explicit forbidden configurations used in the radius-four argument. [Endpoint.lean](Endpoint.lean) verifies the cycle-length and endpoint-spacing lemmas and the final arithmetic. The proof note supplies the graph reductions, global counting arguments, and applications of published structure theorems. An end-to-end formalization of the partial theorem remains open.
-
-From this directory, run both files with Lean 4.24.0 and its standard library.
-
-```sh
-lean Endpoint.lean
-lean CycleCases.lean
-```
-
-The optional Python scripts use Python 3.10 or later and its standard library. The first regenerates the Lean witnesses. The second independently checks the required path in 25,184 labeled graph instances. The instance counts are in [graph-results.txt](graph-results.txt).
-
-```sh
-python3 make_certificate.py
-python3 check_graphs.py
-```
+[DeLaViña’s original conjecture](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=77) · [Formal statement](https://firsching.ch/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture133/) · [Earlier foundational note](Proof.md)
