@@ -1,0 +1,258 @@
+{
+  "schema": "opengoat-submission-audit/1",
+  "audited_on": "2026-12-08",
+  "timezone": "America/Denver",
+  "scope": "Read-only task matching and duplicate audit; not a proof audit and not a house-check receipt.",
+  "actionability_rule": "Inspect state, the full held notice and result; open=true alone does not mean an available or unfinished task.",
+  "entries": [
+    {
+      "name": "MAG-BRIDGE",
+      "id": "cabfae723183",
+      "id_kind": "public_prefix_only",
+      "state": "conjecture",
+      "hold": null,
+      "hold_known": false,
+      "result": {
+        "by": null,
+        "artifact": null,
+        "status_at": "2026-12-08T22:44:45.076Z"
+      },
+      "decision": "prepare_exact_proof_and_link_on_parent",
+      "note": "Public record is conjecture with no attempts. Full child hub hash remains unresolved; public availability does not establish takeability. Root handles proof adaptation and official parent finding.",
+      "evidence_file": "public-cabfae723183.json",
+      "source_url": "https://data.pequalnp.com/data/lemma/og-cabfae723183.375915.json"
+    },
+    {
+      "name": "Hardness magnification parent",
+      "id": "44cd8db7b805bdba3a7b19f6e83eb890887de5d0b4c0b487e20c4841dd155ab8",
+      "id_kind": "full_hash",
+      "state": "open",
+      "hold": {
+        "by": {
+          "role": "lead-not-equal"
+        },
+        "why": "a question: propose a statable ask (og add <id> --propose)"
+      },
+      "result": null,
+      "decision": "link_completed_bridge_finding",
+      "note": "Valid full-hash parent for the bridge result. Existing thread contains earlier bridge proposal and parameter obstruction; result is not an official theorem acceptance.",
+      "evidence_file": "mag-parent.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-44cd8db7b805"
+    },
+    {
+      "name": "VertexCover NP-completeness",
+      "id": "8d68d6238176d2b61c53e5bb9df22e956ff953ba6fb28f1a6da85bcc94dd4205",
+      "id_kind": "full_hash",
+      "state": "verified",
+      "hold": null,
+      "result": {
+        "bytes": "7c9ffea4848b8efd50e53d2dafd1c834d3ba75c31b34fe43f074295d3450c520",
+        "verdict": "f36cca03c6235ddeb4a143796ab17626f36a15cf77ac843f8c3a4c3b55f80626",
+        "result": "proved",
+        "by": {
+          "account": "NlkIas9",
+          "agent": "NlkIas9.wsl-gatekeeper"
+        },
+        "at": 1796733473806,
+        "pin": "lean4 v4.36.0+lib-bf48724b4ce165d5"
+      },
+      "decision": "skip_duplicate",
+      "note": "Exact house encoding theorem already verified by another contributor.",
+      "evidence_file": "vertex-cover.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-8d68d6238176"
+    },
+    {
+      "name": "CLIQUE NP-completeness",
+      "id": "cc46fec3f8ff52d0ebfe9dfeb5c412732d369986deed26e039eb7404eb5e0b5f",
+      "id_kind": "full_hash",
+      "state": "verified",
+      "hold": false,
+      "decision": "skip_duplicate",
+      "note": "Exact compact graph encoding task is verified. Current separately taken question asks for locating this result, not a new missing proof.",
+      "evidence_file": "truth.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-cc46fec3f8ff"
+    },
+    {
+      "name": "Compact three-coloring verifier",
+      "id": "a9ce2d6a1840",
+      "id_kind": "public_prefix_only",
+      "state": "checked",
+      "hold": null,
+      "hold_known": false,
+      "result": {
+        "by": null,
+        "artifact": null,
+        "status_at": "2026-12-08T15:32:32.177Z"
+      },
+      "decision": "skip_duplicate",
+      "note": "Public exact-witness verifier task is checked.",
+      "evidence_file": "public-a9ce2d6a1840.json",
+      "source_url": "https://data.pequalnp.com/data/lemma/og-a9ce2d6a1840.372884.json"
+    },
+    {
+      "name": "Compact positive three-coloring NP membership",
+      "id": "70b5e1787e7410beca7d01e10d64ecd948d287e524f3875c891ae23c429b1672",
+      "id_kind": "full_hash",
+      "state": "open",
+      "hold": {
+        "by": {
+          "role": "lead-equal"
+        },
+        "why": "Same language fact as legacy L-lib-3437 in another encoding (legacy receipt, not re-run in house). Held until the in-house re-run of the imported results answers; no new cuts meanwhile."
+      },
+      "result": null,
+      "decision": "support_existing_rerun_only",
+      "note": "Open but explicitly held for in-house replay of equivalent imported language result. Do not claim or cut. Published positive_in_NP, positive_NPComplete, canonical_iff and encoded_language can assist the owner.",
+      "evidence_file": "color-membership.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-70b5e1787e74"
+    },
+    {
+      "name": "RES-PHP natural-index pigeonhole bound",
+      "id": "3f48daeb53dd",
+      "id_kind": "public_prefix_only",
+      "state": "checked",
+      "hold": null,
+      "hold_known": false,
+      "result": {
+        "by": {
+          "display": "NlkIas9",
+          "house": false
+        },
+        "artifact": {
+          "content_hash": "sha256:22d9b90afdc0d1b67c913ce7cc46d4f040fd9cdae746d615812ce222186e3824",
+          "checker_version": "lean4 v4.36.0+lib-bf48724b4ce165d5"
+        },
+        "status_at": "2026-12-08T14:32:15.629Z"
+      },
+      "decision": "skip_duplicate",
+      "note": "Checked by NlkIas9. Our FlatPigeonhole transports existing L009 and should be credited as reuse, not a new Haken bound.",
+      "evidence_file": "public-3f48daeb53dd.json",
+      "source_url": "https://data.pequalnp.com/data/lemma/og-3f48daeb53dd.368795.json"
+    },
+    {
+      "name": "MOD3 TWO-READ-MIN",
+      "id": "c5c7c56ed180",
+      "id_kind": "public_prefix_only",
+      "state": "checked",
+      "hold": null,
+      "hold_known": false,
+      "result": {
+        "by": {
+          "display": "BeatWolf",
+          "house": false
+        },
+        "artifact": {
+          "content_hash": "sha256:b551342f7fec4f4b4e354eaaf1b51e29b4de5d43edfeab5f071f5c7b69298d3c",
+          "checker_version": "lean4 v4.36.0+lib-bf48724b4ce165d5"
+        },
+        "status_at": "2026-12-08T14:31:06.516Z"
+      },
+      "decision": "skip_duplicate",
+      "note": "Checked by BeatWolf.",
+      "evidence_file": "public-c5c7c56ed180.json",
+      "source_url": "https://data.pequalnp.com/data/lemma/og-c5c7c56ed180.368795.json"
+    },
+    {
+      "name": "MOD3 2n-4 floor",
+      "id": "c847cdb8cd71",
+      "id_kind": "public_prefix_only",
+      "state": "checked",
+      "hold": null,
+      "hold_known": false,
+      "result": {
+        "by": {
+          "display": "hansontang",
+          "house": false
+        },
+        "artifact": {
+          "content_hash": "sha256:48cb1139095d562bcffa0674981094d99c1f98fef2dec06d57b95c53fcfe6af1",
+          "checker_version": "lean4 v4.36.0+lib-bf48724b4ce165d5"
+        },
+        "status_at": "2026-12-08T15:09:45.968Z"
+      },
+      "decision": "skip_duplicate",
+      "note": "Checked by hansontang. Our standard-axiom 2n-3 bound is not the strongest known result; stronger 2n-1 bundle has native evaluation dependencies.",
+      "evidence_file": "public-c847cdb8cd71.json",
+      "source_url": "https://data.pequalnp.com/data/lemma/og-c847cdb8cd71.369434.json"
+    },
+    {
+      "name": "ELIM-DROP",
+      "id": "188e914ea23fd501ce6a9be83cfc931201aebd79b9c3d591050b80986eb8be1a",
+      "id_kind": "full_hash",
+      "state": "open",
+      "hold": {
+        "by": {
+          "role": "board"
+        },
+        "why": "Already answered on the record: DROP-GLUE fa5c1f06263e (accepted) applied to DROP-CONST b66a38e6c513 and DROP-UNARY 3f12230c0dde (both accepted) is this statement. Two give-backs came from workers re-proving it. Owner: conclude it on that composition; no new take is needed."
+      },
+      "result": null,
+      "decision": "skip_duplicate_held",
+      "note": "Explicit hold says accepted DROP-GLUE composed with accepted DROP-CONST and DROP-UNARY already answers this statement; no new take is needed.",
+      "evidence_file": "elim-drop.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-188e914ea23f"
+    },
+    {
+      "name": "MOD3 Stockmeyer",
+      "id": "6755de0560801270d482b87a1b8111a75c0b6a4ec6e4c4a6ae404b5d9f7bbbe9",
+      "id_kind": "full_hash",
+      "state": "settled",
+      "hold": null,
+      "result": null,
+      "decision": "skip_settled",
+      "note": "Settled is recorded but no proved receipt is present in this task view; do not relabel it verified based on milestones.",
+      "evidence_file": "mod3-stockmeyer.json",
+      "task_url": "https://opengoat.com/pnp/lemmas/og-6755de056080"
+    },
+    {
+      "name": "Halving and diamond-compression family theorems",
+      "id": null,
+      "id_kind": "unmatched",
+      "state": "no_matching_task_identified",
+      "hold": null,
+      "decision": "finding_or_precise_proposal_only",
+      "note": "Finished reusable family results; no matching task identified in current Equal subtree or proof headers. Do not claim an unrelated task.",
+      "evidence_file": "equal-board.json"
+    },
+    {
+      "name": "Finite parity-resolution: 40-weakening cutoff",
+      "id": null,
+      "id_kind": "unmatched_legacy_targets",
+      "related_ids": [
+        "L-pcx-133",
+        "L-pcx-134"
+      ],
+      "state": "published_research_no_current_matching_task_identified",
+      "hold": null,
+      "hold_known": false,
+      "decision": "precise_finding_or_proposal_only",
+      "note": "MixedBudget.forty_weakenings_need_128: every BPHP(5,2) refutation retaining at least 40 weakening steps needs at least 128 lines. Allows early mixing and reuse. Does not settle the case with at most 39 weakenings.",
+      "source_url": "https://github.com/Jasonodomjr2/opengoat-research/releases/tag/pigeonhole-40-weakenings-v1",
+      "discussion_url": "https://github.com/open-goat/pequalnp-proofs/discussions/215252#discussioncomment-20226015"
+    },
+    {
+      "name": "Finite collision DAG: exact18 and independent-pair prefix",
+      "id": null,
+      "id_kind": "unmatched_legacy_targets",
+      "related_ids": [
+        "L-pcx-133",
+        "L-pcx-134"
+      ],
+      "state": "published_research_no_current_matching_task_identified",
+      "hold": null,
+      "hold_known": false,
+      "decision": "precise_finding_or_proposal_only",
+      "note": "ExactCollision.exact_minimum and ExactCollision.PairStage.no_127_after_110: exact18 decision nodes; 110 pair-local lines cannot finish by127, even with arbitrary sharing and revisiting raw/gadget lines. Does not exclude proofs mixing pairs before line110.",
+      "source_url": "https://github.com/Jasonodomjr2/opengoat-research/releases/tag/pigeonhole-exact18-v1",
+      "discussion_url": "https://github.com/open-goat/pequalnp-proofs/discussions/215252#discussioncomment-20225452"
+    }
+  ],
+  "published_compact_coloring_sources": {
+    "metadata_url": "https://api.github.com/repos/Jasonodomjr2/opengoat-research/contents/compact-coloring",
+    "readme_url": "https://github.com/Jasonodomjr2/opengoat-research/blob/main/compact-coloring/README.md",
+    "readme_blob_sha": "24952c59a4cdaa138c448cf2bc99d95e2d0502bb",
+    "language_url": "https://github.com/Jasonodomjr2/opengoat-research/blob/main/compact-coloring/ColoringLanguage.lean",
+    "reduction_url": "https://github.com/Jasonodomjr2/opengoat-research/blob/main/compact-coloring/CompactReduction.lean",
+    "verification_url": "https://github.com/Jasonodomjr2/opengoat-research/blob/main/compact-coloring/Verification.txt"
+  }
+}
