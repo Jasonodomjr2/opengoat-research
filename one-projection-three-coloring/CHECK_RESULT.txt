@@ -1,0 +1,46 @@
+OpenGoat task 31fe8bfec27b — single-projection reduction
+LOCAL LINUX LEAN CHECK; not an official hub/WSL/Docker run.
+Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Task definitions SHA256: 1159d5f0998e4a3c9221cd95d7ef1aada4350f44a8b9b5fa6f2f9553b214e9e8
+Equivalent command in pinned project: lake env lean OneProjectionThreeColor.lean
+Source SHA256: 3ed70725f86095da97e66ec8b27238872ace958f6fa5c59bae08110a214157e0
+Exit code: 0
+Elapsed seconds: 5.426
+
+/workspace/scratch/b255de0f0a04/deliverables/OneProjectionThreeColor.lean:149:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/workspace/scratch/b255de0f0a04/deliverables/OneProjectionThreeColor.lean:154:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/workspace/scratch/b255de0f0a04/deliverables/OneProjectionThreeColor.lean:495:30: warning: This simp argument is unused:
+  Nat.ne_of_gt (slot_pos u c)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [encodedAdj, slot_pos, slot_mod u c hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Projection.fixedTemplate_wellFormed : PEqualNP.UniformTemplate.WellFormed 6 true Projection.fixedTemplate = true
+Projection.fixedTemplate_noPrev :
+  (Projection.fixedTemplate.all fun rl =>
+      match rl with
+      | PEqualNP.UniformTemplate.Rule.prev i => false
+      | x => true) =
+    true
+Projection.reduction (n m : ℕ) :
+  Projection.ProjectedAcceptance (Projection.size n) (Projection.encode n m) ↔
+    PEqualNP.UniformTemplate.threeCol n m = true
+Projection.single_projection_decides_threeCol (h : Projection.SingleProjection) :
+  ∃ r' T',
+    PEqualNP.UniformTemplate.WellFormed r' true T' = true ∧
+      ∀ (n m : ℕ),
+        PEqualNP.UniformTemplate.answer (Projection.size n) r' (Projection.encode n m) T' =
+          PEqualNP.UniformTemplate.threeCol n m
+Projection.encoded_bitwidth_bound (n : ℕ) : Projection.size n * (Projection.size n - 1) / 2 ≤ 9 * (n + 1) ^ 2
+'Projection.fixedTemplate_wellFormed' does not depend on any axioms
+'Projection.fixedTemplate_noPrev' depends on axioms: [propext]
+'Projection.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.single_projection_decides_threeCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projection.encoded_bitwidth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
