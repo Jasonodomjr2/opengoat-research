@@ -1,0 +1,8 @@
+'Packing43.terminalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.terminalIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.partitionFromMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.localConstraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.noTerminalPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.commonMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.neighborhoodWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.terminalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

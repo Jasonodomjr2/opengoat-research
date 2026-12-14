@@ -1,0 +1,8 @@
+23 rows, 12 shapes, 31824 multisets
+  edges 13 fives 4 profiles 1
+  edges 13 fives 5 profiles 1
+  edges 14 fives 4 profiles 3
+  edges 14 fives 5 profiles 4
+  total remaining 9
+24 rows, 10 shapes, 11440 multisets
+  total remaining 0

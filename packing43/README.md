@@ -1,42 +1,61 @@
 # Linear packings of seven-sets on 43 points
 
-**Jasonodomjr2 with ChatGPT · Research draft · 13 December 2026**
+**Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
 
-The proposed bound is 32 ≤ A(43,12,7) ≤ 33. The main paper and the source code are included here for review. The upper bound relies on an exhaustive integer computation. The computational upper bound is a research draft awaiting independent review. The precise status of 33 remains unresolved.
+**Proposed exact value** $A(43,12,7)=32$. The [16-page paper](Packing-43-Exact-32.pdf) gives a computer-assisted exclusion of 33 blocks and the concrete 32-block construction. [TeX source](Packing-43-Exact-32.tex) contains the mathematical text. The PDF adds headers, page numbers and bookmarks.
 
-## What Lean verifies
+The lower bound was known. The proposed advance is the exclusion of 33. Every larger packing contains 33 blocks, so one obstruction suffices. The binary incidence vectors have distance $14-2|B\cap C|$, making the condition equivalent to at most one shared point. No priority, peer review or OpenGoat acceptance is claimed.
 
-[Lean source and instructions](lean/README.md) give a locally checked 32-block construction and an exact reduction. Under the width-48 capacity estimate with 43 fixed cells and separation 13, the universal inequality N ≤ k + 32 holds if and only if there is no 33-block packing. OpenGoat recorded a proposal for the reduction. No project verdict or priority is claimed.
+## What has been checked
 
-## Start here
+| Part | Evidence | Scope |
+|:---|:---|:---|
+| 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
+| Lemma A | [23-row search](lemma/Unified.md) | At least twelve pairs agree nowhere. An array attaining twelve is included. |
+| Lemma B | [Main run](exact/extension/README.md) and [clique audit](exact/audit/README.md) | No extension from the specified 21-row cases. The two programs share parts of the initial enumeration. |
+| Structural deductions | Pages 6–13 of the paper | Mathematical argument for review |
+| Final contradiction | [Conditional Lean theorem](lean/Terminal.lean) | Proved from explicit structural assumptions listed in the [Lean notes](lean/README.md) |
+| Capacity threshold | [Lean equivalence](lean/Packing43.lean) | The displayed capacity estimate on 43 fixed cells at separation 13 admits $N\le k+32$ exactly when a 33-block packing is impossible. |
 
-Read pages 1–5 of [the paper](Packing-43-Bound-33.pdf) for the upper bound. The key finite lemma is that exactly 12 is the minimum number of pairs agreeing nowhere in a 23-row packing array over six symbols with seven columns. Page 6 gives the lower bound and a search around that construction. Pages 7–11 are a generalization with a separate, weaker numerical application. The TeX source contains the mathematics. The PDF adds headers, page numbers and bookmarks.
+The **full upper bound has not been checked by Lean**. The proof relies on coverage of the finite searches and the deductions leading to the conditional theorem. OpenGoat recorded a proposal for the threshold equivalence. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
 
-## Reproduce the result
+## Reproduce the finite parts
 
-Use Python 3.10 or later, g++ with C++20 and OpenMP, and an ordinary 64-bit Linux environment. Run from the extracted directory. No network, third-party Python packages or solver needed. Keep Python and C++ assertions enabled.
+Run from this directory on 64-bit Linux with Python 3.10 or later, g++ with C++20 and OpenMP, and assertions enabled. The Python and C++ replays need no additional packages or network access. The scripts build temporary executables. Allow several minutes or longer for complete replays.
 
 ```sh
-python3 reproduce.py --quick
-python3 reproduce.py --threads 6
-python3 reproduce.py --all --threads 6
+sha256sum -c SHA256SUMS
+python3 check_exact.py --quick
+python3 check_exact.py --threads 4
+python3 check_exact.py --audit --threads 4
 ```
 
-The first command validates saved log totals, arithmetic, positive controls, the sharp 23-row array, the 32-block construction, the 1,771 extension attempts, and auxiliary checks. The second also reruns the complete unified exclusion of at most eleven uncovered pairs. This is the principal verification command. The last adds both split searches, the separate 25-row check and the eight-block replacement search. Allow several minutes or longer for the full suite and at least 2 GB free memory. Programs compile in a temporary directory and compare complete normalized output with the recorded logs.
+The quick command checks saved counters, construction, examples and positive controls. The next command reruns both finite lemmas including the optimized extension search. The last command adds the simpler extension audit. It suffices to run the last command for all three full searches. The 21-row runs count array visits with repetitions. The main calculation checks at least ten complete outside rows in the five-row case. Only eleven or more are required by the proof and the audit.
 
-## Files and interpretation
+[Separate Lean instructions and local axiom checks](lean/README.md) use Lean 4.36.0 with a pinned mathlib revision.
+
+## Where to check the argument
+
+Start with the two finite statements on page 2. Check the coverage of the 40 seed triples, the discounts for members of the current permutation group, and the deletion argument on page 6. Then check the five-class overlap count on page 7, the deficit cases on pages 8–12 and the elimination of 22 retained rows on page 13. The main computation and audit use different extension tests. A fresh enumeration of the initial arrays would be particularly valuable.
+
+The normalization follows A. Sadhu, [Optimal Hexary Packing Arrays](https://arxiv.org/abs/2608.01606v3). The lower construction uses the deletion idea from D. R. Stinson, [Pair-packings and projective planes](https://doi.org/10.1017/S1446788700021728). The proof does not use a code table as a premise. Full references appear on page 16.
+
+## Separate results
+
+- [A classification of 24-row arrays with at most 15 missed pairs](arrays24/README.md) gives four normalized outputs, all related by explicit relabelings. The single proposed class has 14 missed pairs. Replay with `python3 arrays24/verify.py --threads 4`.
+- [An alternative derivation of the 22-row limit](exact/reduction.md) uses the [integer profile check](exact/profiles.py). Page 7 of the paper dispenses with this enumeration.
+
+## Earlier paper and supplements
+
+The [earlier paper](Packing-43-Bound-33.pdf) and [its source](Packing-43-Bound-33.tex) prove the weaker proposed bound of 33 and explore additional parameters. The newer paper supersedes its discussion of what remains unresolved. Run `python3 reproduce.py --all --threads 4` to include the earlier split checks, the 25-row check and the eight-block replacement search.
+
 
 - [Unified proof and search](lemma/Unified.md) documents all 40 starting cases, the grouped permutation search, the exact acceptance test and the connection to 43 points. The 12 depth-18 visits in unified.txt are final checks, all rejected. The paired files sharp23.txt and sharp23.py give and check an equality example.
 - [Search I](lemma/split/Search-I.md) and [Search II](lemma/split/PA23-high.md) document the split approach. Search I enumerates permutation cliques before assigning first symbols. Search II and the unified program share grouping and budget logic. All searches use the same normalization. They are related implementations.
 - [The construction](verification/construct.py) produces the blocks in packing32.csv. Labels run from 0 to 42. The table has no header. Passing --write regenerates it. The direct clique check tests deletions of up to three blocks.
 - The separate trades.cpp checks every seven-set and every deletion set of up to eight original blocks. Changes are indexed by 32-bit masks. For increasing bit positions p₁,…,pₜ the rank is Σ binomial(pᵢ,i), with positions starting at zero and i starting at one. The log changes.txt begins with the histogram of original blocks conflicting with each nonoriginal seven-set. The local exclusion does not apply to unrelated packings.
-- The optional verify.cpp reproduces the seven-column upper bound of A. Sadhu, [Optimal Hexary Packing Arrays](https://arxiv.org/abs/2608.01606v3), §§2 and 4, with the reduction on page 11. In full-run.txt each row gives seed, available permutations, recursive calls, six checked/visited counts at sizes 13 through 18, total complete selections and accepted selections. These are different counters from those in the original paper.
-- [Search for 33](next/README.md) reduces the outstanding case to extending 21-row arrays. The C++ program can test new seeds. The 1,771 recorded tests use one explicit 23-row example.
+- The optional verify.cpp reproduces the seven-column upper bound of A. Sadhu, [Optimal Hexary Packing Arrays](https://arxiv.org/abs/2608.01606v3), §§2 and 4, with the reduction on page 11 of the first paper. In full-run.txt each row gives seed, available permutations, recursive calls, six checked/visited counts at sizes 13 through 18, total complete selections and accepted selections. These are different counters from those in the original paper.
+- [Search for 33](next/README.md) reduces the original remaining case to extending 21-row arrays. The C++ program can test new seeds. The 1,771 recorded tests use one explicit 23-row example.
 - [Adjacent parameters](related/siblings.md) gives proposed upper bounds 28 on 41 points and 31 on 42 points using Gao’s classification. Its arithmetic checks assume Gao’s results. That classification was not reproduced and is unnecessary for the principal theorem.
 - [Balanced arrays](related/balanced.md) derives a permutation representation and determinant obstructions. [An alternate bound](related/packing.md) uses this reduction and a direct check of 9,408 grid cases.
 
-## Independent review priorities
-
-Check the deficit identity on page 2, the inequality on page 3 and coverage under the 40 starting triples. Audit the discount for choosing a future row in the current class in unified.cpp. An independent proof or exhaustive search for the 23-row lemma would be especially useful. The programs provide repeatable computations, not proof-assistant certificates.
-
-The primary external references are on page 6. The main reduction does not require Gao’s classification, Brouwer’s six-set classification or Sadhu’s numerical upper bound. The normalization of a five-row class explicitly follows Sadhu. The lower construction follows Stinson’s deletion from Baker’s semiplane.

@@ -23,6 +23,19 @@ Use Lean 4.36.0 and the mathlib revision pinned in this directory.
 lake update
 lake exe cache get
 lake env lean Packing43.lean
+lake env lean Terminal.lean
 ```
 
-[Local output](check.txt) records the axiom checks. They report only propext, Classical.choice and Quot.sound. We ran Lean directly against the same prebuilt mathlib revision. This proof does not decide whether 33 blocks exist.
+[Local output](check.txt) records the axiom checks. They report only propext, Classical.choice and Quot.sound. We ran Lean directly against the same prebuilt mathlib revision. These Lean files establish parts of the argument. The full exclusion of 33 in the [draft](../Packing-43-Exact-32.pdf) still depends on the two array computations and mathematical reductions outside Lean.
+
+## The conditional upper-bound step
+
+[Terminal.lean](Terminal.lean) proves `Packing43.terminalObstruction` for an actual family of 33 seven-sets on 43 points meeting pairwise in at most one point. Use `reg` for degree-six points, `exc` for degree-four points and `neighborhood` for the set of points never covered together with a given point. Besides the packing conditions the theorem assumes the following.
+
+1. All degrees are between four and six and at most two points have degree four.
+2. Every regular point misses exactly three regular points and no exceptional point.
+3. A block contains at most two of the points missed by any given regular point.
+4. No four regular points are pairwise missed.
+
+The source derives, among other facts, the regular-point count, the block balance, the six-point neighborhood size, the common-neighbor restriction, the nine induced edges counted in both directions, the triangle partition and the final contradictory incidence sums. [Axiom output](terminal-check.txt) records the local check. The assumptions come from the mathematical argument on pages 2–13 and remain to be proved from the packing conditions in Lean. In particular, no axiom or unchecked substitution supplies a computational lemma here.
+

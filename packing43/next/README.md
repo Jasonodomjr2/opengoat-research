@@ -1,6 +1,6 @@
 # A smaller exact search for 33 blocks
 
-The main paper leaves 32 or 33. This directory reduces the search for 33 to generating suitable 21-row arrays and trying six further blocks. The program solves only the second part for supplied arrays.
+The [first paper](../Packing-43-Bound-33.pdf) left 32 or 33. Page numbers below refer to that earlier paper. The [new draft](../Packing-43-Exact-32.pdf) proposes 32 and uses a larger [extension test](../exact/extension/README.md). This directory reduces the search for 33 to generating suitable 21-row arrays and trying six further blocks. The program solves only the second part for supplied arrays.
 
 ## Why 21 rows suffice
 

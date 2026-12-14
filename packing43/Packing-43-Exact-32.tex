@@ -1,0 +1,402 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.91in,bottom=0.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,microtype,helvet,xcolor,hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\definecolor{ink}{HTML}{152D3D}\definecolor{teal}{HTML}{10655F}\definecolor{soft}{HTML}{E8F3F0}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A proposed exact value for A(43,12,7)},pdfauthor={Jasonodomjr2, with ChatGPT}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .4pt minus .5pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+\linespread{1.095}\pagestyle{empty}\raggedbottom
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\secname}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{teal}\fontsize{12}{14}\selectfont #1\par}\nobreak}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\C}[2]{\tbinom{#1}{#2}}
+\newcommand{\doneproof}{\hfill\(\square\)}
+\begin{document}\color{ink}
+
+{\fontsize{25}{29}\selectfont How many seven-sets fit\\on 43 points?\par}
+\vspace{3pt}
+{\sffamily\small Jasonodomjr2 \enspace\textperiodcentered\enspace With ChatGPT \enspace\textperiodcentered\enspace 13 December 2026\par}
+\vspace{6pt}
+\highlight{\textbf{Proposed theorem.} The maximum size of a family of seven-element sets on 43 points, with any two sharing at most one point, is \textbf{32}. Equivalently, the binary constant-weight code number is $A(43,12,7)=32$.}
+
+The lower bound is known. Stinson [1] gives a construction by deleting two points of Baker's elliptic semiplane. Brouwer's online table [2] lists the range 32 to 38. We give a computer-assisted argument excluding 33 blocks. Any larger family would contain 33. The distance of the binary incidence vectors of $B,C$ is $14-2|B\cap C|$, giving the stated equivalence.
+
+\secname{Why the last step is difficult}
+A point on six blocks divides its 36 companions into six groups. Six further points lie outside those groups. Many of the other blocks must take one point from each of these seven groups. They can be written as rows of a packing array, two rows agreeing in at most one position.
+
+Arrays of the necessary sizes exist. The extra constraint is that restoring the six blocks through the point must leave enough room to reach 33. Our finite search tests this constraint on a restricted set of 21-row arrays. The proof shows that every hypothetical packing must encounter a forbidden case.
+
+\secname{How the proof ends}
+After ruling out large degree deficits, we study the graph joining pairs of degree-six points that never occur together. We exclude four mutually missed regular points and then count edges among the six points missed by each degree-six point. Every degree-six point must lie in exactly one triangle. The number of these points has to be 18. A second count of the same incidences then gives both 108 and at most 104.
+
+\secname{Status and attribution}
+This is a research draft for independent scrutiny. The upper bound combines mathematical arguments with finite integer searches. Lean checks the 32-block witness, the capacity reduction and the final contradiction conditional on structural assumptions. The complete upper bound has not been formalized in Lean. No priority, peer review or OpenGoat verdict is claimed.
+
+The \href{https://github.com/Jasonodomjr2/opengoat-research/tree/main/packing43}{public research directory} includes the source, test cases, logs and reproduction instructions. The array normalization follows Sadhu [3]. The proof does not assume a classification of partial projective planes or an upper bound from a code table.
+\newpage
+
+\head{Two finite inputs}
+A \emph{packing array} has seven columns, symbols $0,\ldots,5$ in each column, and at most one agreement between any two rows. A \emph{class} fixes a symbol in one column. Include empty classes. Each class has size at most six, since its members differ in every other column. The \emph{leave} joins rows agreeing nowhere. We write $e$ for its number of edges. An outside row is \emph{complete for a class} if it agrees with every member.
+
+\highlight{\textbf{Lemma A.} On 23 rows, $e\ge12$.\\[4pt]
+\textbf{Lemma B.} Consider 21 rows with $e\le12$. If a class has size six, or a class has size five with at least eleven complete outside rows, the following extension is impossible.}
+
+\secname{The extension in Lemma B}
+Interpret a symbol in a column as a point. This gives 42 points in seven groups of six, and each row is a seven-point block. Add a point $x$, choose one group to omit, and add the six blocks consisting of $x$ and all points of a non-omitted group, one block per group. The extension asks for six further seven-point blocks, giving 33 blocks in total, meeting pairwise in at most one point and using each point at most six times. All seven choices of omitted group are tested.
+
+\secname{How we use the finite inputs}
+Assume that 33 blocks exist. For point degrees $d_y$, write $f_y=6-d_y$ and $D=\sum_y f_y(f_y-1)/2$. We have $\sum f_y=258-231=27$. Let $G$ join disjoint blocks. Each intersecting pair contributes once at its unique common point, giving
+\[
+ |E(G)|=\C{33}{2}-\sum_y\C{d_y}{2}
+ =528-43\cdot15+5\cdot27-D=18-D.
+\]
+Point degrees are at most seven since each incident block uses six new companions. A point of degree seven contributes one to $D$ and yields seven companion groups of six. Its other 26 blocks must take one point from each group. These form an array with $e\le17$. Delete a vertex of maximum leave degree three times. Successive edge counts are at most 15, 13 and 11, since maximum degree one would give at most half as many edges as vertices. This contradicts Lemma A.
+
+\highlight{Hence $d_y\le6$ everywhere. Call points of degree six \emph{regular}, all others \emph{low}. We can now use the degree cap in Lemma B without circularity.}
+\newpage
+
+
+\head{Counting large classes on 23 rows}
+For a class $C$ let $s_C$ be its size, $w_C=4-s_C$ and $t_C$ the sum of the leave degrees $d_i'$ of its rows. Class members agree, so $t_C$ counts the leave edges incident to the class. Put $L=2e$ and $V=\sum_i(d_i')^2$.
+
+\secname{A bound that uses the leave degrees}
+Counting row memberships and agreeing pairs for 23 rows gives
+\[
+ \sum s_C=161,\quad \sum s_C^2=667-L,\quad
+ \sum w_C=7,\quad \sum w_C^2=51-L.
+\]
+The seven classes of row $i$ have total size $7+22-d_i'$. Thus $\sum_{C\ni i}w_C=d_i'-1$ and $\sum_C w_Ct_C=V-L$. Any pair of rows off the leave occurs in exactly one class. Expanding squares gives
+\[
+ \sum_C t_C^2=6V+L^2-2\sum_{ij\ {\rm in\ leave}}d_i'd_j'
+ \le4V+L^2+L.
+\]
+Indeed $d_i'd_j'\ge d_i'+d_j'-1$ on each edge, and the sum of endpoint degrees is $V$. Shifting by $2w_C$ cancels $V$. With $z_C=t_C-2w_C$,
+\[
+ \boxed{\qquad \sum z_C=7L-14,\qquad \sum z_C^2\le L^2+L+204.\qquad} \tag{1}
+\]
+
+\secname{Locating a class for Lemma A}
+Suppose $e\le11$, no class has size six and every five-row class has $t_C\ge8$. At most two fives occur in a column since column totals sum to $L\le22$. With zero, one or two fives, at most 33, 35 or 38 pairs agree in a column, by filling the remaining classes to four before using another. With at most four fives in total we get at most $7\cdot33+4(5/2)=241$ agreements. We need at least $\C{23}{2}-11=242$.
+
+Choose five fives. Their $z$ values have sum $A\ge50$. Cauchy's inequality gives
+\[
+ \sum z_C^2\ge \frac{A^2}{5}+\frac{(7L-14-A)^2}{37}
+ \ge 500+\frac{(7L-64)^2}{37}.
+\]
+The middle expression increases for $A\ge50$. Subtract (1)'s upper bound and multiply by 37. The gap $12L^2-933L+15048$ decreases on $[0,22]$ and is still 330 at 22. Therefore a six or a five with $t_C\le7$ must occur. We test these cases next.
+\newpage
+
+\head{Enumerating the finite cases}
+First handle a class of size six whenever one exists. Only then assume every class has size at most five. Move the chosen class to the first column. Its rows differ in every remaining column. Relabel symbols separately in those columns so that each chosen row has a constant six-symbol tail. These symbols are the \emph{marks}. Use $1,\ldots,5$ when five rows are chosen, with 0 spare. We follow Sadhu's normalization [3, \S\S2 and 4].
+
+An outside tail cannot repeat a mark. With six marks it must be a permutation. With five marks it contains $z\ge1$ zeroes and misses $z-1$ marked rows, so the complete outside rows are exactly the permutations. Write $p$ for their number and $r$ for the number of remaining outside rows. Each of the latter uses at least one leave edge.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{lrrll}
+\toprule
+Case & Rows & Marks & Permutations & Budget off marks\\
+\midrule
+A, six marks &23&6&17&11\\
+A, five marks &23&5&11 to 16&$11-(18-p)$\\
+B, six marks &21&6&15&12\\
+B, five marks &21&5&11 to 16&$12-(16-p)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For A, $t_C\le7$ forces $p\ge11$. If $p\ge17$, any 17 of these permutations have at most eleven missed pairs. Adjoining six constant marked rows with one fresh first symbol gives the first case, so these need no separate branch. For B, the principal run also checks $p=10$, an extra case not used here. When all five permutation groups are pairs, that additional test starts from a pair instead of a triple.
+
+\secname{Covering the possible permutation groups}
+Group permutations by first symbol. There are at most five groups since the marked symbol is unavailable. A largest group contains at least three permutations for $p\ge11$. In that group choose any three. They disagree pairwise in each tail position. Permute tail positions to make the first the identity. Enumerate all second and third permutations satisfying these conditions. Keep the least triple under reordering the three, simultaneously renaming marks 1 through 5, and restoring the identity. This gives 40 starting triples. Fixing 0 even with six marks only reduces symmetry.
+
+Choose nonincreasing group sizes, allowing empty groups. Try all largest sizes up to six for six marks or five when there is no six. Append other members of the seeded group in sorted order, with no comparison to the seed indices. Sort later groups internally and order equal-sized later groups by least index. No such tie restriction is put on the seeded group. This represents every arrangement, with repetitions allowed.
+\newpage
+
+\head{What the programs check}
+When adding a permutation, reject a second agreement with any earlier row, counting the first symbol too. The cost is the number of earlier tails it misses, less the number in its own group. Subtract this cost from the budget. A future candidate pays its misses against selected tails, with the current group's rows discounted if it can still join that group. Summing the cheapest required number of these lower bounds is safe because pairs among future rows can only add cost.
+
+Try every remaining tail with at least two zeroes and no repeated mark, in increasing index order, with each possible first symbol. Check class size, agreements and remaining budget. Charge $z-2$ beyond the one reserved edge for a tail with $z$ zeroes. For A the code keeps this extra charge separately, adding it back at the final test. The final count includes all leave edges. For A impose $t_C\le7$ on five-mark branches. The \texttt{lemma/unified.cpp} run completed 44,071,274 recursive calls with no qualifying array. This proves Lemma A by the reduction on page 3.
+
+\secname{Restoring the missing blocks}
+For B we interpret each completed array as on page 2. With $x$ already in six blocks, any new block must avoid $x$. For a direct test, join two of the other 42 points when no existing block contains them both. The candidates for a new block are exactly the seven-cliques. Join two candidates if their intersection has size at most one. A six-clique in this second graph gives the required size, subject to the degree cap. The audit drops the degree cap on the other 42 points.
+
+The main program generates the same candidates with additional necessary conditions. Points used six times are unavailable. Choosing $s$ points in the omitted group costs $s-1$ disjoint pairs with pencil blocks. Count missed rows and previously selected blocks too. Reject a branch exceeding 18 disjoint pairs. The search also bounds total omitted-group incidences by 36. These tests cannot remove a valid extension.
+
+\highlight{\textbf{Result for B.} The optimized run, including $p=10$, made 93,223 array visits and 125,329 trials of the omitted group. It found no extension. Counts include repetitions. For example, a point already on six array rows forces its group to be omitted in the main test.}
+
+The directory \texttt{exact/extension} explains the additional symmetry and budget filters, with one log per search. It includes positive controls recovering 32 blocks. We give a second implementation for the $p\ge11$ range used in the proof. It shares the initial normalization and some search code, and uses the direct two-clique test described above.
+\newpage
+
+\head{The array at a regular point}
+Return to the hypothetical packing of 33 blocks. Write $U$ for the graph joining two points that never occur together. Call these points \emph{missed} by one another. A regular point $x$ has exactly six missed points $U(x)$, since its six incident blocks, its \emph{pencil}, cover 36 different companions. Let
+\[
+ h_x=\sum_{y\in U(x)} f_y,\qquad F_B=\sum_{y\in B}f_y,\qquad
+ g_B=\deg_G(B)=32-\sum_{y\in B}(d_y-1)=F_B-3 .
+\]
+A block $B$ off the pencil contains at most one companion from each pencil block. Thus it contains exactly $j_B+1$ points of $U(x)$, where $j_B$ counts the pencil blocks it misses. Summing over the 27 blocks avoiding $x$ gives
+\[
+ \sum_{B\not\ni x}j_B=36-h_x-27=9-h_x=\sum_{B\ni x}g_B.
+\]
+Retain only the blocks with $j_B=0$. As columns use the six companion groups and $U(x)$. The resulting $N_x$ rows have at most one agreement per pair. Write $\delta_x=\sum_{B\not\ni x}\max(j_B-1,0)$. Counting the omitted blocks and the disjoint pairs removed gives
+\[
+ N_x=18+h_x+\delta_x,\qquad
+ e\le18-D-(9-h_x)=9+h_x-D\le N_x-9-D. \tag{2}
+\]
+
+\secname{How to apply Lemma B to more than 21 rows}
+Suppose $N\ge21$ of these rows have $e\le N-9$. If a class has size six, keep it. Delete an outside endpoint of a leave edge whenever possible, otherwise any outside row. Since class members meet one another, this reduces to 21 rows with at most twelve leave edges. Restoring all other blocks would contradict Lemma B.
+
+For a five-row class with at least eleven complete outside rows, delete an outside row missing a class member whenever possible. Once all outside rows are complete, use the previous deletion rule. The count of complete outside rows stays at least eleven. This again contradicts Lemma B.
+
+\highlight{Thus no such six or five can occur. In particular, a five incident to at most $N-16$ leave edges would have at least $(N-5)-(N-16)=11$ complete outside rows and is impossible.}
+
+\newpage
+
+\head{At most 22 rows survive}
+Suppose $N_x\ge23$. Delete endpoints of leave edges until 23 rows remain. Reaching zero edges sooner contradicts Lemma A. Throughout this page count classes, leave edges and leave degrees on the remaining 23 rows. By (2) and Lemma A, $12\le e\le14-D$, so $D\le2$. By page 6 there is no six and every five has $t_C\ge8$.
+
+\secname{There are three, four or five classes of size five}
+Use (1) with $24\le L=2e\le28$. Since the $z_C$ are integers, each term on the left below is nonnegative.
+\[
+ \sum_C (z_C-3)(z_C-4)\le L^2-48L+806\le246.
+\]
+Each five has $z_C\ge10$ and contributes at least 42. Thus their number $k$ is at most five. Without a five, at most $7\cdot33=231$ pairs agree, whereas at least $253-14=239$ must.
+
+A five $C$ in a column containing $b$ fives uses five distinct symbols in each other column. For a row in $C$ the leave degree equals the sum of $w$ over the other six columns. Each other column therefore contributes $1-w_{\rm omitted}$ to $t_C$, since its six $w$ values sum to one. This is at most one unless the omitted class is a five, when it is two. To reach eight, $C$ must miss at least two other fives. Thus $k\ge3$, and $C$ meets at most $k-b-2$ fives.
+
+\secname{The overlap count is too small}
+Let $m_i$ count fives containing row $i$, $u_i$ indicate a five in the $U(x)$ column on that row, and $q_i$ count points of deficit two on it. Since two classes meet at most once, putting $J=k(k-3)/2$ gives
+\[
+ \sum_i\C{m_i}{2}\le J,\qquad
+ \sum_{m_i\ge2}u_i(m_i-1)\le2,
+\]
+the latter by $b(k-b-2)\le2$. Every five outside the $U(x)$ column is regular since it also occurs on a pencil block. Thus $d_i'\le g_{B_i}\le4-m_i+u_i+q_i$. For $m_i\ge2$ this yields
+\[
+ (m_i-1)(d_i'-1)\le\C{m_i}{2}+u_i(m_i-1)+q_i
+\]
+by substitution, since $q_i\le2$ and $(m-1)(3-m)+2(m-2)\le\C m2$ for $m\ge2$. A row with $m_i=0$ has $d_i'\ge1$ by page 3. On rows with $m_i\ge2$, the sum of $q_i$ is at most $4D$ and at most $J+1$, since two exceptional points share at most one block. Hence
+\[
+ 8k\le\sum m_id_i'\le 2e+5k-23+J+2+\min(4D,J+1).
+\]
+Here we summed $m_id_i'=d_i'+m_i-1+(m_i-1)(d_i'-1)$. For $k=3,4,5$ this bounds $3k$ by $7,10,14$ respectively, maximizing over $D=0,1,2$. All fail. Thus $N_x\le22$, or equivalently \textbf{$h_x+\delta_x\le4$}. \doneproof
+\newpage
+
+\head{Large deficits force many tight pencils}
+Write $M$ for the number of low points and $R_0=43-M$ for the number of regular points. A point of deficit $f$ misses $42-6(6-f)=6(1+f)$ points. We have $M\le27$ by the total deficit. Thus any point of deficit five or more would miss a regular point $x$, contradicting $h_x\le4$. All deficits are at most four.
+
+\secname{A global count}
+Let $k_B$ count low points on $B$, $E_B=(k_B-3)(g_B-1)$ and $H=\sum_{x\ \rm regular}(4-h_x)$. From the pencil sum on page 6,
+\[
+ H=\sum_B(7-k_B)g_B-5R_0 .
+\]
+Adding $\sum E_B$ and using $\sum g_B=36-2D$, $\sum k_B=6M-27$ gives
+\[
+ H+\sum E_B=55-8D-M,\qquad R_0-H=8D-12+\sum E_B. \tag{3}
+\]
+A negative term requires $k_B=2$ and $F_B\ge5$. In fact $F_B\ge3$ since $g_B\ge0$, and one low point alone has deficit at most four. The magnitude is then $F_B-4$, at most the sum of $\max(f_y-2,0)$ on the two low points. Each point occurs on $6-f_y$ blocks. For $0\le f\le4$,
+\[
+ (6-f)\max(f-2,0)\le \C f2,\quad\text{so}\quad \sum E_B\ge-D .
+\]
+
+\secname{Assume $D\ge3$}
+Let $S$ consist of regular points with $h_x=4$. Each other regular point contributes at least one to $H$. For $D\ge4$, $|S|\ge R_0-H\ge7D-12\ge16$. At $D=3$ the only deficits above one are a single three or three twos. No pair then has sum five, so $\sum E_B\ge0$ and $|S|\ge12$.
+
+For $x\in S$, page 7 gives $\delta_x=0$ and $N_x=22$. Exactly five blocks off the pencil are omitted. Each has $j_B=1$ and covers one pair among the six points of $U(x)$. The graph induced by $U$ on these six points has $15-5=10$ edges. By (2) the array has $e\le13-D\le10$.
+
+\highlight{A regular point $y$ supplying a class of size five in this array has $h_y\le2$. Indeed its incident leave edges are at most the pencil sum $9-h_y$. Page 6 requires at least seven such edges.}
+\newpage
+
+\head{Why three deficit pairs are too many}
+Two regular points on a common block have at most one common missed point. Indeed, outside their common block they each cover 30 of the remaining 36 points. Their overlap is at most 25 by the five other blocks in each pencil. One common miss therefore forces all 25 cross pairs to meet. We use this observation repeatedly.
+
+\secname{A regular point must supply a five}
+At $x\in S$, a column of 22 rows gives at most 31 agreeing pairs without a five, and at most 34 with just one five. At least two fives are needed since $6\cdot31+34<\C{22}{2}-10$. A low point in a pencil column already used one incidence and cannot occur five times.
+
+In the $U(x)$ column a point $y$ of induced degree $r$ occurs $1-f_y+r$ times, since the $5-r$ covered pairs involving it use distinct omitted blocks. A low point giving a five must therefore have deficit one and be adjacent to all five others. If all fives were low, two such points would use nine edges, leaving one edge on the other four vertices. At least two of these are regular since $h_x=4$. Every pair of those regulars must be adjacent, as they share both universal neighbors. Hence exactly two are regular, joined by the last edge, and the other two have deficit one. The column sizes $5,5,4,4,2,2$ yield only 34 agreements, again insufficient.
+
+Thus some regular $y$ has $h_y\le2$. This costs at least two units in $H$, giving $|S|\ge R_0-H+1\ge13$.
+
+\secname{Counting the neighborhoods of $S$}
+Two members of $S$ sharing a missed point must miss one another. Otherwise all 25 cross pairs meet, so five rows through one survive at the other, impossible by page 8. Hence $U[S]$ is a union of cliques with disjoint exterior neighborhoods. Adjacent members share at most three missed points, since $r\ge4$ gives a forbidden five or six. No clique has four members. Inside $U(x)$ three clique mates would form a triangle with at most three edges out and at most three more on the remaining vertices, short of ten.
+
+A clique of size $n=1,2,3$ sends $n(7-n)$ incidences outside itself. Two members share at most $5-n$ exterior neighbors. Including the clique uses at least $n+n(7-n)-(5-n)\C n2$ points, respectively $7,9,9$. Six cliques would all be singletons since $5\cdot7+9>43$. Four cliques have at most twelve members. Five allow at most four nonsingletons, so at least 13 members force four triples and a singleton. Each triple has six exterior neighbors with 12 incidences and at most six pairwise coincidences. Equality in $\C j2\ge j-1$ for each exterior multiplicity $j$ gives $j\le2$, and the average is $12/6=2$. None is regular, since it would share two missed points with the third member. The four triples thus use 24 distinct lows. At most three deficit units remain for the singleton's disjoint neighborhood, which needs four. This proves $D\le2$. \doneproof
+\newpage
+
+\head{Five mutually missed regular points}
+There are now $16+D$ regular points, $27-2D$ ordinary points of degree five and $D$ exceptional points of degree four. Let $R$ be the subgraph of $U$ on the regular points. If $x$ is regular, let $a$ be its degree in $R$ and $u$ the number of exceptional points in $U(x)$. Write $r_B,z_B$ for the numbers of regular and exceptional points on block $B$. Then
+\[
+ h_x=6-a+u,\qquad \delta_x\le a-u-2,\qquad a\ge2,\qquad r_B=4+z_B-g_B.
+\]
+
+Take a maximal clique $C$ of size $k\ge4$ in $R$. Its pencils are disjoint families of six blocks, so $k\le5$. Call the $33-6k$ remaining blocks external. For $i\in C$ let $W_i=U(i)\setminus C$, of size $7-k$. Each external block meets every $W_i$. An outside point $y$ in $n_y$ of these sets occurs on $e_y=d_y-k+n_y$ external blocks. A regular $y$ has $n_y\le1$, since missing two members would force it to miss all by page 9, enlarging $C$.
+
+For $i,j\in C$ distinct, put $b=|W_i\cap W_j|$. Each covers 36 companions among 41, with $k-2+b$ common misses. Hence $29+k+b$ cross pairs meet and $7-k-b$ are disjoint. \textbf{If both $h$ values are at least three, at least two cross pairs are disjoint.} Otherwise the array at $i$ has at least 21 rows and all six or five blocks through $j$ survive. In the five case at least one of the at most six disjoint pairs incident to that pencil was lost, leaving at most five. Page 6 excludes both.
+
+\secname{Suppose $k=5$}
+There are three external blocks and each $W_i$ is a pair. Every outside regular lies on at least one external block. For $D=0$, the eleven outside regulars use between eleven and twelve external incidences, since $r_B\le4$. If the count is eleven, the groups are $4,4,3$ with no repetitions or misses in $C$. The four-regular blocks have $g=0$. A regular point off either such block misses exactly one point on it, since all six blocks of its pencil meet it. Each member of the first group needs at least two regular misses, at most one in the second group. All four therefore need a miss in the third group. Its three members can each miss just one from the first. If the count is twelve, all three blocks have $g=0$. One repeated regular $y$ lies on two external blocks and misses one clique member. It needs another regular miss $w$ on the third block. But $w$ misses no clique member and its misses on the first two blocks are both $y$, leaving it only one regular miss.
+
+If $D>0$, every $W_i$ needs a point on at least two external blocks. No point occurs on all three, as it would then be the only repeated point and lie in all five pairs, whereas $e_y=3$ implies $n_y\le4$. Thus there are at most three repeated points. We finish this case on the next page.
+\newpage
+
+\head{Four mutually missed regular points}
+\textbf{Finishing $k=5$ with $D>0$.} For an exceptional $y$, $n_y=1+e_y$. If $e_y=0$, its partner must occur on all three external blocks. If $e_y=1$, both pairs containing $y$ need the same partner at the intersection of the other two blocks. This partner is low since it lies in two pairs. Both pairs have $h\ge3$ and are identical, violating the cross-pair bound on page 10.
+
+Thus $e_y=2$, and $y$ belongs to three pairs. At most one partner is low, since two such pairs would have $h\ge3$ and share $y$, leaving at most one disjoint cross pair. At least two partners are regular and hence distinct, with $n=1$ and $e=2$. All three repeated points are now accounted for. The two pairs avoiding $y$ have no repeated point available, since each repeated regular occurs in just one pair. This rules out $k=5$.
+
+\secname{Suppose $k=4$}
+The nine external blocks meet four triples $W_i$. Shared points are low. Identical triples violate page 10, as do two all-low triples sharing two points.
+
+If two triples share just one point $w$, external blocks avoiding it must meet two disjoint pairs. There are at most four such blocks by linearity. Thus $5\le e_w\le1+n_w\le5$, so $w$ belongs to all four triples. Remove it. The four blocks avoiding $w$ realize all combinations on the original two pairs, one choice from each. A new pair cannot share just one element of either original pair, because the two blocks avoiding that element would both contain the two alternative elements. Equal pairs are impossible too. Applying the argument again gives four disjoint pairs. For any two pairs, all four combinations must occur exactly once, so each block takes one point from every pair. The four blocks would make at least two agreements in each of four binary columns, exceeding six pairs of blocks.
+
+All intersections are now zero or two. Intersecting triples form clique components since two pairs in a triple must meet. For an intersection $\{v,w\}$ at most one external block avoids both, giving $8\le e_v+e_w\le2+n_v+n_w$. A component of size two is impossible. A size-three component needs $e_v=e_w=4$, yet the four external blocks through $v$ must use distinct points of the disjoint fourth triple.
+
+If all triples intersect, either they contain a common pair or they are the four triples on four points. Indeed, given $\{v,w,b\},\{v,w,c\}$, a third omitting $v$ or $w$ must contain $b,c$, forcing the fourth into the same universe. The four-point case is all low. For a common pair, an exceptional member forces every $h\ge3$, impossible. Otherwise both points lie on five external blocks, exhausting all nine by linearity. Each private point occurs at most twice, whereas a regular one would need three. Again the triples are all low.
+\newpage
+
+\head{The six missed points}
+\textbf{The last four-clique case.} If all four triples are disjoint, each of their points lies on at most three external blocks. To cover nine blocks per triple, all twelve points must be regular. No exceptional point occurs on an external block since $n_y=0$ for such a point. Each external block therefore has exactly four regular points and $g=0$. The twelve regular points use all 36 regular incidences, forcing $D=0$ since an additional regular would need two incidences. Each outside regular is on three external blocks, each ordinary point on one. The six non-clique points of any clique pencil block would contribute an even number of external intersections, being six odd contributions. All nine external blocks must meet it. This proves $R$ has no four-clique.
+
+\secname{An induced matching}
+For a regular $x$ let $H_x$ be the graph induced by $U$ on $U(x)$. Two nonadjacent regular vertices there already have $x$ as a common missed point and cannot have a further common neighbor in $H_x$. Thus its regular vertices induce disjoint cliques, each of size at most two. They form a matching and isolated vertices. Each low vertex sees at most two regulars, and if two, a matched pair.
+
+Write $p_x=\sum_{B\not\ni x}\C{j_B}{2}$. Each missing edge of $H_x$ belongs to one off-pencil block, so
+\[
+ T_x=|E(H_x)|=15-\sum_{B\not\ni x}\C{j_B+1}{2}
+ =6+h_x-p_x=12-a+u-p_x .
+\]
+The $j_B+1$ vertices from any such block form an independent set in $H_x$.
+
+\secname{Every regular point gives at least 21 rows}
+\textbf{If $a=6$}, $j_B+1\le r_B\le6-j_B$, so $j_B\le2$. As $T_x\le3$, at least three blocks have $j_B=2$. Each contains at least three regulars and has $g_B\ge2$, hence contains an exceptional point. Each exceptional $y$ is covered with $x$. Off their common block their other blocks cover 30 and 18 points among 36. At least twelve of fifteen cross pairs meet. Thus $\sum_{B\ni y,\,B\not\ni x}j_B\le3$ and $y$ can occur on only one such block. Two exceptions do not suffice.
+
+\textbf{If $a=5$}, $T_x\le4$, so $p_x\ge3+u$. If $\delta_x\le2$, equality $p_x=3$ is necessary and forces one $j_B=3$, $u=0$ and $T_x=4$. Equality requires two regular edges and two mixed edges to one matched pair. The graph is a triangle, an edge and an isolated vertex. It has no independent set of size four. Hence $\delta_x\ge3$ and $N_x\ge22$.
+\newpage
+
+\head{The triangle partition}
+\textbf{If $a=4$}, the matching gives at most two regular edges, four mixed edges and one low edge. Thus $T_x\le7$ and $p_x\ge1+u$. If $\delta_x\le1$, then $p_x=\delta_x=1$, $u=0$ and $T_x=7$. Both lows are adjacent to each other and each is joined to both ends of a matched pair. There is no independent triple as required for $j_B=2$. Hence $\delta_x\ge2$ and $N_x\ge22$.
+
+\textbf{If $a=2$ or 3}, $h_x\ge3$ gives $N_x\ge21$. Consequently every regular point yields 21 or 22 rows, and $a=4,5$ forces 22.
+
+\secname{Eliminating 22 rows}
+Suppose $N_x=22$. No regular point $y\ne x$ occurs in five or more retained rows. Six is forbidden by page 6. For five, any of the other 17 rows missing a member of the class avoids $y$ and is disjoint from at least one block through $y$. At most $27-N_y\le6$ rows do this. Thus at least eleven rows are complete for the class, also forbidden.
+
+There is no regular point at distance two from $x$ in $R$. It would be covered with $x$ and share a missed point with it, giving five surviving blocks through it by the first observation on page 9. Every neighbor of $x$ in $R$ has another regular neighbor because $a\ge2$ everywhere. Those neighbors must therefore be matched within $U(x)$. Thus $a$ is even, either two or four. In both cases $\delta_x\le a-u-2$ implies $u=0$, since $a=4$ requires $\delta_x\ge2$.
+
+Each of the $15+D$ other regulars occurs on at most four retained blocks and at most one pencil block. It needs at least one of the five omitted blocks, and each of the $a$ missed regulars needs two. But every class in a pencil column has size at most four, since its point already occurs on a pencil block and a five would be regular. Thus each symbol occurs at least $22-5\cdot4=2$ times. All exceptions occur in pencil columns because $u=0$, so each belongs to at most one omitted block. Summing $r_B\le3+z_B$ over the five omitted blocks gives capacity $15+D$, short of $15+D+a$.
+
+\secname{The contradiction}
+Now every regular point has $N_x=21$, $a=h_x=3$, $u=\delta_x=0$ and $T_x=9$. If its regular neighbors were independent, each low would see at most one regular, giving $T_x\le6$. Thus the matching has exactly one edge. Every regular belongs to exactly one triangle, so $3\mid16+D$, forcing $D=2$. But $r_Bg_B\le3g_B+z_B$ since $(g_B-z_B)(g_B-1)\ge0$ for integers $g_B\ge0$ and $0\le z_B\le2$. Each regular pencil has sum $9-h_x=6$. Also $\sum g_B=36-2D$ and $\sum z_B=4D$. Counting by pencils and then by blocks gives
+\[
+ 108=18\cdot6=\sum_B r_Bg_B\le3\cdot32+8=104,
+\]
+a contradiction. This excludes 33 blocks. \doneproof
+
+\highlight{\textbf{Lean scope.} \texttt{Packing43.terminalObstruction} proves impossibility assuming degrees four to six, at most two exceptions, no regular four-clique, and for each regular $x$, $a=3$, $u=0$ and $|B\cap U(x)|\le2$ for every block. The preceding arguments are needed to derive these assumptions.}
+\newpage
+
+\head{A packing attaining 32}
+Here is a witness on the points $0,\ldots,42$. Each line of each half-table is a block. To verify the lower bound it suffices to check its size and labels and to compare the $\binom{32}{2}=496$ unordered block pairs. No search code is needed.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{r@{\hspace{10pt}}rrrrrrr@{\hspace{23pt}}r@{\hspace{10pt}}rrrrrrr}
+\toprule
+\textbf{ID}&\multicolumn{7}{c}{\textbf{Points}}&\textbf{ID}&\multicolumn{7}{c}{\textbf{Points}}\\
+\midrule
+\textcolor{teal}{1} & 3 & 8 & 14 & 20 & 26 & 32 & 38 & \textcolor{teal}{17} & 0 & 3 & 7 & 9 & 11 & 13 & 17\\
+\textcolor{teal}{2} & 4 & 9 & 15 & 21 & 27 & 33 & 39 & \textcolor{teal}{18} & 4 & 8 & 13 & 22 & 30 & 36 & 40\\
+\textcolor{teal}{3} & 1 & 8 & 11 & 21 & 23 & 31 & 35 & \textcolor{teal}{19} & 0 & 8 & 12 & 25 & 28 & 39 & 42\\
+\textcolor{teal}{4} & 2 & 9 & 12 & 19 & 24 & 32 & 36 & \textcolor{teal}{20} & 1 & 9 & 10 & 26 & 29 & 37 & 40\\
+\addlinespace[2pt]
+\textcolor{teal}{5} & 5 & 8 & 17 & 19 & 29 & 33 & 41 & \textcolor{teal}{21} & 5 & 9 & 16 & 22 & 25 & 35 & 38\\
+\textcolor{teal}{6} & 6 & 9 & 18 & 20 & 30 & 31 & 42 & \textcolor{teal}{22} & 7 & 8 & 18 & 24 & 27 & 34 & 37\\
+\textcolor{teal}{7} & 1 & 3 & 6 & 19 & 22 & 27 & 28 & \textcolor{teal}{23} & 2 & 3 & 5 & 31 & 34 & 39 & 40\\
+\textcolor{teal}{8} & 2 & 4 & 7 & 20 & 23 & 25 & 29 & \textcolor{teal}{24} & 0 & 4 & 6 & 32 & 35 & 37 & 41\\
+\addlinespace[2pt]
+\textcolor{teal}{9} & 3 & 10 & 18 & 21 & 25 & 36 & 41 & \textcolor{teal}{25} & 3 & 12 & 16 & 23 & 30 & 33 & 37\\
+\textcolor{teal}{10} & 4 & 11 & 16 & 19 & 26 & 34 & 42 & \textcolor{teal}{26} & 4 & 10 & 17 & 24 & 28 & 31 & 38\\
+\textcolor{teal}{11} & 1 & 13 & 16 & 20 & 24 & 39 & 41 & \textcolor{teal}{27} & 2 & 13 & 18 & 26 & 28 & 33 & 35\\
+\textcolor{teal}{12} & 2 & 14 & 17 & 21 & 22 & 37 & 42 & \textcolor{teal}{28} & 0 & 14 & 16 & 27 & 29 & 31 & 36\\
+\addlinespace[2pt]
+\textcolor{teal}{13} & 0 & 15 & 18 & 19 & 23 & 38 & 40 & \textcolor{teal}{29} & 1 & 15 & 17 & 25 & 30 & 32 & 34\\
+\textcolor{teal}{14} & 5 & 11 & 15 & 20 & 28 & 36 & 37 & \textcolor{teal}{30} & 5 & 10 & 13 & 23 & 27 & 32 & 42\\
+\textcolor{teal}{15} & 6 & 12 & 13 & 21 & 29 & 34 & 38 & \textcolor{teal}{31} & 6 & 11 & 14 & 24 & 25 & 33 & 40\\
+\textcolor{teal}{16} & 7 & 10 & 14 & 19 & 30 & 35 & 39 & \textcolor{teal}{32} & 7 & 12 & 15 & 22 & 26 & 31 & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secname{Construction and checks}
+Following the deletion idea in Stinson [1], start with a linear configuration of 45 points and 45 seven-point blocks, each point incident to seven blocks. Delete two points lying on a common block and all blocks incident to either. This removes $7+7-1=13$ blocks. The surviving blocks yield the table above after relabeling.
+
+The script \texttt{verification/construct.py} builds the 45-point configuration using a table of shifts on three copies of the points of $\mathrm{PG}(3,2)$. It checks the incidence conditions before deletion and compares the result with \texttt{packing32.csv}. Nine surviving points have degree six and 34 have degree five, giving $9\cdot6+34\cdot5=224$ incidences.
+
+\highlight{The Lean theorem \texttt{Packing43.exists32} checks the concrete finite sets using \texttt{decide +kernel}. Neither the construction history nor either finite exclusion lemma enters this certificate.}
+\newpage
+
+\head{The 43-cell capacity estimate}
+Let $F$ be a fixed set of 43 coordinates. Consider $k$ words over an alphabet of size 65,536. Each pair differs on at least 13 coordinates in $F$. Fix a reference word and let $c(t)$ count words differing from it on at most $t$ coordinates of $F$. Suppose
+\[
+ N\le c(31)+c(7)+c(0).
+\]
+This is the numerical step considered here from OpenGoat task \texttt{b7073d28c0a8}. Let $P(q)$ denote the assertion that all such data satisfy $N\le k+q$.
+
+\highlight{\textbf{Threshold theorem.} For $2\le q\le43$, $P(q)$ holds if and only if there is no linear packing of $q+1$ seven-sets on 43 points.}
+
+\secname{From supports to blocks}
+The mismatch supports of any two words have union of size at least 13. If some support is empty, every other support has size at least 13, so $c(7)+c(0)\le2$. Otherwise $c(0)=0$. Enlarge each support of size at most seven to a seven-set in $F$. Pairwise unions still have size at least 13. Consequently each pair of enlarged supports meets in at most one point. In the absence of $q+1$ such blocks, $c(7)\le q$. The desired inequality follows in either case since $c(31)\le k$.
+
+\secname{From blocks to words}
+Conversely, given $q+1$ blocks, use 43 coordinates, take the zero reference word and assign a different nonzero symbol to each block. For each block use its symbol on the block and zero elsewhere. Pairwise distances are exactly the sizes of the unions, hence at least 13. With $k=q+1$, we have $c(31)=c(7)=k$, $c(0)=0$. Taking $N=2k$ contradicts $P(q)$. \doneproof
+
+\secname{What follows}
+The theorem \texttt{packing43\_threshold} and the failure of $P(31)$ are checked locally in Lean. The computer-assisted argument on pages 2--13 would give $P(32)$, making 32 the least additive constant. This conclusion applies to the displayed capacity estimate. Realizing the words in a covering problem with additional free coordinates would require a separate argument.
+\newpage
+
+\head{Reproducing the computations}
+Download the \href{https://github.com/Jasonodomjr2/opengoat-research/tree/main/packing43}{\texttt{packing43} directory} and run these commands there on a 64-bit Linux machine with Python 3.10 or later and a C++20 compiler supporting OpenMP. Keep assertions enabled. The scripts compile in temporary directories and compare the output of each starting case, ignoring elapsed time and thread order.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{ll}
+\toprule
+Purpose & Command\\
+\midrule
+Check saved counts and controls & \texttt{python3 check\_exact.py --quick}\\
+Replay Lemmas A and B & \texttt{python3 check\_exact.py --threads 4}\\
+Replay the second test of B & \texttt{python3 exact/audit/verify.py --threads 4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secname{Two ways to check the extension}
+The second test keeps group ordering but omits the extra symmetry and early nonpermutation tests of the principal run. It visits every omitted group, then applies the two clique searches on page 5. Both implementations use the same marked-row normalization and share parts of the enumeration. They differ in the extension test. Both recover a 32-block packing on a positive control.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrrr}
+\toprule
+Counter & Main, $p\ge10$ & Audit, $p\ge11$ & Meaning\\
+\midrule
+Array visits & 93,223 & 156,612 & With repetitions\\
+Column trials & 125,329 & 1,096,284 & Reaching generation\\
+Candidate blocks & 959,001 & 3,896,788 & Before compatibility search\\
+Extensions to 33 & 0 & 0 & Witnesses sought\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secname{Where independent checking matters most}
+A fresh implementation could use different representatives for the first column and compare the resulting arrays up to relabeling. The group ordering and cost lower bounds deserve close review. The two searches do not supply formal proof certificates. The \texttt{lean} directory lists the statements checked in Lean and their assumptions.
+
+\secname{References}
+{\small
+[1] D. R. Stinson, \href{https://doi.org/10.1017/S1446788700021728}{\emph{Pair-packings and projective planes}}, J. Austral. Math. Soc. A 37 (1984), \S3, especially Lemmas 3.11--3.13.\\[3pt]
+[2] A. E. Brouwer, \href{https://aeb.win.tue.nl/codes/Andw.html}{\emph{Bounds for constant weight codes}}, table $A(n,12,7)$, row for $n=43$. Consulted 13 December 2026.\\[3pt]
+[3] A. Sadhu, \href{https://arxiv.org/abs/2608.01606v3}{\emph{Optimal Hexary Packing Arrays}}, arXiv:2608.01606v3, 26 November 2026, Theorem 1.1 and \S4.}
+\end{document}
