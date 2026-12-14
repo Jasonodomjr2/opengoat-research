@@ -1,0 +1,234 @@
+Lean 4.36.0. Final audit on the compiled modules
+Packing43.interval32_34 : Packing43.HasBlocks 32 ∧ ¬Packing43.HasBlocks 35 ∧ Packing43.Bound 34 ∧ ¬Packing43.Bound 31
+Packing43.onlyProfile34 (B : Fin 34 → Finset (Fin 43)) (size : ∀ (i : Fin 34), (B i).card = 7)
+  (linear : ∀ (i j : Fin 34), i ≠ j → (B i ∩ B j).card ≤ 1) :
+  (∀ (x : Packing43.Pt), (Packing43.Upgrade.pen B x).card = 5 ∨ (Packing43.Upgrade.pen B x).card = 6) ∧
+    Packing43.frequency34 B 5 = 20 ∧
+      Packing43.frequency34 B 6 = 23 ∧
+        ∑ i, Packing43.Upgrade.ThirtyFour.g B i = 32 ∧
+          1 ≤ (Packing43.Upgrade.ThirtyFour.highRows B).card ∧
+            (Packing43.Upgrade.ThirtyFour.highRows B).card ≤ 6 ∧
+              ∀ (i : Packing43.Upgrade.ThirtyFour.Idx), Packing43.Upgrade.ThirtyFour.g B i ≤ 4
+Packing43.Words24.unorderedMisses (W : Fin 24 → Packing43.Normal.Word)
+  (sparse : ∀ (i k : Fin 24), i ≠ k → Packing43.Normal.agreements (W i) (W k) ≤ 1) :
+  14 ≤ ∑ i, ∑ k, if i < k ∧ Packing43.Normal.agreements (W i) (W k) = 0 then 1 else 0
+Packing43.exact32_of_minimal (test : Packing43.Sparse.CheckMinimal) :
+  Packing43.HasBlocks 32 ∧ ¬Packing43.HasBlocks 33 ∧ Packing43.Bound 32 ∧ ¬Packing43.Bound 31
+'Packing43.interval32_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.onlyProfile34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.forcedDisjointPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.fourteenMisses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Words24.unorderedMisses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Control.controlValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Sparse.sufficientOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.no33_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.exact32_of_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit43
+
+Additional successful leanchecker runs, collated by dependency, with SHA-256 of each source.
+Replaying Five 445a18e76d760b05181a7549a2733e1ead159b563bb39b0d94e967ece5c3fede
+replaying Five
+Replaying For13 84c9eea16c82e9e7ccc935f801199e8af010452b6bc1f8e3cc51a21de07fdcf4
+replaying For13
+Replaying Defs13 633632a01655c39757fd0d306c134316072a594c9ea2f606e02a7eddaa4004c7
+replaying Defs13
+Replaying Orbit13 a730741b7c8519cc75b5a8b49f413d51b7dee5b028896f7d04ac7de78b14bd3b
+replaying Orbit13
+Replaying SeedSix24Big d6b4dddfc63e8f2b623ad2ff9a6e49178a9cc0776df45801a126fa6cb4238c5b
+replaying SeedSix24Big
+Replaying Six24Rows13 dbc16e3b872fcf68f574f14660956045da0f7f32aa426992c8bd91c75f53846f
+replaying Six24Rows13
+Replaying Six24Reduce13 e41f41c2cf9996603673d120247be852794dc9d075fb4b23b02626619f4ff412
+replaying Six24Reduce13
+Replaying Pair13 4a5f656d31dcaadb6885201d63e686b77df9d601698081231c249aff3bb1516f
+replaying Pair13
+Replaying Pool13 a3f076be243c087e78ebdad5dfb51bcee61b2294480a3545949af3dd076cfdbb
+replaying Pool13
+Replaying Step13 f00c86309152a2ad59d5fb93732e81bd618f9bee79df5996fb1166acdb604577
+replaying Step13
+Replaying Price13Search b69fffea4bafadf05e191ad9b12296b26eb4f1582ca376a1f73e4de30a2e0228
+replaying Price13Search
+Replaying Price13Part00 bef317a82601ffa140e325054898acfcc020c9b883fcf9f0f48d0abb3a3b9866
+replaying Price13Part00
+Replaying Price13Part01 9da244f922b837c8af8ee2ee7af2f58c44d736162d3d564ff80288fc46b8c53e
+replaying Price13Part01
+Replaying Price13Part02 cb3de4df90b1c2fb43f04cfd22ab14bef0d589f3fe7eff6601bc5d3e40a4e2b7
+replaying Price13Part02
+Replaying Price13Part03 a78e3d16fab8603f1756cbfa5bf4a2b603abb52eb63a2d786cf357745e29cdec
+replaying Price13Part03
+Replaying Price13Part04 206b39d8f7a96008bf749603a7e149fd6cda8fabf45957fee3968d70e2eb6ac0
+replaying Price13Part04
+Replaying Price13Part05 ef8d58e0be90576bee046a1c5429fb55d1b325c29c4ed4a2e4305c2eb29161e8
+replaying Price13Part05
+Replaying Price13Part06 14f3994e0532eec1f138cfeb151654cd297cfe5ba5ff19addff620138ec63b6a
+replaying Price13Part06
+Replaying Price13Part07 b1847f404e476a000d2c4819aca52b10fb97718ee231ac5bf0f71c5831e443f8
+replaying Price13Part07
+Replaying Price13Part08 96b92ad055735d2840c4a0622b4a472f089b72577e69a23d6a7e0e6a3ac1ea49
+replaying Price13Part08
+Replaying Price13Part09 e1b24f0e87d4ca870f206afa485eac390ff1145266d8e8fd6ff165cd80c5bc2f
+replaying Price13Part09
+Replaying Price13Part10 1a4161ca039a8f12d572269e05fb2c35816bb36912b433f2a8341733afaafaf7
+replaying Price13Part10
+Replaying Price13Part11 0c1865b447c225d788cebe591429e2ee3d0b137e129dc9df160932759f0a43db
+replaying Price13Part11
+Replaying Price13Part12 00b6b099a5cacb5d4b9fa4f11fb6b0e3e3fb14a4e448217d82f6f752e3fcaa0e
+replaying Price13Part12
+Replaying Price13Part13 db29a97d3cce943c034222c41d460b18284e13c51d05e7ca556f1a313e7d187b
+replaying Price13Part13
+Replaying Price13Part14 57112bf97f99c9f09d47b149c55b07d566700f3db85021ebe90e8f2870245715
+replaying Price13Part14
+Replaying Price13Part15 9d3de1545427cffe02b471055502ee2432062a01a334da7f81c0d76d914846f8
+replaying Price13Part15
+Replaying Price13Part16 67e24244bf24b78dda74a07cbd3070746c46b8044a1d6f5a4e0bad902b79646f
+replaying Price13Part16
+Replaying Price13Part17 82447f01ab7b198c90fee82e4da83d587d9de161e70c9f617960f12316fe16f5
+replaying Price13Part17
+Replaying Price13Part18 ef3625565b93f6b5e8f13fc22eefc72669e726ea60e12bf02fbc1ed14f92b9f4
+replaying Price13Part18
+Replaying Price13Checks e07d8f687472980ef0678cbcf3b660d10a182fd428fc80155d4b9b066dee1848
+replaying Price13Checks
+Replaying BandProof 38eaf234a89fd5a31c01c65f8cb99f3f001fa6082aac5661a79f6ed4d09ebb6e
+replaying BandProof
+Replaying Price13Proof cbb68b6694eddc2e1b05ed16d8a48210934913ce5902ac4c3114b5ec988e305e
+replaying Price13Proof
+Replaying Price13Final 3236f766f65de3ebbc12e6b20eb2448f7a204c1fbaaf45786fed9bc922d8088a
+replaying Price13Final
+Replaying Terminal13 d58ae68ff5c15718694ecaed493f99d55dd5dd9b757494c2d27b182d7bae04b0
+replaying Terminal13
+Replaying Terminal13Proof 3011152642d566c9037b633cb654e071ebb4710395c58088a493a1a5dac15fba
+replaying Terminal13Proof
+Replaying Check13 d7c63e6a0113f2c1744886b59406ac9d9e3ef7f6b217d1f7989ecbfdc6955dbb
+replaying Check13
+Replaying CThirteen0 2b4f0787bce93bc40d597ad6b9e8818fe29f2930604f3048eca39e895fe1d72b
+replaying CThirteen0
+Replaying CThirteen1 ad55c63e86fa562999e5ea5279b395f29bf71551b0932e1be259a16d9951a880
+replaying CThirteen1
+Replaying CThirteen2 ebc051aa5e140006fe362a885481422abb63eab3be3be9bfc744e3c759ccce7b
+replaying CThirteen2
+Replaying CThirteen3 f44b944efddd51bbdd9d91604cdc189c0f8838b4c5aa8508e541cfb1202a5cae
+replaying CThirteen3
+Replaying CThirteen4 5a45934cff562ffaa5828bb5021d1dee23a7303c4a96ac3f0bdd64f8f69df726
+replaying CThirteen4
+Replaying CThirteen5 1153505c70446e5bff1696b52ae9a26a875decfc9ddeef0b8e2342d9b93cb6cc
+replaying CThirteen5
+Replaying SixCover13 80179fb171e1798a0733e0b4e8e180deabd8ff6ee7301a0d08cffcd0aef613a7
+replaying SixCover13
+Replaying Bound13 4440e3314ba7bd0e9d96e5c22e27c96de53934ea1b2347c3d520ff304bd84982
+replaying Bound13
+Replaying Matching34 53e2aae6db62bd616bf217c1cbf7ce081e7eadec2c3e5c1d57f2108e5d53be8c
+replaying Matching34
+Replaying Bundle 427c2efdb98e0fea0a426ea6345025fecec8dddf1019cfe226a6ff5a99cd71e3
+replaying Bundle
+Replaying BundleColumns eaded77d5d2a09c9e0517df8b478377cf47961f64365ba983445dccb313a54a8
+replaying BundleColumns
+Replaying BundleSeparate 8f576ec24f4e7b526f2efccfbd8a6fe3f62eef104d698154e203dafce89d6438
+replaying BundleSeparate
+Replaying SixClique34 ffffa29d6447cba87df4a929fe85719c355feeb24a4d6af0fa657690ace2c139
+replaying SixClique34
+Replaying NoMatching 120fe00370651db8a5c2bd624ef8bf116777f4bc0f1c7f25811011a55929abb4
+replaying NoMatching
+Replaying Prefix 23911b3a04f585457a219f5638bc64b67ba1010a6bc8957d380caab120902ba0
+replaying Prefix
+Replaying FourCommon 97a2fca827064236bc18806894257ad942179e227f9f3e55927bb495bbdbb702
+replaying FourCommon
+Replaying FiveCommon e8e5406c14178ec3de91e71f24f68c6df6650729409a8a9438a655c29673114f
+replaying FiveCommon
+Replaying FourSearch d8dc59fdd49d725548a2bd3585f2075a9c132686895ac5119ec17304c028bc2b
+replaying FourSearch
+Replaying FourGeometry 8fed8d8224186c79e566bdc8f04e604636c21c59d97326ba63002ac786ca13f0
+replaying FourGeometry
+Replaying FourFifteen 4d6a83b98ad76a2d06247e61c74b27a8d89cf5468c81e446df942cdc57919dc2
+replaying FourFifteen
+Replaying SparseCases 7f90fdcb423268357683e41b2b649c06e17e3bd3235aca2c2a93fc3a9a297501
+replaying SparseCases
+Replaying BoundKept13 a9d5dc215d9a08658d99ae8ae38ef3b3099f2587ce5a2fef94f74fa9d4b14120
+replaying BoundKept13
+Replaying WeakDefs b5b1dc282496df4acb1c43e7df5d80a764393633143a0e729041fde0a64b5e62
+replaying WeakDefs
+Replaying WeakMoment c9705b2ba7337b003cc3d627cb94e6fe6b2dbb7f140177900bb0b2b100652721
+replaying WeakMoment
+Replaying WeakLow 938b5e5a302f48f5ece809301a01283309cb8b457d4240a4cea919f799be6617
+replaying WeakLow
+Replaying WeakUnmatched e3e5726edd1ee23903fcdc41b21cfcac597a040d5231edd537d2a4289b5a7a24
+replaying WeakUnmatched
+Replaying WeakTriangle 9520f0c664daf7218671ee7162b664ed91982511799240c428542c86a4294b9e
+replaying WeakTriangle
+Replaying WeakMore 3e182050a44688b55311ab0c3e445e3b56b206f6040879a4ea1da38920b1b3eb
+replaying WeakMore
+Replaying WeakExtra fe7fa37ccc84c99a3d50ef724e75fa6180a5cb6301c0677395585c7b408494fc
+replaying WeakExtra
+Replaying WeakUnique be47270c928c3984d3eb80b03fb68649451d1ca07155ab9b0c09d79fdfc156a5
+replaying WeakUnique
+Replaying WeakIsolated f88eae01a86fc4543c80dba08531882ccf3ca42a30d36780a44caf89c64a5097
+replaying WeakIsolated
+Replaying WeakLo5 ddf00e6de4a445e482f0ded435c600f60abb1a8f9338bbf254e2c07ab3fa9d15
+replaying WeakLo5
+Replaying WeakGraph a46b87fc46156b222fbfae0b03b378788fd295f7b9a22109f5bf167b112e967b
+replaying WeakGraph
+Replaying WeakHigh 5bdb5257863ba8d85ede7ec9c542225e096d80fb84bcf3f46edf5008bbc90c44
+replaying WeakHigh
+Replaying H3Small ef29b704239542bc12dc4a279cf613cbb59a4d58fc1436a82fb7257d6d5d0c1a
+replaying H3Small
+Replaying WeakHub e7b5615e0e59ca0b6fd2ae447a1e3bcd59e290f9930cb5b3cb43c3db0a9b819c
+replaying WeakHub
+Replaying HighClique 779a6107132c8d6a24e590fd28f5a4cefa526ec825332348342180d11f9c3edb
+replaying HighClique
+Replaying WeakWider be6a2aa7b4acbfe30c772e7783255b20d58bb37dbf19bc26d059a45664a09adf
+replaying WeakWider
+Replaying WeakWeight 8f80cdcb8bbfcdd7c2f4eaa91ed8739a7b2560fda9b42c58fd7c54eb087adc91
+replaying WeakWeight
+Replaying WeakLocal b68cc40e3175213d2961590365d3fbac447f13a90ab409d6fb6e4a623b644f8a
+replaying WeakLocal
+Replaying WeakFinish 2bf99f9791294106141a06c56d80f371632abb64b6154b35dd366c55790fa84c
+replaying WeakFinish
+Replaying WeakOwners fa137560e51c360e82c23e36f35b910a13381867a37233ecb47264c12c719b87
+replaying WeakOwners
+Replaying WeakFinish5 adf82a2255e725f621459d943625e778437734c7a6f635b7f57fb277ee891ca3
+replaying WeakFinish5
+Replaying FiveNew 3c285177ab15f680145e6e4c48aa8786754a54eabd3fcd146ec52b707cabe4eb
+replaying FiveNew
+Replaying WeakSummary 57fa40806bd36997e28943e4fd181b7b35909ecbc60c506edb042484db0b6944
+replaying WeakSummary
+Replaying SparsePrune fa5da3997784b6e717e9481e463f0f4d756885276fdedffc876daa2012aeec4d
+replaying SparsePrune
+Replaying SparseOrbit 4c56f33dda006000ba726dd03038ddb24f47ca88e1b7a2856a7c852d853755e3
+replaying SparseOrbit
+Replaying SparseDominance db85fef981479f0a273093e1a1b2aea67f21bfd2d75dc4e6e57eb7176541e686
+replaying SparseDominance
+Replaying Penalty34 7a3313601dae29f0ae4208afc20f956d997b173574781fbd532f70964e99691f
+replaying Penalty34
+Replaying SparseExact c76f020b06c3f109971d5283d1664262b5ded1df093c54a72fb21b6eddd7b8fd
+replaying SparseExact
+Replaying NoSpecialZero 2365329f43e17e51246bfcdea0f06729cffd947e41fe47479396dee9817fa70c
+replaying NoSpecialZero
+Replaying Multiplicity 0daa1e6b235fe2d21e32b5207c561169509d1ecfb485509ac857f16a63079769
+replaying Multiplicity
+Replaying MultUpper da44d24f3e226355bc4ebd0488093d13d4d30bf9fc8d9da69e4a60e96eedb906
+replaying MultUpper
+Replaying Double34 8630e4d28d9f14409690963a9b5c60498d0675d2aefc8595320722be55c654a8
+replaying Double34
+Replaying ZeroSum 616ff4476a6acd0953da567947c352e593bb7c0afd31e077963105ae04d05e8b
+replaying ZeroSum
+Replaying ZeroCases 94c0bf14e7f5fa88ec2de69d9a8567bc45fbe8872a0c7ab2caf9e2b8a910cb4b
+replaying ZeroCases
+Replaying LowTriple 09ecec759df9369735b9ed55da313e523c3e1b9e182ac5fdb6123b8471685dd1
+replaying LowTriple
+Replaying ZeroEight 3f1c76a6aab00711cd43c4d5412f673d98539ce0f12302dd7ad9493ec8ec6ba1
+replaying ZeroEight
+Replaying EightShape 7b8b8dac7dd9d5055b1ca64469bc43a7a5e2dc8ec71e8ba452706e82f134d1ff
+replaying EightShape
+Replaying NoEight ca49946c5eb2cc119495645f188139937267f116893e897680620731fa7fc6be
+replaying NoEight
+Replaying OnlyProfile 8cc3cedd9d6a3cbd5fd39e519b328b238f9f25b0c1bc84ef4de45674ab6aba41
+replaying OnlyProfile
+Replaying Array13 c927efbcfa304b0a839e21231d2740cacfefc05de4f4bebd234ea41f80827101
+replaying Array13
+Replaying Words24 0cb7a06bc0571e168ee606bd7f8631ef08d83061549f94920a81d351bc7d0976
+replaying Words24
+Replaying SparseOrder d9c8b9225fdffb0b72da6c06bc99e1ebedebd4f52cf1cb952788b9f9cbabba80
+replaying SparseOrder
+Replaying SparseCost 14c9c167716725c063101301923632f06e58a93d2e1a57116ddde33705be9513
+replaying SparseCost
+Replaying SparseControl 4aa4deaf8b8535315401c1f9d613f26ad2f4927365b13a1e5e2215340f1524df
+replaying SparseControl

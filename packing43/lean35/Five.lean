@@ -30,19 +30,19 @@ private theorem twoMisses (x : Pt) (hx : x ∈ reg B) :
   omega
 
 include cl hc in
-private theorem threeExterior : (exterior B C).card = 3 := by
+theorem threeExterior : (exterior B C).card = 3 := by
   have := exteriorCard B C cl
   omega
 
 include size degree cl hc in
-private theorem elevenRegular (noExc : exc B = ∅) :
+theorem elevenRegular (noExc : exc B = ∅) :
     (reg B \ C).card = 11 := by
   have r := regularCount B size degree
   rw [noExc, card_empty] at r
   rw [card_sdiff_of_subset cl.reg, r, hc]
 
 include size linear degree in
-private theorem exteriorBalance (noExc : exc B = ∅) (i : Ix) (hi : i ∈ exterior B C) :
+theorem exteriorBalance (noExc : exc B = ∅) (i : Ix) (hi : i ∈ exterior B C) :
     ((reg B \ C) ∩ B i).card + disjointCount B i = 4 := by
   have h := blockBalance B size linear degree i
   rw [noExc, empty_inter, card_empty, Nat.add_zero] at h
@@ -123,7 +123,7 @@ private theorem chargeExterior (noExc : exc B = ∅) (i : Ix) (hi : i ∈ exteri
     omega
   · omega
 
-private theorem exteriorTranspose (T : Finset Pt) (w : Pt → ℕ) :
+theorem exteriorTranspose (T : Finset Pt) (w : Pt → ℕ) :
     (∑ i ∈ exterior B C, ∑ y ∈ T ∩ B i, w y) =
       ∑ y ∈ T, outsideDegree B C y * w y := by
   have t := weightedIncidences (exterior B C) T (pencil B) w
@@ -172,7 +172,7 @@ theorem noFiveOrdinary (noExc : exc B = ∅) : False := by
 
 
 /- A repeated point belongs to at least two exterior blocks. -/
-private def repeated : Finset Pt := univ.filter (fun y => 2 ≤ outsideDegree B C y)
+def repeated : Finset Pt := univ.filter (fun y => 2 ≤ outsideDegree B C y)
 
 private theorem exteriorSum (T : Finset Pt) :
     (∑ y ∈ T, outsideDegree B C y) = ∑ i ∈ exterior B C, (T ∩ B i).card := by
@@ -180,7 +180,7 @@ private theorem exteriorSum (T : Finset Pt) :
     using! (exteriorTranspose B C T (fun _ => 1)).symm
 
 include size linear degree cl hc in
-private theorem repeatedInPair (x : Pt) (hx : x ∈ C) :
+theorem repeatedInPair (x : Pt) (hx : x ∈ C) :
     ∃ t ∈ wSet B C x, t ∈ repeated B C := by
   have c := wSetCard B size linear degree C cl x hx
   have e := threeExterior B C cl hc
@@ -198,7 +198,7 @@ private theorem repeatedInPair (x : Pt) (hx : x ∈ C) :
   omega
 
 include linear cl hc in
-private theorem repeatedCard : (repeated B C).card ≤ 3 := by
+theorem repeatedCard : (repeated B C).card ≤ 3 := by
   let E := exterior B C
   let R := repeated B C
   have ce : E.card = 3 := threeExterior B C cl hc
@@ -373,7 +373,7 @@ private theorem exceptionalAtLeastTwo (y : Pt) (ey : y ∈ exc B) (hy : y ∉ C)
 the full capacity for repeated points. A pair avoiding the exceptional
 point requires a fourth repeated point. -/
 include size linear degree highCommon cl hc in
-private theorem noFiveExceptional (y : Pt) (ey : y ∈ exc B) : False := by
+theorem noFiveExceptional (y : Pt) (ey : y ∈ exc B) : False := by
   have d : (pencil B y).card = 4 := (mem_filter.mp ey).2
   have hy : y ∉ C := fun cy => by
     have : (pencil B y).card = 6 := (mem_filter.mp (cl.reg cy)).2

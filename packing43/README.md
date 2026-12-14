@@ -2,7 +2,7 @@
 
 **Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
 
-**Locally verified in Lean** $32 \le A(43,12,7) \le 34$. The [new formal proof](lean35/README.md) checks a 32-block example and rules out 35 blocks. It also reduces the exact result to one finite extension statement. Start with the [main theorem](lean35/Bound34.lean) and the [two possible degree profiles at 34](lean35/Profile34.lean).
+**Locally verified in Lean** $32 \le A(43,12,7) \le 34$. The [new formal proof](lean35/README.md) checks a 32-block example and rules out 35 blocks. Start with the [main theorem](lean35/Bound34.lean) and [audit](lean35/audit.log). A 34-block packing would require exactly 20 points of degree five and 23 of degree six. [OnlyProfile.lean](lean35/OnlyProfile.lean) rules out the degree-four alternative left by the previous revision.
 
 **Proposed exact value** $A(43,12,7)=32$. The [16-page paper](Packing-43-Exact-32.pdf) gives a computer-assisted exclusion of 33 blocks and the concrete 32-block construction. [TeX source](Packing-43-Exact-32.tex) contains the mathematical text. The PDF adds headers, page numbers and bookmarks.
 
@@ -15,6 +15,9 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
 | Upper bound 34 | [Lean theorem](lean35/Bound34.lean) and [projection argument](lean35/Smaller.lean) | Unconditional. A 35-block family would yield 24 rows with at most ten disjoint pairs. |
 | Upper bound 35 | [Lean proof and certificates](lean35/README.md) | Unconditional. The degree-seven obstruction uses 56 and 793 normalized cases. |
+| Standalone array theorem | [Words24.lean](lean35/Words24.lean) | Among 24 words of length seven on six symbols with pairwise agreement at most one, at least 14 unordered pairs disagree in every position. |
+| Restrictions at 34 | [OnlyProfile.lean](lean35/OnlyProfile.lean) | Exactly 16 disjoint pairs. Between one and six blocks have at least two disjoint neighbors, and no block has more than four. |
+| Alternative route to 32 | [Lean reduction](lean35/SparseExact.lean) and [three finite tests](sparse/Sparse.md) | Conditional on the remaining finite test. The C++ replay found no witnesses. |
 | Array inequalities | [Lean reductions](lean/Moments.lean) | Shifted moment bound and the case reductions for 23 and 24 rows |
 | Lemma A | [23-row search](lemma/Unified.md) | At least twelve pairs agree nowhere. An array attaining twelve is included. |
 | Lemma B | [Main run](exact/extension/README.md) and [clique audit](exact/audit/README.md) | No extension from the specified 21-row cases. The two programs share parts of the initial enumeration. |
@@ -22,7 +25,11 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Final contradiction | [Conditional Lean theorem](lean/Terminal.lean) | Proved from explicit structural assumptions listed in the [Lean notes](lean/README.md) |
 | Capacity threshold | [Lean equivalence](lean/Packing43.lean) | The displayed capacity estimate on 43 fixed cells at separation 13 admits $N\le k+32$ exactly when a 33-block packing is impossible. |
 
-**The upper bound of 32 is still conditional in Lean.** Its remaining assumption is [Normal.SearchB](lean35/Extend.lean). The original paper uses different intermediate lemmas. A separate OpenGoat proposal requests the 33-block obstruction. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
+**The upper bound of 32 is still conditional in Lean.** There are now two routes. The first assumes [Normal.SearchB](lean35/Extend.lean). The second assumes [Sparse.CheckMinimal](lean35/SparseDominance.lean), a smaller search on 40 starting triples. Either premise would suffice. Both have computational support and neither is a proved theorem here. The original paper uses different intermediate lemmas. A separate OpenGoat proposal requests the 33-block obstruction. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
+
+## Latest verification
+
+For all 182 Lean modules use [these instructions](lean35/README.md). The [sparse checker](sparse/Sparse.md) includes a separate reproduction procedure. A further [exploratory reduction to 23 rows](sparse/Next23.md) and [C++ test](sparse/next23.cpp) concern the intermediate bound of 33. This exploratory material requires review and is outside the Lean proof.
 
 ## Reproduce the finite parts
 

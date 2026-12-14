@@ -1,0 +1,6 @@
+Direct control with 14 ordinary rows, 6 marks and 4 misses.
+3 rows: 10640 normalized cases, 40 components. Size histogram [(20, 1), (60, 1), (120, 1), (180, 16), (360, 21)]
+All 40 Lean triples agree in order.
+4051 tails and 16410601 ordered agreement counts.
+Sparse.cpp matches all tables and 40 seeds.
+PASS for initial coverage and agreement tables.
