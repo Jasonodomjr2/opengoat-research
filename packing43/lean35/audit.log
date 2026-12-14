@@ -232,3 +232,7 @@ Replaying SparseCost 14c9c167716725c063101301923632f06e58a93d2e1a57116ddde33705b
 replaying SparseCost
 Replaying SparseControl 4aa4deaf8b8535315401c1f9d613f26ad2f4927365b13a1e5e2215340f1524df
 replaying SparseControl
+
+Sharpness witness
+'Packing43.Words24.sharpFourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Sharp24

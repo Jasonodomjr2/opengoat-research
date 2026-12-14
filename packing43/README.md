@@ -15,7 +15,7 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
 | Upper bound 34 | [Lean theorem](lean35/Bound34.lean) and [projection argument](lean35/Smaller.lean) | Unconditional. A 35-block family would yield 24 rows with at most ten disjoint pairs. |
 | Upper bound 35 | [Lean proof and certificates](lean35/README.md) | Unconditional. The degree-seven obstruction uses 56 and 793 normalized cases. |
-| Standalone array theorem | [Words24.lean](lean35/Words24.lean) | Among 24 words of length seven on six symbols with pairwise agreement at most one, at least 14 unordered pairs disagree in every position. |
+| Standalone array theorem | [Sharp24.lean](lean35/Sharp24.lean) | Among 24 words of length seven on six symbols with pairwise agreement at most one, the minimum number of unordered pairs disagreeing in every position is exactly 14. Lean verifies both the lower bound and an example attaining it. |
 | Restrictions at 34 | [OnlyProfile.lean](lean35/OnlyProfile.lean) | Exactly 16 disjoint pairs. Between one and six blocks have at least two disjoint neighbors, and no block has more than four. |
 | Alternative route to 32 | [Lean reduction](lean35/SparseExact.lean) and [three finite tests](sparse/Sparse.md) | Conditional on the remaining finite test. The C++ replay found no witnesses. |
 | Array inequalities | [Lean reductions](lean/Moments.lean) | Shifted moment bound and the case reductions for 23 and 24 rows |
@@ -29,7 +29,7 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 
 ## Latest verification
 
-For all 182 Lean modules use [these instructions](lean35/README.md). The [sparse checker](sparse/Sparse.md) includes a separate reproduction procedure. A further [exploratory reduction to 23 rows](sparse/Next23.md) and [C++ test](sparse/next23.cpp) concern the intermediate bound of 33. This exploratory material requires review and is outside the Lean proof.
+For all 183 Lean modules use [these instructions](lean35/README.md). The [sparse checker](sparse/Sparse.md) includes a separate reproduction procedure. A further [exploratory reduction to 23 rows](sparse/Next23.md) and [C++ test](sparse/next23.cpp) concern the intermediate bound of 33. This exploratory material requires review and is outside the Lean proof.
 
 ## Reproduce the finite parts
 

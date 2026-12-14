@@ -22,7 +22,7 @@ lake env bash checkAll.sh --replay
 
 The script builds the files in [dependency order](orderAll.txt) and replays each module with `leanchecker` against its imports. Omit `--replay` to compile only. The proof certificates are part of the Lean sources. No solver, C++ executable or generator is needed. The pinned versions are Lean 4.36.0 and mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. An obsolete spelling of an if-lemma in Thin.lean produces a nonfatal deprecation warning on this version.
 
-The full order has 182 modules. [Audit43.lean](Audit43.lean) imports the endpoints. The [audit log](audit.log) shows the types and axiom reports, followed by the incremental kernel replays. All modules passed local Lean compilation and replay in stages. The full script is provided for a fresh reproduction. For just the earlier 34 upper bound, use `lake env bash check34.sh --replay`.
+The full order has 183 modules. [Audit43.lean](Audit43.lean) imports the endpoints. [Sharp24.lean](Sharp24.lean) is checked separately at the end. The [audit log](audit.log) shows the types and axiom reports, followed by the incremental kernel replays. All modules passed local Lean compilation and replay in stages. The full script is provided for a fresh reproduction. For just the earlier 34 upper bound, use `lake env bash check34.sh --replay`.
 
 ## Statements worth inspecting
 
@@ -68,7 +68,7 @@ Suppose 33 blocks exist and a point occurs seven times. Removing this point leav
 
 ## Stronger array result and the sole remaining profile
 
-[Bound13.lean](Bound13.lean) excludes even 13 disjoint pairs in the 24-row projection. [Array13.lean](Array13.lean) removes the size requirement on every unselected row. [Words24.lean](Words24.lean) then proves a statement about arbitrary words, with no packing assumption. The ordered count is even by swapping the two indices. The lower bound of 28 ordered misses gives 14 unordered misses. No claim of sharpness is made.
+[Bound13.lean](Bound13.lean) excludes even 13 disjoint pairs in the 24-row projection. [Array13.lean](Array13.lean) removes the size requirement on every unselected row. [Words24.lean](Words24.lean) then proves a statement about arbitrary words, with no packing assumption. The ordered count is even by swapping the two indices. The lower bound of 28 ordered misses gives 14 unordered misses. [Sharp24.lean](Sharp24.lean) checks the first explicit example from [arrays24/all.out](../arrays24/all.out) against every pair. The lower bound is attained, so the minimum is exactly 14. This does not settle uniqueness.
 
 In a hypothetical 34-block family let $g_i$ count blocks disjoint from block $i$. A regular point occurs six times. At most 23 of the 28 blocks off its pencil can meet all six pencil blocks. [Pool13.lean](Pool13.lean) proves that the six pencil blocks consequently have at least five disjoint incidences between them and the outside blocks.
 
