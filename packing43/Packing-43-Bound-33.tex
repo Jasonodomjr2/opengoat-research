@@ -1,0 +1,336 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.91in,bottom=0.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,mathpazo,microtype,helvet,xcolor,hyperref}
+\renewcommand{\ttdefault}{lmtt}
+\definecolor{ink}{HTML}{152D3D}\definecolor{teal}{HTML}{10655F}\definecolor{soft}{HTML}{E8F3F0}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Linear packings of seven-sets on 43 points},pdfauthor={Jasonodomjr2, with ChatGPT}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .4pt minus .5pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+\pagestyle{empty}\raggedbottom
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\secname}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{teal}\fontsize{12}{14}\selectfont #1\par}\nobreak}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup\par}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\C}[2]{\tbinom{#1}{#2}}
+\newcommand{\doneproof}{\hfill\(\square\)}
+\begin{document}\color{ink}
+{\fontsize{26}{30}\selectfont Linear packings of seven-sets\\on 43 points\par}
+\vspace{2pt}
+{\sffamily\small Jasonodomjr2 \enspace\textperiodcentered\enspace With ChatGPT \enspace\textperiodcentered\enspace 13 December 2026\par}
+\vspace{5pt}
+\highlight{\textbf{Proposed result.} A family of seven-element subsets of a 43-point set in which distinct members share at most one point has size at most \textbf{33}. A known construction has size 32. This leaves one question. Does a family of 33 exist?}
+
+For binary words of weight seven, the Hamming distance between the words with supports $B,C$ is $14-2|B\cap C|$. Thus we seek the constant-weight code number $A(43,12,7)$. Stinson [1] and Brouwer's table [2] give the interval $32$ to $38$. We propose narrowing it to
+\[
+ \boxed{\quad 32\le A(43,12,7)\le33.\quad}
+\]
+
+\secname{The key observation}
+Suppose 34 blocks exist. We can choose a point and turn many of the blocks into rows of a seven-column array over six symbols. Two rows agree in at most one place. Whenever the corresponding blocks are disjoint, the two rows agree nowhere.
+
+Counting disjoint blocks lets us select 23 rows with at most 11 pairs that agree nowhere. We give a computer-assisted proof that \textbf{every such array of 23 rows has at least 12 of these pairs}. This extra condition on pairs is what makes the argument work. A bound on the number of rows alone would leave 23 rows possible.
+
+\secname{Guide to the evidence}
+\textbf{Pages 2--4.} The reduction to 23 rows, an inequality that isolates a small class of cases, and two finite searches. The searches adapt the normalization used by Sadhu [3] to a different extremal question. This proof does not assume his numerical upper bound.
+
+\textbf{Pages 5--6.} An example attaining 12 uncovered pairs, a shorter verifier, and a test of possible improvements to a known construction. A larger family can retain at most 23 blocks of this 32-block example.
+
+\textbf{Pages 7--11.} A separate theorem for every integer $q\ge6$. It shows how to complete two missing transversals and gives a second route to the weaker upper bound 34, using Sadhu's result. We include a separate implementation checking that input.
+
+\secname{Status}
+Research draft for independent review. The accompanying source code, data and logs make the finite steps reproducible. The arguments have not been checked in a proof assistant. No claim of priority, peer review or project acceptance is made.
+\newpage
+
+\head{From 34 blocks to 23 rows}
+Call a seven-column array on six symbols a \emph{packing array} if distinct rows agree in at most one coordinate. Its \emph{leave} is the graph joining rows agreeing nowhere.
+\highlight{\textbf{Lemma A (finite).} Every packing array of 23 rows has at least 12 edges in its leave.}
+Pages 3--4 establish this lemma. It also excludes any array on $N\ge23$ rows with at most $N-12$ edges. Delete a row incident to an edge whenever possible, or any row if no edge remains. After $N-23$ deletions there are at most 11 edges.
+
+\secname{Proof of the proposed upper bound}
+Take 34 blocks, passing to a subfamily if necessary. Point $x$ belongs to $d_x\le7$ blocks since each uses six different companions. Set $f_x=6-d_x$ and $D=\sum_x f_x(f_x-1)/2$. Then $\sum_x f_x=20$ and $D\ge0$, even if some $f_x=-1$. Each intersecting pair is counted once at its common point. Hence the number of disjoint pairs is
+\[
+ e=\C{34}{2}-\sum_x\C{d_x}{2}=561-43\cdot15+5\cdot20-D=16-D.
+\]
+If $d_x=7$, its blocks partition the other points into seven groups of six after removing $x$. Every other block takes one point from each group. These give 27 rows with at most 15 uncovered pairs since $D\ge1$, contradicting Lemma A by deletion.
+
+\secname{Locating a point with enough missed incidences}
+All degrees are now at most six. Call the points of degree six regular and the other $M$ points low. For regular $x$, let $U_x$ be the six other points never with $x$ in a block, and $h_x=\sum_{u\in U_x} f_u$. We claim some $h_x\ge3$.
+
+A low point $u$ misses $6(1+f_u)$ points. To count only regular ones, subtract $M-1$ and add back $\sum_{B\ni u}(k_B-1)$, where $k_B$ counts low points on $B$. Put $F_B=\sum_{u\in B} f_u$. Weighting by $f_u$ and summing yields
+\[
+ W=\sum_{x\ \mathrm{regular}} h_x=260+12D-20M+\sum_B(k_B-1)F_B.
+\]
+Indeed $\sum f_u^2=20+2D$. Since $(k_B-1)F_B\ge k_B(k_B-1)\ge4k_B-6$ even at $k_B=0$, and $\sum_B k_B=6M-20$, we get $W\ge4M-24+12D$. If every $h_x\le2$, then $W\le2(43-M)$ and $6M+12D\le110$. This contradicts $M+D\ge\sum_u f_u=20$, using $1+\C{f}{2}\ge f$ for positive integers $f$.
+
+\secname{The resulting array}
+Fix $x$ with $h_x\ge3$. Each of the 28 blocks $B$ avoiding $x$ meets $U_x$ in $t_B\ge1$ points, as it takes at most one from each of the six groups through $x$. It is disjoint from precisely $t_B-1$ blocks through $x$. Thus $s=\sum_B(t_B-1)=36-h_x-28\le5$. Keep the blocks with $t_B=1$. Using the six groups and $U_x$ as columns gives $N\ge28-s\ge23$ rows. The $s$ disjoint pairs just counted are absent, so the leave has at most $16-s\le N-12$ edges. This contradicts Lemma A.\doneproof
+\newpage
+
+\head{Reducing the finite search}
+\textbf{Proof of Lemma A.} Suppose the leave has at most 11 edges. A \emph{class} $C$ consists of all rows using a fixed symbol in a fixed column. Include empty classes, giving 42 altogether. Write $s_C=|C|$. A class has size at most six, since its members differ in each other column. The size-six case is checked directly on page 4. For now assume all classes have size at most five.
+
+Let $d_i$ be the leave degree of row $i$, $L=\sum_i d_i\le22$, $V=\sum_i d_i^2$, and $t_C=\sum_{i\in C}d_i$. Since members of a class already agree, $t_C$ counts the uncovered pairs with exactly one member in $C$.
+
+\secname{Finding a class of five with $t_C\le7$}
+Put $w_C=4-s_C$. Counting row incidences and agreements gives
+\[
+ \sum_C s_C=161,\qquad \sum_C s_C^2=667-L,\qquad
+ \sum_C w_C=7,\qquad \sum_C w_C^2=51-L.
+\]
+In fact $\sum_C s_C(s_C-1)=23\cdot22-L$. Row $i$ agrees with $22-d_i$ other rows. The sizes of its seven classes thus sum to $29-d_i$, so $\sum_{C\ni i}w_C=d_i-1$ and $\sum_C w_Ct_C=V-L$.
+
+Expand the square of each class total. A pair of rows outside the leave occurs together exactly once, whereas a leave edge is never counted. Consequently
+\[
+ \sum_C t_C^2=6V+L^2-2\sum_{ij\text{ in leave}} d_i d_j\le4V+L^2+L.
+\]
+For the inequality use $d_i d_j\ge d_i+d_j-1$ on each edge and sum the endpoint degrees to obtain $V$. The choice $z_C=t_C-2w_C$ now cancels the unknown $V$ and gives
+\[
+ \sum_C z_C=7L-14,\qquad \sum_C z_C^2\le L^2+L+204. \tag{1}
+\]
+
+\secname{Five large classes would exceed this bound}
+Suppose every size-five class has $t_C\ge8$. There are at most two in any column, since class totals in a column sum to $L\le22$. With zero, one or two such classes, at most 33, 35 or 38 pairs, respectively, agree in the column. These maxima follow by filling the other classes to size four before using a new class.
+
+With at most four size-five classes overall, at most $7\cdot33+4(5/2)=241$ pairs could agree. At least $\C{23}{2}-11=242$ must agree. Choose five size-five classes and let $A$ sum their $z_C$ values. Each is at least ten. Cauchy's inequality applied separately to the five and to the other 37 gives
+\[
+ \sum_C z_C^2\ge\frac{A^2}{5}+\frac{(7L-14-A)^2}{37}
+ \ge500+\frac{(7L-64)^2}{37}.
+\]
+The middle expression increases for $A\ge50$ since its minimum occurs at $5(7L-14)/42<50$. Subtract the upper bound in (1) and multiply by 37. The difference $12L^2-933L+15048$ decreases on $[0,22]$ and is still 330 at 22. This is impossible. Thus the desired class exists.
+\newpage
+
+\head{The exhaustive checks for Lemma A}
+Move the chosen class $C$ to the first column. The other six entries of a row form its \emph{tail}. Relabel symbols independently in each tail position to give the rows of $C$ distinct constant tails. Each of these marked symbols occurs at most once in any outside tail. This normalization follows Sadhu [3, \S\S2 and 4].
+
+If $s_C=6$, all 17 outside tails are permutations. If $s_C=5$, mark $1,\ldots,5$ and leave zero unmarked. Of the 18 outside tails, each with $z$ zeros misses $z-1$ rows of $C$. Thus the total number of zeros is $18+t_C$. At least $18-t_C\ge11$ tails are permutations.
+
+\secname{The common starting cases}
+The outside rows have five available first symbols. Some class contains at least three permutation tails. Those three must differ everywhere in pairs. Choose the triple in a class with the most permutation tails. Permuting tail positions makes one the identity. Try all pairs of other permutations disjoint from it and each other. For each triple, try all six orders and 120 relabelings fixing zero, each time putting the first permutation back in identity order. Keep the least representative. These invertible operations give 40 cases, including for six marks where fixing zero is still allowed.
+
+\secname{Search I\quad Six marks, or five marks with $t_C\le5$}
+Join permutations agreeing at most once. The program \texttt{pa23.cpp} extends each triple to compatible sets of at least 13 permutations. Greedy coloring bounds the number that can still join a clique. At size 17, test the six-mark case. For five marks and $p=13,\ldots,18$ permutations, choose $18-p$ further compatible tails with repeated zeros, using at most 23 zeros in total.
+
+For each candidate assign first symbols by backtracking, keeping the triple together. Tails agreeing once need different first symbols. All used symbols and one interchangeable unused symbol are tried, with capacity six or five as appropriate. Count uncovered outside pairs and add $t_C$ for pairs touching $C$. Accept only totals of at most 11.
+
+\secname{Search II\quad Five marks with $t_C=6$ or $7$}
+The program \texttt{check23.cpp} tries $p=11,\ldots,17$ permutations, grouped by first symbol in nonincreasing group sizes. There are at most five uncovered pairs among the 18 outside rows, or four when $p=11$. Each added row costs the number of earlier tails it misses, less the size of its own first-symbol class. Reject a branch if even the cheapest remaining rows would exceed the budget. Complete with repeated-zero tails in increasing index order, trying all five first symbols. The final test enforces both $t_C$ and the full bound of 11.
+
+\highlight{\textbf{Result.} Both searches finished all 40 starting cases. Search I tested 3,370,292 tail completions. Search II completed 1,838,766 grouped permutation selections. Neither found a qualifying array. Counts include repetitions. This completes the computational step of Lemma A.\doneproof}
+\newpage
+
+\head{Twelve uncovered pairs are attainable}
+The lower bound in Lemma A is sharp. The following array emerged from a final branch of the grouped search when the limit of 11 was relaxed. Its verification needs only pairwise comparisons.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{ll@{\qquad}ll@{\qquad}ll}
+\toprule
+Row & Symbols & Row & Symbols & Row & Symbols\\
+\midrule
+1 & \texttt{5111111} & 9  & \texttt{0345102} & 17 & \texttt{2524301}\\
+2 & \texttt{5222222} & 10 & \texttt{1043521} & 18 & \texttt{3035214}\\
+3 & \texttt{5333333} & 11 & \texttt{1314250} & 19 & \texttt{3152403}\\
+4 & \texttt{5444444} & 12 & \texttt{1450312} & 20 & \texttt{2001452}\\
+5 & \texttt{5555555} & 13 & \texttt{1502134} & 21 & \texttt{1231005}\\
+6 & \texttt{0012345} & 14 & \texttt{2140235} & 22 & \texttt{3300041}\\
+7 & \texttt{0123054} & 15 & \texttt{2253140} & 23 & \texttt{0530420}\\
+8 & \texttt{0204513} & 16 & \texttt{2415023} & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{sharp23.py} checks the displayed data. Of $\C{23}{2}=253$ pairs, 241 agree in exactly one position and 12 agree in none. The first column has class sizes $5,5,5,3,0,5$. Each remaining column has five classes of size four and one of size three. Thus the agreeing-pair count also follows from $4\C{5}{2}+\C32+6(5\C42+\C32)=241$, once multiple agreements are excluded.
+
+\secname{A second way to run the computation}
+The single program \texttt{unified.cpp} checks the entire exclusion in Lemma A by grouping permutation tails by first symbol. Seventeen permutation tails with at most 11 uncovered pairs are ruled out even with class capacity six. This covers every six-mark case and any five-mark case with at least 17 permutation tails.
+
+For $11\le p\le16$, the $18-p$ nonpermutation tails already miss at least $18-p$ marked rows counted with multiplicity. This leaves at most $p-7$ uncovered pairs between outside rows. The program tests all five first symbols for each added nonpermutation and applies the exact total at completion. All 40 cases finished, with 44,071,274 recursive calls. The grouped programs share code. The two checks provide different ways of enumerating the low-incidence cases.
+
+\secname{What this says about the last possible size}
+Any packing of 33 blocks has at most 18 disjoint pairs by the same convex count used on page 2. A point of degree seven reduces that to at most 17 and gives 26 rows. If a 26-row leave has at most 17 edges, delete a highest-degree vertex three times. The edge counts after successive deletions are at most 15, 13 and 11, since a graph of maximum degree one has at most half as many edges as vertices. This contradicts Lemma A.
+
+\highlight{Thus \textbf{every point of a 33-block example has degree at most six}. A search can impose this restriction at the start. The 23 rows above establish the local equality case. Constructing 33 blocks remains open here.}
+\newpage
+\head{Testing the other end of the interval}
+\secname{An explicit 32-block example}
+The lower bound uses Stinson's deletion from Baker's elliptic semiplane [1]. Here is one reproducible model. Label 15 point classes by the nonzero four-bit vectors, numbered 1 to 15. For each index $i$, take the seven nonzero $j$ with $i\cdot j=0$ over $\mathbb F_2$, in increasing order. Read the following strings in order of $i$, assigning one shift $a_{ij}$ per such $j$.
+\begin{center}\small\ttfamily
+0000000 \quad 0001020 \quad 2002010 \quad 0002212 \quad 0211210\\
+1001221 \quad 0121020 \quad 2011020 \quad 0211001 \quad 2012211\\
+0200011 \quad 1022212 \quad 0120112 \quad 2021021 \quad 0001212
+\end{center}
+For every $i$ and $s\in\mathbb Z/3$, take the seven points $(j,s+a_{ij})$, with the second component reduced modulo three. The verifier checks all 45 blocks, then deletes two points on the first block and every block through either. Exactly $45-7-7+1=32$ remain. All 496 pairs pass the intersection check. Nine points have degree six and 34 have degree five.
+
+\secname{How far must a larger packing move?}
+\highlight{\textbf{Finite result for this example.} Any packing of at least 33 blocks on the same labels can retain at most 23 of these 32 blocks. In particular, an improvement requires replacing at least nine original blocks.}
+
+The program enumerates all $\binom{43}{7}=32{,}224{,}114$ seven-sets. For every nonoriginal set it records the original blocks it meets twice or more. For each deletion set of size $t\le8$ it keeps precisely the candidates whose conflict lists lie within that deletion set. It then tests for $t+1$ pairwise compatible candidates. Each resulting clique would give a larger packing. None exists.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Deleted & Deletion sets & Largest candidate list & Lists needing a clique test\\
+\midrule
+0--3 & 5,489 & 0 & 0\\
+4 & 35,960 & 4 & 0\\
+5 & 201,376 & 18 & 584\\
+6 & 906,192 & 47 & 39,748\\
+7 & 3,365,856 & 93 & 934,632\\
+8 & 10,518,300 & 226 & 7,190,128\\
+\bottomrule
+\end{tabular}
+\end{center}
+This test applies only to the displayed construction and its relabelings. It leaves all other routes to 33 or 34 open. To seek 33, a search can therefore exclude all relabelings that retain 24 or more blocks of this model.
+
+\secname{References}
+{\small
+[1] D. R. Stinson, \href{https://doi.org/10.1017/S1446788700021728}{\emph{Pair-packings and projective planes}}, J. Austral. Math. Soc. A 37 (1984), \S3, especially Lemmas 3.11--3.13.\\[3pt]
+[2] A. E. Brouwer, \href{https://aeb.win.tue.nl/codes/Andw.html}{\emph{Bounds for constant weight codes}}, table $A(n,12,7)$, row for $n=43$. Consulted 13 December 2026.\\[3pt]
+[3] A. Sadhu, \href{https://arxiv.org/abs/2608.01606v3}{\emph{Optimal Hexary Packing Arrays}}, arXiv:2608.01606v3, 26 November 2026, Theorem 1.1 and \S4.}
+\newpage
+\head{A transfer theorem for general orders}
+Write $A(v,d,k)$ for the binary constant-weight code number. Let $\pa(k;q)$ denote the largest number of rows in an array with $k$ columns, $q$ symbols and at most one agreement between any two distinct rows. Call the supports of the codewords \emph{blocks}.
+
+\textbf{Theorem 1.} For each integer $q\ge6$,
+\[
+ A(q^2+q+1,2q,q+1)\ge q^2-1
+ \quad\Longrightarrow\quad \pa(q+1;q)\ge(q-1)^2.
+\]
+\textbf{Application.} At $q=6$, a family of 35 blocks would force 25 rows. Sadhu [3, Theorem 1.1] gives $\pa(7;6)=24$. Page 11 describes a fresh exhaustive check of the upper bound in that theorem. With this input, Theorem 1 yields $A(43,12,7)\le34$.
+
+\secname{Why the reduction takes two steps}
+In a putative 35-block family, a point on seven blocks would immediately give 28 rows. A point on six blocks leaves six other points outside its blocks. The array bound limits how often these six points can fall short of degree six. Counting those shortfalls across all points forces a specific configuration of 30 blocks on 42 points.
+
+Five disjoint sets then meet each of those 30 blocks exactly once. Theorem 2 shows that the remaining 12 points necessarily split into two more such sets. Together they give a seven-column array of 30 rows, again impossible.
+
+\secname{How this result differs from Lemma A}
+The transfer theorem uses only the maximum size of a packing array. It applies across orders without assuming anything about how the rows intersect. Its proof depends on the transversal completion theorem on pages 9--10. The main 33-block bound instead uses the specific pattern of intersections at order six.
+
+\secname{Parameters in the equality case}
+Here are the counts forced by the proof, specialized to the original problem.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & General order & $q=6$\\
+\midrule
+Initial blocks & $q^2-1$ & 35\\
+Low points & $2q+1$ & 13\\
+Regular points & $q(q-1)$ & 30\\
+Blocks with one low point & $q-1$ & 5\\
+Blocks with two low points & $q(q-1)$ & 30\\
+Transversals after completion & $q+1$ & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The assumption on array size forces every inequality in the count to be an equality. This leaves no freedom to change these parameters.
+\newpage
+\head{Counting the uncovered points}
+\textbf{Proof of Theorem 1.} Take $m=q^2-1$ blocks of size $q+1$ on $v=q^2+q+1$ points, discarding any extra blocks. The distance condition means two blocks intersect in at most one point. Assume for a contradiction that $\pa(q+1;q)\le q(q-2)$.
+
+\secname{The local array}
+The degree $d_x$ counts the blocks containing $x$. They use disjoint sets of $q$ companions, so $d_x\le q+1$. At degree $q+1$ the companion sets partition all other points. Every block avoiding $x$ takes one point from each set, giving a packing array of $m-q-1=q^2-q-2>q(q-2)$ rows. Thus $d_x\le q$.
+
+Call degree-$q$ points \emph{regular} and all others \emph{low}. Put $f_x=q-d_x$. The total deficit is $F=\sum_x f_x=qv-(q+1)m=2q+1$. For regular $x$, let $U_x$ be the $q$ points uncovered by its blocks. Each block off $x$ meets $U_x$. Those meeting it once give a packing array, using the $q$ companion sets and $U_x$ as columns. The other blocks meet $U_x$ at least twice. Hence
+\[
+ q^2-\sum_{u\in U_x} f_u=\sum_{u\in U_x}d_u
+ \ge 2(m-q)-q(q-2)=q^2-2.
+\]
+Thus a regular point misses at most two units of deficit.
+
+\secname{A weighted double count}
+Let $L$ count low points, $t=F-L$, and $k_B$ count low points on $B$. Summing over regular points gives $W=\sum_{x\ \mathrm{regular}}\sum_{u\in U_x} f_u\le2(v-L)=2q(q-1)+2t$.
+
+A low point $u$ misses $q(1+f_u)$ other points. Subtract $L-1$ and add back $\sum_{B\ni u}(k_B-1)$ to count the regular ones it misses. Weighting by $f_u$ gives
+\[
+ W=Ft+2q\sum_u\C{f_u}{2}+\sum_B(k_B-1)\sum_{u\in B}f_u.
+\]
+The last sum is at least $2\sum_B\C{k_B}{2}$, including when $k_B=0$. Using $\sum_u\C{f_u}{2}\ge t$, $\C{k_B}{2}\ge k_B-1$ and $\sum_B k_B=qL-F$ gives
+\[
+ W\ge Ft+2qt+2(qL-F-m)=Ft+2q(q-1).
+\]
+Since $F>2$, we must have $t=0$ and equality throughout. Every low point has degree $q-1$, each regular point misses exactly two low points, and every block has one or two low points.
+
+\secname{The forced transversals}
+Counting low incidences gives $q-1$ blocks with a single low point and $q(q-1)$ with two. Each regular point lies on exactly one of the former, since its $q$ blocks cover $2q-1$ low points. A block $B$ is disjoint from $m-1-\sum_{x\in B}(d_x-1)=k_B-1$ others. Hence the single-low blocks meet all blocks. They share no regular point, so all contain the same low point $c$ and exhaust its degree.
+
+Delete $c$ and its $q-1$ blocks. All remaining points now have degree $q-1$. The regular parts of the deleted blocks are disjoint sets meeting every remaining block once. Theorem 2 completes them to $q+1$ such sets, giving $q(q-1)>q(q-2)$ rows, a contradiction.\doneproof
+\newpage
+
+\head{Completing two missing transversals}
+A \emph{transversal} meets each block in exactly one point.
+\highlight{\textbf{Theorem 2.} Let $q\ge6$. Suppose $q(q-1)$ blocks of size $q+1$ on $q(q+1)$ points intersect pairwise in at most one point, and all point degrees are $q-1$. Given $q-1$ disjoint transversals, the remaining points split uniquely into two transversals, up to interchanging them.}
+
+\textbf{Proof.} Each transversal has size $q$ by counting incidences. Call the given transversals groups, their points regular, and the $2q$ other points low. These names now refer to membership, since all degrees are equal. The two low points on each block form an edge in a simple $(q-1)$-regular graph $G$ on the low points. It suffices to show $G$ is bipartite.
+
+\secname{Two identities for the uncovered graph}
+Let $B$ be the block-by-point incidence matrix. Each block meets $(q+1)(q-2)=q(q-1)-2$ others. Disjoint blocks therefore form a perfect matching with permutation matrix $P$. Join two points in $D$ if no block contains both. Its degree is $2q-1$. Write $D$ also for its adjacency matrix and $J$ for an all-ones matrix of the appropriate size. Then
+\[
+ BB^\top=qI+J-P,\qquad B^\top B=(q-2)I+J-D.
+\]
+Expanding $BB^\top B$ two ways gives $BD=2J-2B+PB$. Thus
+\[
+ Q=B^\top PB=2(q-2)I+3J+(q-4)D-D^2.
+\]
+Since $Q$ is entrywise nonnegative, distinct nonadjacent vertices of $D$ have at most three common neighbors. Also $QD=2(q-1)J-2Q+B^\top B$. Its diagonal is $3(q-1)$ since paired blocks are disjoint and $Q$ has zero diagonal. Comparing with the polynomial for $Q$ multiplied by $D$ gives $(D^3)_{vv}=2(q-1)(q-2)$. Thus each neighborhood in $D$ spans $(q-1)(q-2)$ edges.
+
+\secname{The neighborhood of a low point}
+Each regular group is a clique in $D$. Each outside point has one neighbor in the group, since its $q-1$ blocks use distinct members. Keep just the edges of $D$ between different regular groups to obtain a $(q-2)$-regular graph $R$ on the regular points. Each regular point has two low neighbors in $D$.
+
+The regular neighbors of a low point in $D$ induce a disjoint union of cliques in $R$. So do the $R$-neighbors of any regular point. In either set the vertices belong to distinct groups and share a specified neighbor outside those groups. Two nonadjacent vertices already have two more common neighbors in their own groups. A path of length two between them inside the set would give a fourth, which is impossible.
+
+For low $y$, let $t_y$ count triangles of $G$ through $y$, and $s_y$ count regular points whose two low neighbors in $D$ are $y$ and a $G$-neighbor of $y$. For $yz\in E(G)$ there are $2+|N_G(y)\cap N_G(z)|$ common low neighbors in $D$, by subtracting the union of the other $q-2$ neighbors of each endpoint from $2q-2$. Thus no edge of $G$ lies in two triangles. Edges in triangles contribute zero to $s_y$ and each other incident edge contributes at most one. Hence $s_y\le q-1-2t_y$.
+\newpage
+\head{Why the remaining points split in two}
+Among the $q$ low neighbors of $y$ in $D$ there are $\C{q-1}{2}-t_y$ edges of $D$. Indeed the $q-1$ neighbors of $y$ in $G$ span $t_y$ edges in $G$, so they send $(q-1)(q-2)-2t_y$ edges to the other $q$ low points. Those $q$ points thus span $q-1+t_y$ edges in $G$.
+
+There are $q-1-s_y$ mixed edges in the $D$-neighborhood of $y$, since each of its regular neighbors has just one further low neighbor. Subtracting both counts from $(q-1)(q-2)$ leaves
+\[
+ \C{q-2}{2}-1+t_y+s_y
+\]
+edges among the $q-1$ regular neighbors. These form disjoint cliques. If no clique has more than $q-3$ vertices, concentrating the vertices into the largest possible parts gives at most $\C{q-3}{2}+1$ edges, too few for $q\ge6$. There are two possibilities.
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+\item A clique of size $q-2$ and an isolated vertex give $t_y+s_y=1$.
+\item A clique of size $q-1$ gives $t_y+s_y=q-1$. Since $s_y\le q-1-2t_y$, we have $t_y=0$ and $s_y=q-1$. Call such a low point \emph{special}. Let $h$ count special points.
+\end{itemize}
+
+\secname{Counting the complete components of $R$}
+Let $x$ be regular, with low neighbors $y,z$ in $D$. Its $q-1$ same-group neighbors form a clique with no links to the other $q$ neighbors, which must therefore span $\C{q-1}{2}$ edges. Let $b$ count the edges among the $q-2$ neighbors in $R$, and $c_y,c_z$ their respective numbers of links to $y,z$. Then
+\[
+ b+c_y+c_z+\mathbf{1}_{yz\notin E(G)}=\C{q-1}{2}.
+\]
+Here $c_y$ is $q-2$, $q-3$ or zero according as $x$ lies in a clique of size $q-1$, $q-2$ or one among the regular neighbors of $y$.
+
+If $y$ is special, $yz\in E(G)$ since $s_y=q-1$. Also $b=\C{q-2}{2}$ since all other members of its regular clique are the $R$-neighbors of $x$. Hence $c_z=0$. Exactly $h(q-1)$ regular points have a special low neighbor, with none counted twice.
+
+For every other regular point let $a\in\{0,1,2\}$ count its memberships in cliques of size $q-2$ at its two low neighbors, so $c_y+c_z=a(q-3)$. If $yz\in E(G)$, then $a\le1$ gives $b>\C{q-2}{2}$ and $a=2$ gives $b=\C{q-3}{2}+1$, strictly between the two largest edge counts for disjoint cliques on $q-2$ vertices. Thus $yz\notin E(G)$ and $b=\C{q-1}{2}-1-a(q-3)$. Necessarily $a=1$ or $2$, and $b$ is maximal exactly at $a=1$.
+
+Summing $a$ gives $(q-2)(2q-h)$, so $2(q-h)(q-1)-(q-2)(2q-h)=q(2-h)$ points have $a=1$. Thus $h\le2$. Exactly $h(q-1)+q(2-h)=2q-h$ points attain maximal $b$. They form whole $K_{q-1}$ components in $R$, so $(q-1)\mid(2q-h)$. Hence $h=2$.
+
+The special points $u,v$ each have $q-1$ nonspecial $G$-neighbors, since all their incident edges contribute to $s_u,s_v$ and no regular point sees two special points in $D$. Their neighborhoods are disjoint since other $s_y\le1$, and independent since $t_u=t_v=0$. Therefore $\{u\}\cup N_G(v)$ and $\{v\}\cup N_G(u)$ give a bipartition. The graph is $K_{q,q}$ minus a perfect matching, hence connected, so the partition is unique up to exchange.\doneproof
+\newpage
+
+\head{Rechecking the seven-column input}
+The proof on pages 7--10 can use Sadhu [3] directly. The accompanying C++20 program independently implements an exhaustive check of the needed upper bound using his reduction. The code uses only integer comparisons and the C++ standard library, with optional OpenMP.
+
+\secname{Why the finite search suffices}
+Suppose 25 rows exist. A class comprises rows with a fixed symbol in a fixed column. Its size is at most six, since those rows must differ everywhere else. Put the chosen column first. Relabel the other six columns separately to make the tails of the chosen class constant, with different constants for different rows.
+
+A class of size six forces all 19 outside tails to be permutations, since a repeated symbol would give two agreements. Among the five other first symbols, some symbol occurs at least three times. Hence these permutations contain a triple differing in all six positions. The search below rules out even 19 such compatible permutations containing such a triple.
+
+Otherwise each column has a class of size five. We restate the averaging step of [3, Lemma 4.2]. Let $f_i$ count five-row classes in column $i$, and $F=\sum_i f_i$. For row $x$, let $t_x$ count its classes of size five, $u_x$ sum $4-s$ over its classes of size $s<4$, and $\ell_x$ count rows agreeing nowhere with $x$. Then $\ell_x=3-t_x+u_x$. Since $\sum_x t_x=5F$, we have $\sum_x t_x^2\ge F^2$. A small class in column $i$ meets each five-row class elsewhere at most once. The deficits of small classes in that column sum to $f_i-1$. Therefore
+\[
+ \sum_x t_x\ell_x\le15F-F^2+\sum_i(f_i-1)(F-f_i)
+ =8F-\sum_i f_i(f_i-1)<8F.
+\]
+Equality at $8F$ would require every $f_i=1$ and every $t_x=7/5$, impossible. Some five-row class thus has $\sum_{x\text{ in class}}\ell_x\le7$.
+
+Mark its five constants $1,\ldots,5$. Each occurs at most once in an outside tail. A tail containing $z$ zeros misses $z-1$ members of the class. Thus the 20 tails contain at most 27 zeros, and at least 13 are permutations. Three permutations share a first letter and differ everywhere in their tails.
+
+\secname{Search and result}
+Normalize one of the three permutations to the identity. Reorder the triple and relabel the five marked symbols, renormalizing each time. This gives 40 starting triples. For each, enumerate compatible permutation cliques of size at least 13. A greedy proper coloring bounds the size attainable in each branch. No clique reached 19. For each size 13 through 18, fill to 20 tails with repeated-zero tails respecting the zero budget and pairwise compatibility. Assign first symbols by trying each used symbol and one interchangeable unused one, as in Search I on page 4.
+
+\highlight{\textbf{40 of 40 cases completed.} The search visited 2,573,956,374 nodes in the permutation recursion. Of 4,223 complete tail selections, zero admitted five first-letter classes of size at most five with the fixed triple together. These counts include repetitions. The full log and rerun script are supplied.}
+
+\end{document}

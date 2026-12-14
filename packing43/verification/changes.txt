@@ -1,0 +1,24 @@
+4 1645
+5 23422
+6 204378
+7 1055402
+8 3203469
+9 6214746
+10 8153018
+11 7162538
+12 4116236
+13 1598268
+14 418686
+15 66412
+16 5642
+17 220
+pool 4488316
+deletions 0 subsets 1 candidates with multiplicity 0 largest list 0 clique tests 0 improvements 0
+deletions 1 subsets 32 candidates with multiplicity 0 largest list 0 clique tests 0 improvements 0
+deletions 2 subsets 496 candidates with multiplicity 0 largest list 0 clique tests 0 improvements 0
+deletions 3 subsets 4960 candidates with multiplicity 0 largest list 0 clique tests 0 improvements 0
+deletions 4 subsets 35960 candidates with multiplicity 1645 largest list 4 clique tests 0 improvements 0
+deletions 5 subsets 201376 candidates with multiplicity 69482 largest list 18 clique tests 584 improvements 0
+deletions 6 subsets 906192 candidates with multiplicity 1458582 largest list 47 clique tests 39748 improvements 0
+deletions 7 subsets 3365856 candidates with multiplicity 19979372 largest list 93 clique tests 934632 improvements 0
+deletions 8 subsets 10518300 candidates with multiplicity 198202094 largest list 226 clique tests 7190128 improvements 0

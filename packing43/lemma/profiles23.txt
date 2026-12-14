@@ -1,0 +1,6 @@
+Column shapes 12
+Seven-column multisets 31824
+With 0 to 11 uncovered pairs 5076
+With feasible class lower bounds 218
+Smallest positive gap 54
+Unresolved profiles 0
