@@ -8,6 +8,8 @@ The normalization follows [A. Sadhu, Optimal Hexary Packing Arrays](https://arxi
 
 ## A short reduction
 
+The following short proof uses Lemma A. The [alternative reduction](../exact/alternatives.md) proves the same result without Lemma A and is [checked in Lean](../lean/Moments.lean).
+
 First $e\ge14$. If $e\le11$, deleting any row violates [Lemma A](../lemma/Unified.md). If $e=12$ or $13$, delete a row with at least one or two leave edges respectively. Such a row exists by the sum of degrees. This again leaves a forbidden 23-row array.
 
 We claim that if $e\le15$, either a class has size six or some class of size five is incident with at most seven leave edges. Suppose otherwise. Use $L=2e$, $s_C$ for the size of a class $C$, $t_C$ for its sum of leave degrees and $z_C=t_C-2(4-s_C)$. The [shifted-square inequality](../exact/reduction.md) with $n=24$ gives
@@ -55,4 +57,4 @@ The four normalized outputs in [all.out](all.out) all have exactly 14 pairs agre
 
 ## Reproduction
 
-Run `python3 arrays24/verify.py --threads 4` from the parent directory to compile and replay both searches. Use `--quick` for the saved arrays, explicit maps, profiles and counters alone. The two text logs have columns for seed, recursive calls, complete permutation selections, completion starts and output count. Rerun Lemma A with `python3 reproduce.py --threads 4`. Keep all assertions enabled.
+Run `python3 arrays24/verify.py --threads 4` from the parent directory to compile and replay both searches. Use `--quick` for the saved arrays, explicit maps, profiles and counters alone. The two text logs have columns for seed, recursive calls, complete permutation selections, completion starts and output count. For the version above rerun Lemma A with `python3 reproduce.py --threads 4`. Keep all assertions enabled.

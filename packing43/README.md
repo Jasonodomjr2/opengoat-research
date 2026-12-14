@@ -11,6 +11,7 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Part | Evidence | Scope |
 |:---|:---|:---|
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
+| Array inequalities | [Lean reductions](lean/Moments.lean) | Shifted moment bound and the case reductions for 23 and 24 rows |
 | Lemma A | [23-row search](lemma/Unified.md) | At least twelve pairs agree nowhere. An array attaining twelve is included. |
 | Lemma B | [Main run](exact/extension/README.md) and [clique audit](exact/audit/README.md) | No extension from the specified 21-row cases. The two programs share parts of the initial enumeration. |
 | Structural deductions | Pages 6–13 of the paper | Mathematical argument for review |
@@ -26,17 +27,20 @@ Run from this directory on 64-bit Linux with Python 3.10 or later, g++ with C++2
 ```sh
 sha256sum -c SHA256SUMS
 python3 check_exact.py --quick
+python3 exact/coverage.py
 python3 check_exact.py --threads 4
 python3 check_exact.py --audit --threads 4
 ```
 
-The quick command checks saved counters, construction, examples and positive controls. The next command reruns both finite lemmas including the optimized extension search. The last command adds the simpler extension audit. It suffices to run the last command for all three full searches. The 21-row runs count array visits with repetitions. The main calculation checks at least ten complete outside rows in the five-row case. Only eleven or more are required by the proof and the audit.
+The quick command checks saved counters, construction, examples and positive controls. The coverage command independently checks which seed triples and pairs are used by each program, plus all 16,410,601 ordered tail-agreement counts. The next command reruns both finite lemmas including the optimized extension search. The last command adds the simpler extension audit. It suffices to run the last command for all three full searches. The 21-row runs count array visits with repetitions. The main calculation checks at least ten complete outside rows in the five-row case. Only eleven or more are required by the proof and the audit.
 
 [Separate Lean instructions and local axiom checks](lean/README.md) use Lean 4.36.0 with a pinned mathlib revision.
 
 ## Where to check the argument
 
-Start with the two finite statements on page 2. Check the coverage of the 40 seed triples, the discounts for members of the current permutation group, and the deletion argument on page 6. Then check the five-class overlap count on page 7, the deficit cases on pages 8–12 and the elimination of 22 retained rows on page 13. The main computation and audit use different extension tests. A fresh enumeration of the initial arrays would be particularly valuable.
+Start with the two finite statements on page 2. Check the coverage of the 40 seed triples, the discounts for members of the current permutation group, and the deletion argument on page 6. Then check the five-class overlap count on page 7, the deficit cases on pages 8–12 and the elimination of 22 retained rows on page 13. The main computation and audit use different extension tests. An independent enumeration of the completed arrays would be particularly valuable.
+
+[Cross-checks and two shorter arguments](exact/alternatives.md) show how the 24-row computation can replace the 23-row search, and how the extra ten-row case simplifies two deductions. The paper keeps the eleven-row threshold covered by both extension implementations.
 
 The normalization follows A. Sadhu, [Optimal Hexary Packing Arrays](https://arxiv.org/abs/2608.01606v3). The lower construction uses the deletion idea from D. R. Stinson, [Pair-packings and projective planes](https://doi.org/10.1017/S1446788700021728). The proof does not use a code table as a premise. Full references appear on page 16.
 

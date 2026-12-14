@@ -1,0 +1,10 @@
+3 rows: 10640 normalized cases, 40 components. Size histogram [(20, 1), (60, 1), (120, 1), (180, 16), (360, 21)]
+2 rows: 265 normalized cases, 5 components. Size histogram [(15, 1), (30, 1), (40, 1), (60, 1), (120, 1)]
+4051 tails and 16410601 ordered agreement counts.
+lemma/unified.cpp matches all tables and 40 seeds.
+exact/audit/audit.cpp matches all tables and 40 seeds.
+arrays24/all.cpp matches all tables and 40 seeds.
+exact/extension/search.cpp matches all tables and 45 seeds.
+exact/extension/triples.cpp matches all tables and 45 seeds.
+exact/extension/pairs.cpp matches all tables and 45 seeds.
+PASS for initial coverage and agreement tables.

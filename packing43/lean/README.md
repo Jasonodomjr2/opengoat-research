@@ -23,6 +23,7 @@ Use Lean 4.36.0 and the mathlib revision pinned in this directory.
 lake update
 lake exe cache get
 lake env lean Packing43.lean
+lake env lean Moments.lean
 lake env lean Terminal.lean
 ```
 
@@ -39,3 +40,13 @@ lake env lean Terminal.lean
 
 The source derives, among other facts, the regular-point count, the block balance, the six-point neighborhood size, the common-neighbor restriction, the nine induced edges counted in both directions, the triangle partition and the final contradictory incidence sums. [Axiom output](terminal-check.txt) records the local check. The assumptions come from the mathematical argument on pages 2–13 and remain to be proved from the packing conditions in Lean. In particular, no axiom or unchecked substitution supplies a computational lemma here.
 
+
+## The array inequalities
+
+[Moments.lean](Moments.lean) uses a matrix $a_{ci}$ with 42 classes and $n$ rows. Each entry is zero or one, each row is in seven classes, and two distinct rows belong together to at most one class. The leave matrix is one minus the number of common classes off the diagonal and zero on the diagonal. Thus `total` is the sum of its degrees, twice the number of missed pairs. The class reductions also take a partition of the classes into seven columns of six, with each row using exactly one class of each column.
+
+- `shiftedTotal` and `shiftedSquares` prove the moment identities and inequality for arbitrary $n$. The shifted value is $\sum_i a_{ci}(d_i+2)-8$, equal to $t_c-2(4-s_c)$ in the paper.
+- `highClasses` and `highClasses28` bound the number of shifted values at least ten on 23 rows under the two ranges of leave size used on pages 3 and 7.
+- `classDichotomy` and `classDichotomy24` prove that on 23 rows with at most eleven leave edges, or 24 rows with at most fifteen, some class has size at least six or some class of size five has at most seven incident leave edges. In an actual packing array a class has at most six rows because its members must differ in each other column.
+
+See the [local axiom output](moment-check.txt). The translation from the array definition to the matrix hypotheses, the use of these statements to normalize the searches and the searches themselves are outside this file. A [supplement](../exact/alternatives.md) explains how to use the second reduction in place of the 23-row enumeration.

@@ -1,0 +1,6 @@
+'Packing43.Moments.shiftedTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.shiftedSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.highClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.highClasses28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.classDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.classDichotomy24' depends on axioms: [propext, Classical.choice, Quot.sound]
