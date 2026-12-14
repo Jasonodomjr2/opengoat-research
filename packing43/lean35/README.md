@@ -1,15 +1,13 @@
-# An unconditional upper bound of 34 for seven-sets on 43 points
+# Packing seven-sets on 43 points
 
 **Jasonodomjr2 with ChatGPT · 13 December 2026**
 
-[Bound34.lean](Bound34.lean) proves that 32 blocks can be constructed and 35 are impossible. Each block is a seven-element subset of a 43-point set, and distinct blocks share at most one point. The corresponding binary constant-weight code has distance at least 12. Thus the Lean result is
+The [compiled proof of 32](Native.md) adds 40 case checks and the [exact theorem](Exact43Native.lean). Each case uses `native_decide`. All 40 computations have been run locally and the combined theorem has been replayed. No priority, external review or OpenGoat acceptance is claimed.
 
-$$
-32 \le A(43,12,7) \le 34.
-$$
+## Earlier kernel proof of the upper bound 34
 
-The endpoint 32 is a known construction. This directory includes a kernel proof of the upper bound 34 and a **conditional** proof of the proposed exact value 32. The upper bound 34 uses no external classification or search hypothesis. These are local results. They carry no claim of priority, external review or OpenGoat acceptance.
-
+The preceding 183 modules, including [Bound34.lean](Bound34.lean), establish $32 \le A(43,12,7) \le 34$ using standard Lean axioms alone. These modules also contain two conditional routes to 32. The compiled proof discharges the 40-case premise of the second route.
+ 
 ## Reproduce
 
 Install the Lean toolchain using elan. Run these commands in this directory with network access for the initial dependency installation.
@@ -40,7 +38,7 @@ The full order has 183 modules. [Audit43.lean](Audit43.lean) imports the endpoin
 | `exact32_of_minimal` | Conditional on the 40 starting cases in `Sparse.CheckMinimal`, the maximum is 32. |
 | `exact32_of_extension` | If the finite [extension statement](Extend.lean) `Normal.SearchB` holds, 33 is impossible and 32 is exact. |
 
-The unconditional statements above have no unverified mathematical premises. The last two theorems each have a visible premise. A clean axiom report does not remove that premise. A Lean proof of either premise would close the gap.
+The unconditional statements above have no unverified mathematical premises. The last two theorems each have a visible premise. A clean axiom report does not remove that premise. [Exact43Native.lean](Exact43Native.lean) discharges the first of these two premises using compiled evaluation.
 
 ## Why the degree bound matters
 
@@ -76,11 +74,11 @@ In a hypothetical 34-block family let $g_i$ count blocks disjoint from block $i$
 
 [Penalty34.lean](Penalty34.lean) bounds the number of blocks with $g_i$ at least two. In the profile with a point of degree four, [ZeroEight.lean](ZeroEight.lean) forces eight blocks meeting all other blocks and a degree-five point on at least four such blocks. [NoEight.lean](NoEight.lean) contradicts the required incidence counts. [OnlyProfile.lean](OnlyProfile.lean) combines the results. The remaining profile has 20 points of degree five and 23 of degree six, with $\sum_i g_i=32$. From one to six blocks have $g_i\ge 2$ and every $g_i\le 4$.
 
-## A smaller conditional proof of 32
+## Reduction to 40 cases
 
-[SparseExact.lean](SparseExact.lean) combines the proved degree and array bounds with [WeakSummary.lean](WeakSummary.lean). It requires just [Sparse.CheckMinimal](SparseDominance.lean). This is a finite obstruction concerning 15 or 16 ordinary rows with six-symbol tails and one of five first symbols. The geometry and the symmetry reduction to 40 triples are proved. [SparseOrder.lean](SparseOrder.lean) and [SparseCost.lean](SparseCost.lean) prove ordering and pruning facts for use in a future verifier.
+[SparseExact.lean](SparseExact.lean) combines the proved degree and array bounds with [WeakSummary.lean](WeakSummary.lean). It requires just [Sparse.CheckMinimal](SparseDominance.lean). This is a finite obstruction concerning 15 or 16 ordinary rows with six-symbol tails and one of five first symbols. The geometry and the symmetry reduction to 40 triples are proved. [SparseOrder.lean](SparseOrder.lean) and [SparseCost.lean](SparseCost.lean) prove ordering and pruning facts used by the Lean verifier.
 
-The [C++ run](../sparse/Sparse.txt) found zero accepted selections in each of the three tests. A smaller control returned 18. The [coverage audit](../sparse/SparseCoverage.txt) checked the 40 triples against the Lean tables and all 16,410,601 ordered agreement counts. This does not certify the recursive search. The outstanding work is to prove that no admissible completion exists for every starting triple. [Reproduction and search details](../sparse/Sparse.md) describe the constraints and shared code.
+The [C++ run](../sparse/Sparse.txt) found zero accepted selections in each of the three tests. A smaller control returned 18. The [coverage audit](../sparse/SparseCoverage.txt) checked the 40 triples against the Lean tables and all 16,410,601 ordered agreement counts. This does not certify the recursive search. [RunSound.lean](RunSound.lean) proves the soundness of a separate Lean procedure for this purpose. [Reproduction and search details](../sparse/Sparse.md) describe the constraints and shared code.
 
 ## Earlier extension route to 32
 

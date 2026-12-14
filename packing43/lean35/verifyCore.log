@@ -1,0 +1,77 @@
+Compiling RunCore
+Compiling RunMasks
+Compiling RunExtra
+Compiling RunSearch
+Checking RunBasics
+Checking RunMasksProof
+'Packing43.Run.initOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.advOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.addOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.freeOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.widenOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.foldOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunTags
+Checking RunSizes
+'Packing43.Run.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.lastCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunState
+Checking RunStep
+'Packing43.Run.step_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunRebate
+'Packing43.Run.enough_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunTake
+'Packing43.Run.takeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunExtraProof
+'Packing43.Run.finish_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunAdvance
+'Packing43.Run.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunInit
+'Packing43.Run.initMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.initCand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.zeroPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunRelabel
+'Packing43.Sparse.reindexSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunParts
+Checking RunStart
+RunStart.lean:14:15: warning: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Packing43.Run.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunClose
+'Packing43.Run.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunSound
+'Packing43.Run.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.exact_of_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunCollect
+'Packing43.Run.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunControl
+'Packing43.Run.Control.sameSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.Control.fourExtras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Run.Control.maskControl' depends on axioms: [propext]
+Compiled controls passed
+replaying RunCore
+replaying RunMasks
+replaying RunExtra
+replaying RunSearch
+replaying RunBasics
+replaying RunMasksProof
+replaying RunTags
+replaying RunSizes
+replaying RunState
+replaying RunStep
+replaying RunRebate
+replaying RunTake
+replaying RunExtraProof
+replaying RunAdvance
+replaying RunInit
+replaying RunRelabel
+replaying RunParts
+replaying RunStart
+replaying RunClose
+replaying RunSound
+replaying RunCollect
+replaying RunControl
+Checks passed.
