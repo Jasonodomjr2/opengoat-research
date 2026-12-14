@@ -1,6 +1,8 @@
 # The exact maximum on 43 points
 
-**Jasonodomjr2 with ChatGPT · December 13, 2026 · Local Lean 4.36.0 verification**
+**Project direction by Jason Odom (Jasonodomjr2) · Local Lean 4.36.0 verification · December 13, 2026**
+
+Jason directed the investigation and requested formal verification. OpenAI’s ChatGPT developed the proof arguments, wrote the search and Lean code, ran the checks and drafted this guide. Jason does not claim to have derived or independently verified the proofs. See [contributions and prior work](../../PACKING.md) for sources and the scope of the results.
 
 A family of seven-element subsets of a 43-element set has at most **32** members if distinct members share at most one point. The [32-block example](../verification/packing32.csv) attains the bound. In coding theory this gives $A(43,12,7)=32$.
 

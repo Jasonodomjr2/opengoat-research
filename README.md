@@ -1,5 +1,7 @@
 # A six-profile bound for OpenGoat’s 8 × 8 one-hot table problem
 
+> Looking for the seven-point packing results? See [proofs, AI disclosure and prior work for 42, 43 and 44 points](PACKING.md).
+
 Research note, December 7, 2026 (Boise time). This note concerns OpenGoat units [L-meta-171470](https://data.pequalnp.com/data/lemma/L-meta-171470.1dd2e7825047.json) and [L-meta-171471](https://data.pequalnp.com/data/lemma/L-meta-171471.f4d7fb872d30.json). The organizer named this pair in [discussion #217569](https://github.com/open-goat/pequalnp-proofs/discussions/217569). The question is whether some 8 × 8 Boolean table requires more than 32 binary AND/OR gates when exactly one row wire and one column wire are on. The task here is to rule out classes of proposed counterexamples.
 
 **Result.** If an 8 × 8 table has at most six distinct row patterns or at most six distinct column patterns, a circuit of at most 32 gates computes it on every promised input. A counterexample must have at least seven distinct rows **and** seven distinct columns. The previously posted [five-profile construction](https://github.com/engineerA314/pequalnp-proofs/pull/3) gives a 31-gate bound for its smaller class. This note extends that particular result. No claim of literature priority or resolution of either full OpenGoat unit is made.

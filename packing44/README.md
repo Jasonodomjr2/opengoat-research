@@ -1,6 +1,8 @@
 # The maximum on 44 points is 38
 
-**Jason Odom (Jasonodomjr2) with ChatGPT · 13 December 2026, Boise · Lean 4.36.0**
+**Project direction by Jason Odom (Jasonodomjr2) · 13 December 2026 · For independent review**
+
+Jason directed the investigation and requested formal verification. OpenAI’s ChatGPT applied the standard Johnson bound to the 43-point result, wrote the verification programs and Lean code, ran the local checks and drafted the report. Jason does not claim to have personally derived or independently verified the proof. See [AI disclosure, prior work and credits for all three results](../PACKING.md).
 
 [One-page proof and construction](Packing-44.pdf) · [Lean theorem](Exact44.lean) · [Verification log](Exact44.log) · [38 blocks as CSV](packing38.csv)
 
@@ -50,4 +52,4 @@ If the 43-point build is already available, run only the final command in `packi
 
 ## Attribution
 
-Jason Odom directed the project. ChatGPT assisted with the mathematical argument, code, formalization and writing. The contribution here is the matching upper bound as a corollary and its formal verification. This release makes no claim of historical priority, independent peer review or OpenGoat acceptance.
+The contribution here is the formal verification of a corollary. Ankan Sadhu’s [Theorem 1.1](https://arxiv.org/pdf/2608.01606v3#page=2) also gives an [alternative deduction](../PACKING.md#an-alternative-deduction-for-44-points) of the upper bound. The Lean proof uses the 43-point result. This release makes no claim of historical priority, independent peer review or OpenGoat acceptance.

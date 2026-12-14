@@ -1,12 +1,14 @@
 # A(42, 12, 7) = 30 — Seven-element sets on 42 points
 
-**Public research note for independent review · Jason Odom (Jasonodomjr2) · 13 December 2026 (Boise)**
+**Project direction by Jason Odom (Jasonodomjr2) · 13 December 2026 · For independent review**
+
+Jason directed the investigation and requested formal verification. OpenAI’s ChatGPT developed the proof arguments, wrote the search programs and Lean code, ran the local checks and drafted the report. Jason does not claim to have personally derived or independently verified the proof. See [AI disclosure, prior work and credits for all three results](../PACKING.md).
 
 [Read the six-page proof](Packing-42-Verified.pdf) · [Inspect the complete Lean source](Packing42Verified.lean) · [Download the original review packet](Packing42-Review.zip) · [Check SHA-256 hashes](SHA256SUMS)
 
 How many seven-element subsets of a set of 42 points can one choose if no pair of points occurs twice? Two sets may be disjoint or meet in a single point. Jordan Boisclair's [30-block example](https://aeb.win.tue.nl/codes/cwc/d12/a42.12.7.30) establishes attainability. The claim for review is that **no 31 blocks exist**. Together these statements give A(42,12,7) = 30. The argument requires no conjectured answer for 43 points.
 
-Jason Odom directed the project. ChatGPT contributed to the argument, Lean formalization, code, and writing. This packet makes no claim of priority or external peer review.
+The upper bound is offered for review. No priority, external peer review or OpenGoat acceptance is claimed.
 
 This release preserves the original PDF, Lean source and review ZIP byte for byte. Their private-copy labels describe their preparation before public release. This page supplies the public description and links. The ZIP includes its own original README and checksums.
 

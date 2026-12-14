@@ -1,14 +1,16 @@
 # Linear packings of seven-sets on 43 points
 
-**Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
+**Project direction by Jason Odom (Jasonodomjr2) · 13 December 2026 · For independent review**
+
+Jason directed the investigation and requested formal verification. OpenAI’s ChatGPT developed the proof arguments, wrote the search programs and Lean code, ran the local checks and drafted the report. Jason does not claim to have personally derived or independently verified the proof. See [AI disclosure, prior work and credits for all three results](../PACKING.md).
 
 **The maximum is 32.** The [exact Lean proof](lean35/Exact43.lean) establishes $A(43,12,7)=32$ using only the standard axioms of Lean. It checks the 32-block example and rules out every family of 33. [Start here to reproduce it](lean35/Kernel.md) or inspect the [theorem types and axiom report](lean35/Exact43.log).
 
 A separate [40-case proof](lean35/Native.md) uses compiled evaluation. It proves the same packing bound with 40 additional compiler assumptions. The exact proof above avoids those assumptions by using both sets of blocks through a pair of points in the difficult case.
 
-The [16-page research draft](Packing-43-Exact-32.pdf) gives a separate computer-assisted argument for 32. Its intermediate lemmas differ from the final Lean route. [TeX source](Packing-43-Exact-32.tex) is included.
+The [16-page research draft](Packing-43-Exact-32.pdf) gives a separate computer-assisted argument for 32. The PDF’s statement that formalization was incomplete describes the stage at which it was written. The [later kernel proof](lean35/Kernel.md) uses different intermediate lemmas. [TeX source](Packing-43-Exact-32.tex) is included.
 
-The lower bound was known. The proposed advance is the exclusion of 33. Every larger packing contains 33 blocks, so one obstruction suffices. The binary incidence vectors have distance $14-2|B\cap C|$, making the condition equivalent to at most one shared point. No priority, peer review or OpenGoat acceptance is claimed.
+D. R. Stinson obtained 32 blocks by deleting two points from R. D. Baker’s 45-point construction. The proposed advance is the exclusion of 33. Every larger packing contains 33 blocks, so one obstruction suffices. The binary incidence vectors have distance $14-2|B\cap C|$, making the condition equivalent to at most one shared point. No priority, peer review or OpenGoat acceptance is claimed.
 
 ## What has been checked
 
