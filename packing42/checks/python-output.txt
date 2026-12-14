@@ -1,0 +1,5 @@
+Boisclair witness: 30 blocks, 421 single intersections, 14 disjoint pairs.
+Minimum Hamming distance: 12
+6 reduced squares with 75 candidates, maximum 5 extra lines.
+50 reduced squares with 79 candidates, maximum 5 extra lines.
+PASS. The witness and the finite triangle lemma agree with the draft.

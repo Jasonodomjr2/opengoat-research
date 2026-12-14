@@ -1,0 +1,11 @@
+All labelled Latin squares: 161280
+75 candidates: 17280
+79 candidates: 144000
+0 extra lines: 161280
+1 extra lines: 12672000
+2 extra lines: 155520000
+3 extra lines: 395136000
+4 extra lines: 262080000
+5 extra lines: 34041600
+6 extra lines: 0
+PASS. Every square admits five extra lines and none admits six.
