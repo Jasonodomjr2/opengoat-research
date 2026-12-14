@@ -4,6 +4,8 @@
 
 The largest family of seven-element subsets of a 43-element set in which distinct members share at most one point has size **32**. In binary constant-weight notation this is $A(43,12,7)=32$. The lower bound was known. The new part of this calculation is the exclusion of a family of size 33. No claim of priority or OpenGoat acceptance is made.
 
+The separate [kernel proof](Kernel.md) removes the compiler assumptions from the result by a different reduction. This page documents the original forty computations.
+
 ## What to inspect
 
 [Exact43Native.lean](Exact43Native.lean) exposes three statements in the namespace `Packing43`.

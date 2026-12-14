@@ -2,7 +2,9 @@
 
 **Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
 
-**Compiled Lean proof of $A(43,12,7)=32$.** [Exact43Native.lean](lean35/Exact43Native.lean) proves the exact maximum using the 32-block witness and 40 finite checks by Lean’s native compiler. [Build instructions and trust assumptions](lean35/Native.md) explain the 40 additional axioms in the [audit](lean35/verifyCases.log). The separate [upper bound of 34](lean35/Bound34.lean) uses only standard Lean axioms.
+**The maximum is 32.** The [exact Lean proof](lean35/Exact43.lean) establishes $A(43,12,7)=32$ using only the standard axioms of Lean. It checks the 32-block example and rules out every family of 33. [Start here to reproduce it](lean35/Kernel.md) or inspect the [theorem types and axiom report](lean35/Exact43.log).
+
+A separate [40-case proof](lean35/Native.md) uses compiled evaluation. It proves the same packing bound with 40 additional compiler assumptions. The exact proof above avoids those assumptions by using both sets of blocks through a pair of points in the difficult case.
 
 The [16-page research draft](Packing-43-Exact-32.pdf) gives a separate computer-assisted argument for 32. Its intermediate lemmas differ from the final Lean route. [TeX source](Packing-43-Exact-32.tex) is included.
 
@@ -13,6 +15,7 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Part | Evidence | Scope |
 |:---|:---|:---|
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
+| Exact maximum | [Packing, code and capacity theorems](lean35/Exact43.lean) | [373-module proof](lean35/kernelAudit.tsv). The final two finite exclusions are [documented here](lean35/Verification.md). |
 | Upper bound 34 | [Lean theorem](lean35/Bound34.lean) and [projection argument](lean35/Smaller.lean) | Unconditional. A 35-block family would yield 24 rows with at most ten disjoint pairs. |
 | Upper bound 35 | [Lean proof and certificates](lean35/README.md) | Unconditional. The degree-seven obstruction uses 56 and 793 normalized cases. |
 | Standalone array theorem | [Sharp24.lean](lean35/Sharp24.lean) | Among 24 words of length seven on six symbols with pairwise agreement at most one, the minimum number of unordered pairs disagreeing in every position is exactly 14. Lean verifies both the lower bound and an example attaining it. |
@@ -25,11 +28,11 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Final contradiction | [Conditional Lean theorem](lean/Terminal.lean) | Proved from explicit structural assumptions listed in the [Lean notes](lean/README.md) |
 | Capacity threshold | [Lean equivalence](lean/Packing43.lean) | The displayed capacity estimate on 43 fixed cells at separation 13 admits $N\le k+32$ exactly when a 33-block packing is impossible. |
 
-The original [extension premise](lean35/Extend.lean) is unnecessary for the proof via the 40 representatives. The earlier C++ search is useful as a separate calculation. A separate OpenGoat proposal requests the 33-block obstruction. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
+Both exact proofs avoid the original [extension premise](lean35/Extend.lean). The earlier C++ search is useful as a separate calculation. A separate OpenGoat proposal requests the 33-block obstruction. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
 
 ## Latest verification
 
-For the 40 cases use [Native.md](lean35/Native.md). For the preceding 183 Lean modules use [these instructions](lean35/README.md). The [sparse checker](sparse/Sparse.md) includes a separate reproduction procedure. A further [exploratory reduction to 23 rows](sparse/Next23.md) and [C++ test](sparse/next23.cpp) concern the intermediate bound of 33. This exploratory material requires review and is outside the Lean proof.
+For the exact result use [Kernel.md](lean35/Kernel.md). For the 40 cases use [Native.md](lean35/Native.md). For the preceding 183 Lean modules use [these instructions](lean35/README.md). The [sparse checker](sparse/Sparse.md) includes a separate reproduction procedure. A further [exploratory reduction to 23 rows](sparse/Next23.md) and [C++ test](sparse/next23.cpp) concern the intermediate bound of 33. This exploratory material requires review and is outside the Lean proof.
 
 ## Reproduce the finite parts
 
@@ -47,7 +50,7 @@ The quick command checks saved counters, construction, examples and positive con
 
 [Separate Lean instructions and local axiom checks](lean/README.md) use Lean 4.36.0 with a pinned mathlib revision.
 
-## Where to check the argument
+## Where to check the earlier computer-assisted argument
 
 Start with the two finite statements on page 2. Check the coverage of the 40 seed triples, the discounts for members of the current permutation group, and the deletion argument on page 6. Then check the five-class overlap count on page 7, the deficit cases on pages 8–12 and the elimination of 22 retained rows on page 13. The main computation and audit use different extension tests. An independent enumeration of the completed arrays would be particularly valuable.
 

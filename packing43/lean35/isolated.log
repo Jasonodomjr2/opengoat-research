@@ -1,0 +1,17 @@
+Exactly 372 dependencies imported for Exact43
+Running the packaged source with the isolated import list.
+Packing43.A43 : IsGreatest {m | Packing43.Binary.HasCode 43 12 7 m} 32
+Packing43.exact32 : Packing43.HasBlocks 32 ∧ ¬Packing43.HasBlocks 33 ∧ Packing43.Bound 32 ∧ ¬Packing43.Bound 31
+Packing43.maximum : IsGreatest {m | Packing43.HasBlocks m} 32
+Packing43.packing43_le32 (B : Fin 33 → Finset (Fin 43)) :
+  (∀ (i : Fin 33), (B i).card = 7) → (∀ (i j : Fin 33), i ≠ j → {t ∈ B i | t ∈ B j}.card ≤ 1) → False
+'Packing43.exists32' depends on axioms: [propext, Quot.sound]
+'Packing43.Sparse.noPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.noMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.packing43_le32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.exact32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.A43' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying Exact43
+Isolated build and local axiom reports agree.

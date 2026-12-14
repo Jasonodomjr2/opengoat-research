@@ -1,0 +1,6 @@
+'Packing43.Mixed.Examples.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.Examples.sizeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.Examples.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.Examples.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.Examples.requiresFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.Examples.noFour' depends on axioms: [propext, Classical.choice, Quot.sound]

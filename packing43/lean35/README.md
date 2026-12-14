@@ -2,13 +2,15 @@
 
 **Jasonodomjr2 with ChatGPT · 13 December 2026**
 
-The [compiled proof of 32](Native.md) adds 40 case checks and the [exact theorem](Exact43Native.lean). Each case uses `native_decide`. All 40 computations have been run locally and the combined theorem has been replayed. No priority, external review or OpenGoat acceptance is claimed.
+**[The exact result](Exact43.lean) is $A(43,12,7)=32$.** [Build instructions and proof guide](Kernel.md) cover the 373 modules used by the theorem. The [axiom report](Exact43.log) lists only the three standard axioms. The [mixed grid](GridArgument.md) accounts for the decisive restriction in the new proof.
+
+The separate [compiled proof of 32](Native.md) adds 40 case checks and the [exact theorem](Exact43Native.lean). Each case uses `native_decide`. All 40 computations have been run locally and the combined theorem has been replayed. No priority, external review or OpenGoat acceptance is claimed.
 
 ## Earlier kernel proof of the upper bound 34
 
 The preceding 183 modules, including [Bound34.lean](Bound34.lean), establish $32 \le A(43,12,7) \le 34$ using standard Lean axioms alone. These modules also contain two conditional routes to 32. The compiled proof discharges the 40-case premise of the second route.
  
-## Reproduce
+## Reproduce the earlier bound of 34 and related results
 
 Install the Lean toolchain using elan. Run these commands in this directory with network access for the initial dependency installation.
 
@@ -55,7 +57,7 @@ Suppose 33 blocks exist and a point occurs seven times. Removing this point leav
 1. [Smaller.lean](Smaller.lean) assumes 35 blocks. Restricting to 33 bounds each point degree by six. Double counting leaves at most 15 disjoint block pairs. At least 30 points have degree six. Averaging over them gives a point whose six incident blocks account for at most five disjoint pairs.
 2. Of the other 29 blocks, at least 24 meet all six incident blocks. The six groups of six points on those blocks, together with the six remaining points, give seven columns. Each retained block takes one point per column. If the six incident blocks account for $q$ disjoint pairs, there are at least $29-q$ rows and at most $15-q$ disjoint pairs left. Until only 24 rows remain, remove an endpoint of any disjoint pair when one exists. This gives 24 rows with at most ten disjoint pairs.
 3. [Step24.lean](Step24.lean) combines the two normalized cases. [SixCover24.lean](SixCover24.lean) and [Price24Final.lean](Price24Final.lean) exclude them by proved finite certificates. [Bound34.lean](Bound34.lean) closes the contradiction.
-4. [By23.lean](By23.lean) shows that at 34 blocks the sum of the positive shortfalls from degree five is at most one. [Profile34.lean](Profile34.lean) first reduces the problem to two degree distributions. The second is ruled out below. Existence at 34 remains unresolved in this formalization.
+4. [By23.lean](By23.lean) shows that at 34 blocks the sum of the positive shortfalls from degree five is at most one. [Profile34.lean](Profile34.lean) first reduces the problem to two degree distributions. The second is ruled out below. The exact result now rules out both profiles.
 
 | Points of degree 4 | Points of degree 5 | Points of degree 6 |
 |---:|---:|---:|

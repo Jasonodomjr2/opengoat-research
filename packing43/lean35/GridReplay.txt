@@ -1,0 +1,13 @@
+Control accepted with 17 charts, 3 colors, cut 1.
+Control accepted with 18 charts, 4 colors, cut 0.
+The 18-chart control contains a five-cycle with a universal neighbor and no K4.
+type  representatives  anchored    total families   DFS calls   color checks
+311          23292    1673856         334771200     6375877            629
+401           1772     162816          24422400      535517            715
+410           1772     162816          24422400      498768            715
+411           3118     288000          43200000      471297            716
+500            109       9408           1128960      137588            376
+501            109       9408           1128960       59518           1280
+510            109       9408           1128960       59824           1280
+{'reps': 30281, 'roots': 2315712, 'total': 430202880, 'nodes': 8138389, 'leaves': 5711}
+No completion satisfies the grid conditions.
