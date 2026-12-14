@@ -1,0 +1,7 @@
+4 {'patterns': 121944, 'after cross inequality': 66943, 'after degree test': 2120, 'with external slot assignments': 1} {(12, 12, 0): 1}
+5 {'patterns': 168065, 'after cross inequality': 81230, 'after degree test': 19174, 'with external slot assignments': 45} {(7, 0, 0): 30, (8, 1, 0): 15}
+regular neighbors 2 graphs after matching test 21568 feasible counts 2018 possible (N, a, h) [(22, 2, 4)]
+regular neighbors 3 graphs after matching test 3512 feasible counts 192 possible (N, a, h) [(21, 3, 3), (22, 3, 3), (22, 3, 4)]
+regular neighbors 4 graphs after matching test 776 feasible counts 90 possible (N, a, h) [(22, 4, 2)]
+regular neighbors 5 graphs after matching test 196 feasible counts 115 possible (N, a, h) [(22, 5, 1)]
+regular neighbors 6 graphs after matching test 76 feasible counts 0 possible (N, a, h) []

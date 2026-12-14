@@ -40,7 +40,7 @@ The quick command checks saved counters, construction, examples and positive con
 
 Start with the two finite statements on page 2. Check the coverage of the 40 seed triples, the discounts for members of the current permutation group, and the deletion argument on page 6. Then check the five-class overlap count on page 7, the deficit cases on pages 8–12 and the elimination of 22 retained rows on page 13. The main computation and audit use different extension tests. An independent enumeration of the completed arrays would be particularly valuable.
 
-[Cross-checks and two shorter arguments](exact/alternatives.md) show how the 24-row computation can replace the 23-row search, and how the extra ten-row case simplifies two deductions. The paper keeps the eleven-row threshold covered by both extension implementations.
+[Cross-checks and two shorter arguments](exact/alternatives.md) show how the 24-row computation can replace the 23-row search, and how the extra ten-row case simplifies two deductions. The paper keeps the eleven-row threshold covered by both extension implementations. [Local graph checks](exact/neighborhoods.py) revisit the four- and five-clique cases and every graph on the six missed points. Run `python3 exact/neighborhoods.py` and compare with [the saved output](exact/neighborhoods.txt).
 
 The normalization follows A. Sadhu, [Optimal Hexary Packing Arrays](https://arxiv.org/abs/2608.01606v3). The lower construction uses the deletion idea from D. R. Stinson, [Pair-packings and projective planes](https://doi.org/10.1017/S1446788700021728). The proof does not use a code table as a premise. Full references appear on page 16.
 

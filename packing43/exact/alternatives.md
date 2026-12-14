@@ -64,3 +64,20 @@ Run `python3 exact/coverage.py` from the research directory. The script enumerat
 For seeds, choose the identity as the first permutation and enumerate all unordered choices of the remaining one or two permutations. The Python test traverses a graph of row exchanges and adjacent transpositions of marks 1 through 5. Sorting the columns restores the identity. These moves generate the normalization group used for triples and pairs. It compares all connected-component minima with the actual C++ seed lists.
 
 [Output](coverage.txt) records 10,640 normalized triple selections in 40 components and 265 pair selections in five components. This independently tests the seed lists and agreement counts. The later recursive pruning and structural deductions are separate obligations.
+
+## 4. Exhaustive checks on the small graphs
+
+[neighborhoods.py](neighborhoods.py) offers a short independent check of the local case distinctions on pages 10–13. Run `python3 exact/neighborhoods.py` with assertions enabled and compare against [neighborhoods.txt](neighborhoods.txt). These tests use necessary conditions. A surviving pattern need not be realizable as a packing.
+
+For a maximal clique of size $k=4$ or $5$, encode each point appearing in some $W_i$ by its deficit $f$ and the nonempty subset of clique members that miss it. If the subset has size $n$, the point lies on $e_y=6-f-k+n$ external blocks. A regular point has $n\le1$. Use all multisets of these types that fill each $W_i$ to $7-k$ points while keeping $h_i\le4$, having at most two exceptional points and allowing between zero and $33-6k$ external occurrences per point. The program orders types within the first set that still has empty places. It then applies the page 10 bound $|W_i\cap W_j|\le 5-k$ when $h_i,h_j\ge3$.
+
+Test whether the $33-6k$ external block indices can be assigned in sets of size $e_y$ so that each $W_i$ meets every external block and two points appear together at most once. Indices having the same membership in all earlier assignments remain interchangeable, so choosing a prefix in each such class suffices. The result counters record patterns with at least one assignment, without counting the number of assignments.
+
+| Clique size | Initial type patterns | After the cross-pair bound | Enough incidences to cover | Assignable |
+|---:|---:|---:|---:|---:|
+| 4 | 121,944 | 66,943 | 2,120 | 1 |
+| 5 | 168,065 | 81,230 | 19,174 | 45 |
+
+For four, only twelve distinct regular points remain. The parity argument on page 12 excludes this. For five, no exceptional point occurs in the surviving sets. An exceptional point outside all five sets would have $e_y=-1$. Consequently only $D=0$ remains, excluded on page 10.
+
+The second check enumerates every labeled graph on the six missed points for each possible regular-neighbor count from two through six. It tests the matching and common-neighbor restrictions and the formula $T_x=6+h_x-p_x$. For $a=6$ it uses the page 12 bound of at most two blocks with $j_B=2$. It represents the positive $j_B$ values by listing those above one and padding the remaining sum with ones. Every such block must fit in an independent set of the graph. Every surviving count has $N_x\ge21$, and the only 21-row possibility has $a=h_x=3$ and one regular edge. The proof in the paper supplies the hypotheses of these tests and does not depend on their output.
