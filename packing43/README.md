@@ -2,7 +2,7 @@
 
 **Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
 
-**Locally verified in Lean** $32 \le A(43,12,7) \le 35$. The [new formal proof](lean35/README.md) checks a 32-block example and rules out 36 blocks. It also reduces the exact result to one finite extension statement. Start with the [theorems and axiom checks](lean35/DegreeSix.lean).
+**Locally verified in Lean** $32 \le A(43,12,7) \le 34$. The [new formal proof](lean35/README.md) checks a 32-block example and rules out 35 blocks. It also reduces the exact result to one finite extension statement. Start with the [main theorem](lean35/Bound34.lean) and the [two possible degree profiles at 34](lean35/Profile34.lean).
 
 **Proposed exact value** $A(43,12,7)=32$. The [16-page paper](Packing-43-Exact-32.pdf) gives a computer-assisted exclusion of 33 blocks and the concrete 32-block construction. [TeX source](Packing-43-Exact-32.tex) contains the mathematical text. The PDF adds headers, page numbers and bookmarks.
 
@@ -13,6 +13,7 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Part | Evidence | Scope |
 |:---|:---|:---|
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
+| Upper bound 34 | [Lean theorem](lean35/Bound34.lean) and [projection argument](lean35/Smaller.lean) | Unconditional. A 35-block family would yield 24 rows with at most ten disjoint pairs. |
 | Upper bound 35 | [Lean proof and certificates](lean35/README.md) | Unconditional. The degree-seven obstruction uses 56 and 793 normalized cases. |
 | Array inequalities | [Lean reductions](lean/Moments.lean) | Shifted moment bound and the case reductions for 23 and 24 rows |
 | Lemma A | [23-row search](lemma/Unified.md) | At least twelve pairs agree nowhere. An array attaining twelve is included. |
