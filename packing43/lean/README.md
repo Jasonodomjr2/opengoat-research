@@ -1,3 +1,5 @@
+The newer [formal proof and certificates](../lean35/README.md) include an unconditional upper bound of 35 and supersede the verification status in these earlier notes.
+
 # The 43-cell equivalence and a checked lower bound
 
 **Jasonodomjr2 with ChatGPT · 13 December 2026**

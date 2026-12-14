@@ -2,6 +2,8 @@
 
 **Jasonodomjr2 with ChatGPT · Research draft for independent review · 13 December 2026**
 
+**Locally verified in Lean** $32 \le A(43,12,7) \le 35$. The [new formal proof](lean35/README.md) checks a 32-block example and rules out 36 blocks. It also reduces the exact result to one finite extension statement. Start with the [theorems and axiom checks](lean35/DegreeSix.lean).
+
 **Proposed exact value** $A(43,12,7)=32$. The [16-page paper](Packing-43-Exact-32.pdf) gives a computer-assisted exclusion of 33 blocks and the concrete 32-block construction. [TeX source](Packing-43-Exact-32.tex) contains the mathematical text. The PDF adds headers, page numbers and bookmarks.
 
 The lower bound was known. The proposed advance is the exclusion of 33. Every larger packing contains 33 blocks, so one obstruction suffices. The binary incidence vectors have distance $14-2|B\cap C|$, making the condition equivalent to at most one shared point. No priority, peer review or OpenGoat acceptance is claimed.
@@ -11,14 +13,15 @@ The lower bound was known. The proposed advance is the exclusion of 33. Every la
 | Part | Evidence | Scope |
 |:---|:---|:---|
 | 32 blocks | [Explicit witness](verification/packing32.csv), Python and [Lean](lean/Packing43.lean) | All 496 block pairs, with the finite witness checked by kernel reduction |
+| Upper bound 35 | [Lean proof and certificates](lean35/README.md) | Unconditional. The degree-seven obstruction uses 56 and 793 normalized cases. |
 | Array inequalities | [Lean reductions](lean/Moments.lean) | Shifted moment bound and the case reductions for 23 and 24 rows |
 | Lemma A | [23-row search](lemma/Unified.md) | At least twelve pairs agree nowhere. An array attaining twelve is included. |
 | Lemma B | [Main run](exact/extension/README.md) and [clique audit](exact/audit/README.md) | No extension from the specified 21-row cases. The two programs share parts of the initial enumeration. |
-| Structural deductions | Pages 6–13 of the paper | Mathematical argument for review |
+| Structural deductions | [Lean reduction](lean35/Reduction.lean) | Includes the four- and five-point exclusions. The Lean version uses the stronger ten-permutation extension hypothesis. |
 | Final contradiction | [Conditional Lean theorem](lean/Terminal.lean) | Proved from explicit structural assumptions listed in the [Lean notes](lean/README.md) |
 | Capacity threshold | [Lean equivalence](lean/Packing43.lean) | The displayed capacity estimate on 43 fixed cells at separation 13 admits $N\le k+32$ exactly when a 33-block packing is impossible. |
 
-The **full upper bound has not been checked by Lean**. The proof relies on coverage of the finite searches and the deductions leading to the conditional theorem. OpenGoat recorded a proposal for the threshold equivalence. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
+**The upper bound of 32 is still conditional in Lean.** Its remaining assumption is [Normal.SearchB](lean35/Extend.lean). The original paper uses different intermediate lemmas. A separate OpenGoat proposal requests the 33-block obstruction. The previously accepted result on task `b7073d28c0a8` belongs to its original contributor.
 
 ## Reproduce the finite parts
 
@@ -32,7 +35,7 @@ python3 check_exact.py --threads 4
 python3 check_exact.py --audit --threads 4
 ```
 
-The quick command checks saved counters, construction, examples and positive controls. The coverage command independently checks which seed triples and pairs are used by each program, plus all 16,410,601 ordered tail-agreement counts. The next command reruns both finite lemmas including the optimized extension search. The last command adds the simpler extension audit. It suffices to run the last command for all three full searches. The 21-row runs count array visits with repetitions. The main calculation checks at least ten complete outside rows in the five-row case. Only eleven or more are required by the proof and the audit.
+The quick command checks saved counters, construction, examples and positive controls. The coverage command independently checks which seed triples and pairs are used by each program, plus all 16,410,601 ordered tail-agreement counts. The next command reruns both finite lemmas including the optimized extension search. The last command adds the simpler extension audit. It suffices to run the last command for all three full searches. The 21-row runs count array visits with repetitions. The main calculation checks at least ten complete outside rows in the five-row case. The paper and audit use eleven or more. The conditional Lean proof uses ten or more.
 
 [Separate Lean instructions and local axiom checks](lean/README.md) use Lean 4.36.0 with a pinned mathlib revision.
 

@@ -1,0 +1,176 @@
+Checking Terminal
+'Packing43.terminalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.terminalIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.partitionFromMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.localConstraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.noTerminalPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.commonMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.neighborhoodWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.terminalObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Base
+Checking NormalDefs
+Checking Normalize
+Checking Degree
+Checking Moments
+'Packing43.Moments.shiftedTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.shiftedSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.highClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.highClasses28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.classDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Moments.classDichotomy24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking High
+'Packing43.Moments.classDichotomy28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.highClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.highClass22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.highClass24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.arrayAtKept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PA26
+'Packing43.pairAtSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seeds
+'Packing43.Seeds.pointDegreeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BitMasks
+Checking SearchMasks
+Checking Symmetry
+Checking SeedTables
+Checking SymTables
+Checking Conflict
+Checking CodeWords
+Checking AllCover
+Checking SixCover
+'Packing43.Seeds.noClass6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SymmetryProof
+'Packing43.Seeds.levelStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Seeds.firstLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Seeds.lastLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SymChecks
+Checking OrbitCover
+'Packing43.Seeds.reduce6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Seeds.reduce5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Seeds.allSeeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Thin
+Thin.lean:48:35: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Checking Spend
+Checking PriceSearch
+Checking Plans
+Checking PriceChecks
+Checking PriceProof
+Checking PriceFinal
+'Packing43.Seeds.noClass5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Retained
+Checking Bridge
+Checking Pairs
+Checking Large
+Checking Local
+'Packing43.keptLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Packing43
+'packing43_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.bound31_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Assembly
+'Packing43.eliminateWhenNoQuad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cliques
+Checking FourDisjoint
+Checking Four
+'Packing43.noQuadOfNoFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Five
+Checking Reduction
+'Packing43.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upgrade
+'Packing43.upper35_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extend
+'Packing43.Normal.fromSearchA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Normal.fromSearchB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DegreeSix
+'Packing43.degreeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.packing43_le35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.interval32_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.exact32_of_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying Terminal
+replaying Terminal
+Replaying Base
+replaying Base
+Replaying NormalDefs
+replaying NormalDefs
+Replaying Normalize
+replaying Normalize
+Replaying Degree
+replaying Degree
+Replaying Moments
+replaying Moments
+Replaying High
+replaying High
+Replaying PA26
+replaying PA26
+Replaying Seeds
+replaying Seeds
+Replaying BitMasks
+replaying BitMasks
+Replaying SearchMasks
+replaying SearchMasks
+Replaying Symmetry
+replaying Symmetry
+Replaying SeedTables
+replaying SeedTables
+Replaying SymTables
+replaying SymTables
+Replaying Conflict
+replaying Conflict
+Replaying CodeWords
+replaying CodeWords
+Replaying AllCover
+replaying AllCover
+Replaying SixCover
+replaying SixCover
+Replaying SymmetryProof
+replaying SymmetryProof
+Replaying SymChecks
+replaying SymChecks
+Replaying OrbitCover
+replaying OrbitCover
+Replaying Thin
+replaying Thin
+Replaying Spend
+replaying Spend
+Replaying PriceSearch
+replaying PriceSearch
+Replaying Plans
+replaying Plans
+Replaying PriceChecks
+replaying PriceChecks
+Replaying PriceProof
+replaying PriceProof
+Replaying PriceFinal
+replaying PriceFinal
+Replaying Retained
+replaying Retained
+Replaying Bridge
+replaying Bridge
+Replaying Pairs
+replaying Pairs
+Replaying Large
+replaying Large
+Replaying Local
+replaying Local
+Replaying Packing43
+replaying Packing43
+Replaying Assembly
+replaying Assembly
+Replaying Cliques
+replaying Cliques
+Replaying FourDisjoint
+replaying FourDisjoint
+Replaying Four
+replaying Four
+Replaying Five
+replaying Five
+Replaying Reduction
+replaying Reduction
+Replaying Upgrade
+replaying Upgrade
+Replaying Extend
+replaying Extend
+Replaying DegreeSix
+replaying DegreeSix
+Checks passed.
