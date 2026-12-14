@@ -1,0 +1,81 @@
+First central enumeration and plain rows
+Trials 7496192
+Pass sixth face 2759477
+Ordered normalized arrays 60708460
+Representatives 21601
+Cores 21601
+Four-cliques 491817
+Columns 19877413
+Compatible pairs 10798171
+Compatible triples 81
+Cores with triples 63
+Maximum columns 3002
+Second central enumeration and plain rows
+closed walks at identity 60708460
+weighted enumeration 60708460
+classes before permuting groups 506077
+classes after permuting groups 21601
+stabilizer order 1 classes 20601
+stabilizer order 2 classes 925
+stabilizer order 3 classes 21
+stabilizer order 4 classes 14
+stabilizer order 5 classes 5
+stabilizer order 6 classes 21
+stabilizer order 10 classes 5
+stabilizer order 20 classes 3
+stabilizer order 24 classes 2
+stabilizer order 30 classes 1
+stabilizer order 36 classes 1
+stabilizer order 40 classes 1
+stabilizer order 144 classes 1
+Direct verification of coverage by re-expansion
+Supplied cores 21601
+Number of closed walks 60708460
+Distinct walks regenerated 60708460
+cores 21601
+1 columns: total 19877413, max 3002, cores with at least one 21580
+2 columns: total 10798171, max 8295, cores with at least one 21411
+3 columns: total 81, max 12, cores with at least one 63
+Number of distinct plain witnesses 81
+Rows checked 1620
+Distribution of possible six-sets among witnesses [(0, 26), (1, 16), (2, 8), (3, 21), (4, 5), (6, 2), (9, 1), (12, 2)]
+Largest count for each omitted group [1, 3, 3, 3, 3, 3, 3]
+Largest combined count omitting an H group 6
+Largest combined count omitting a V group 9
+All 21,601 per-core counts agree.
+Both methods give the same 81 arrays on 63 cores after relabeling V points and columns.
+Counts of ordinary six-sets, grouped by number available: [(0, 26), (1, 16), (2, 8), (3, 21), (4, 5), (6, 2), (9, 1), (12, 2)]
+Counts omitting group H0: [(0, 71), (1, 10)]
+No array meets either required minimum of 18 overall and 3 omitting group H0.
+Tagged lines
+synthetic positive and negative suffix tests passed
+C++ local check with exact fallback
+instances 81
+rejected_by_degree_four 81
+rejected_by_full_search 0
+search_nodes 0
+extendible 0
+C++ full search without local check
+instances 81
+rejected_by_degree_four 0
+rejected_by_full_search 81
+search_nodes 118
+extendible 0
+Python product check
+arrangements 81
+(0, 0, 0, 0, 0, 0) 73
+(0, 0, 0, 0, 0, 1) 4
+(0, 0, 0, 0, 1, 1) 2
+(1, 1, 1, 1, 1, 1) 2
+degree-four points by number of choices {0: 466, 1: 20}
+Every degree-four V point has fewer than two choices.
+Transpose check
+Input cores: 21601
+Cores with triples: 63
+Recomputed triples: 81
+Cores with triples on both sides: 10
+Primal triples on those cores: 26
+Pairs of primal and dual triples: 180
+Fewest choices for a point of plain degree three: [(0, 72), (1, 65), (2, 43)]
+Pairs passing the necessary test: 0
+Lean input regenerated and compared. Run Acase/lean/check.sh separately for kernel replay.

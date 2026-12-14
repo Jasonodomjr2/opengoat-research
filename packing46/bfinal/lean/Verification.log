@@ -1,0 +1,18 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling Base46
+'Packing46.exists45' depends on axioms: [propext, Quot.sound]
+replaying Base46
+Compiling Bounds46
+'Packing46.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing46.regular_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing46.linear_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing46.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing46.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Bounds46
+Compiling Cover
+'Packing46.CaseB.forbidden_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cover
+Compiling Certificates
+'Packing46.CaseB.no_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Certificates
+All four modules passed Lean kernel replay.

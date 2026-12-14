@@ -1,0 +1,8 @@
+Input cores: 21601
+Cores with triples: 63
+Recomputed triples: 81
+Cores with triples on both sides: 10
+Primal triples on those cores: 26
+Pairs of primal and dual triples: 180
+Fewest choices for a point of plain degree three: [(0, 72), (1, 65), (2, 43)]
+Pairs passing the necessary test: 0

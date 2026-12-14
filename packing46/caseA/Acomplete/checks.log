@@ -1,0 +1,21 @@
+synthetic positive and negative suffix tests passed
+C++ local check with exact fallback
+instances 81
+rejected_by_degree_four 81
+rejected_by_full_search 0
+search_nodes 0
+extendible 0
+C++ full search without local check
+instances 81
+rejected_by_degree_four 0
+rejected_by_full_search 81
+search_nodes 118
+extendible 0
+Python product check
+arrangements 81
+(0, 0, 0, 0, 0, 0) 73
+(0, 0, 0, 0, 0, 1) 4
+(0, 0, 0, 0, 1, 1) 2
+(1, 1, 1, 1, 1, 1) 2
+degree-four points by number of choices {0: 466, 1: 20}
+Every degree-four V point has fewer than two choices.

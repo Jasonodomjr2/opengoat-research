@@ -1,0 +1,224 @@
+Pivot verification
+28 vertices 1 K4s 8 triangles outside K4s 21630 graphs 10 determinants
+28 vertices 4 K4s 4 triangles outside K4s 4 graphs 2 determinants
+28 vertices 7 K4s 0 triangles outside K4s 1 graphs 1 determinants
+18 vertices 0 K4s 6 triangles outside K4s 100 graphs 4 determinants
+18 vertices 3 K4s 2 triangles outside K4s 1 graphs 1 determinants
+Pairs of determinants tested 65
+Square tests passed 0
+Signed K4 determinant values [526848, 527072, 527280]
+All four H6 determinants match.
+Expanded cases checked 256
+Square Gram determinants 0
+Case A
+First central enumeration and plain rows
+Trials 7496192
+Pass sixth face 2759477
+Ordered normalized arrays 60708460
+Representatives 21601
+Cores 21601
+Four-cliques 491817
+Columns 19877413
+Compatible pairs 10798171
+Compatible triples 81
+Cores with triples 63
+Maximum columns 3002
+Second central enumeration and plain rows
+closed walks at identity 60708460
+weighted enumeration 60708460
+classes before permuting groups 506077
+classes after permuting groups 21601
+stabilizer order 1 classes 20601
+stabilizer order 2 classes 925
+stabilizer order 3 classes 21
+stabilizer order 4 classes 14
+stabilizer order 5 classes 5
+stabilizer order 6 classes 21
+stabilizer order 10 classes 5
+stabilizer order 20 classes 3
+stabilizer order 24 classes 2
+stabilizer order 30 classes 1
+stabilizer order 36 classes 1
+stabilizer order 40 classes 1
+stabilizer order 144 classes 1
+Direct verification of coverage by re-expansion
+Supplied cores 21601
+Number of closed walks 60708460
+Distinct walks regenerated 60708460
+cores 21601
+1 columns: total 19877413, max 3002, cores with at least one 21580
+2 columns: total 10798171, max 8295, cores with at least one 21411
+3 columns: total 81, max 12, cores with at least one 63
+Number of distinct plain witnesses 81
+Rows checked 1620
+Distribution of possible six-sets among witnesses [(0, 26), (1, 16), (2, 8), (3, 21), (4, 5), (6, 2), (9, 1), (12, 2)]
+Largest count for each omitted group [1, 3, 3, 3, 3, 3, 3]
+Largest combined count omitting an H group 6
+Largest combined count omitting a V group 9
+All 21,601 per-core counts agree.
+Both methods give the same 81 arrays on 63 cores after relabeling V points and columns.
+Counts of ordinary six-sets, grouped by number available: [(0, 26), (1, 16), (2, 8), (3, 21), (4, 5), (6, 2), (9, 1), (12, 2)]
+Counts omitting group H0: [(0, 71), (1, 10)]
+No array meets either required minimum of 18 overall and 3 omitting group H0.
+Tagged lines
+synthetic positive and negative suffix tests passed
+C++ local check with exact fallback
+instances 81
+rejected_by_degree_four 81
+rejected_by_full_search 0
+search_nodes 0
+extendible 0
+C++ full search without local check
+instances 81
+rejected_by_degree_four 0
+rejected_by_full_search 81
+search_nodes 118
+extendible 0
+Python product check
+arrangements 81
+(0, 0, 0, 0, 0, 0) 73
+(0, 0, 0, 0, 0, 1) 4
+(0, 0, 0, 0, 1, 1) 2
+(1, 1, 1, 1, 1, 1) 2
+degree-four points by number of choices {0: 466, 1: 20}
+Every degree-four V point has fewer than two choices.
+Transpose check
+Input cores: 21601
+Cores with triples: 63
+Recomputed triples: 81
+Cores with triples on both sides: 10
+Primal triples on those cores: 26
+Pairs of primal and dual triples: 180
+Fewest choices for a point of plain degree three: [(0, 72), (1, 65), (2, 43)]
+Pairs passing the necessary test: 0
+Lean input regenerated and compared. Run Acase/lean/check.sh separately for kernel replay.
+Case B
+projection 00: 1 classes from 24 labelings
+projection 01: 2 classes from 360 labelings
+projection 11: 3 classes from 4320 labelings
+000 raw=9408 weighted=5419008 classes=123
+001 raw=93888 weighted=270397440 classes=2059
+011 raw=506736 weighted=10914048000 classes=16248
+111 raw=1971856 weighted=348496819200 classes=34236
+cores.txt: OK
+Omissions 0 projection frequencies and coloring counts [(24, 225792)]
+Classes 123 summed orbit sizes 5419008 labelled universe 5419008
+Omissions 1 projection frequencies and coloring counts [(24, 11266560)]
+Classes 2059 summed orbit sizes 270397440 labelled universe 270397440
+Omissions 2 projection frequencies and coloring counts [(120, 30666240), (240, 30142080)]
+Classes 16248 summed orbit sizes 10914048000 labelled universe 10914048000
+Omissions 3 projection frequencies and coloring counts [(120, 74972160), (1800, 80768640), (2400, 80881920)]
+Classes 34236 summed orbit sizes 348496819200 labelled universe 348496819200
+All 52666 classes distinct and collectively exhaustive.
+Labelled support graphs 8520, representatives 8
+Support 257800031 orbit 600 colored Z full 9408 Z one blank 93888
+Support 257800062 orbit 600 colored Z full 31296 Z one blank 255552
+Support 257800188 orbit 1200 colored Z full 31296 Z one blank 251184
+Support 1331541854 orbit 600 colored Z full 31296 Z one blank 255552
+Support 1331541918 orbit 1200 colored Z full 31296 Z one blank 251184
+Support 1331541948 orbit 2400 colored Z full 105456 Z one blank 674016
+Support 1331554233 orbit 1800 colored Z full 105248 Z one blank 673072
+Support 34617538398 orbit 120 colored Z full 101760 Z one blank 624768
+Orbits 52666
+Blanks 0 labelled 677376000 orbits 123
+Blanks 1 labelled 20279808000 orbits 2059
+Blanks 2 labelled 163710720000 orbits 16248
+Blanks 3 labelled 348496819200 orbits 34236
+Rows missing 1,2,3 anchors 0 0 0 orbits 123
+Rows missing 1,2,3 anchors 0 0 1 orbits 40
+Rows missing 1,2,3 anchors 0 1 0 orbits 527
+Rows missing 1,2,3 anchors 1 0 0 orbits 2059
+Rows missing 1,2,3 anchors 1 1 0 orbits 2641
+Rows missing 1,2,3 anchors 2 0 0 orbits 15721
+Rows missing 1,2,3 anchors 3 0 0 orbits 31555
+Stabilizer 1 orbits 50319
+Stabilizer 2 orbits 2095
+Stabilizer 3 orbits 77
+Stabilizer 4 orbits 67
+Stabilizer 6 orbits 67
+Stabilizer 8 orbits 21
+Stabilizer 9 orbits 1
+Stabilizer 12 orbits 10
+Stabilizer 18 orbits 5
+Stabilizer 24 orbits 2
+Stabilizer 36 orbits 1
+Stabilizer 40 orbits 1
+External list 52666 cores, covers 52666 of 52666 orbits
+latin.txt: OK
+latin.txt: OK
+details: OK
+layouts 259649 on 31558 cores
+layouts by number of three-anchor groups 0 66972 139651 50122 2866 38
+partial 259649 640262 1674761 3741497 2105861 223790 6720 6
+work 2636710 10061568 34004311 31737683 7376555 1145636 11338
+final 6
+Input core 52524 005010021032100113124142202214233241301323334340411422430453544 arrays 3
+Input core 52642 005010021032102113124140201214233242300323334341411422430453544 arrays 3
+1 omissions [1, 1, 1] singleton options per required anchor [0, 2, 0, 0, 1, 0, 1, 1, 0, 1, 0, 2, 0, 0, 1]
+2 omissions [1, 1, 1] singleton options per required anchor [0, 0, 2, 0, 1, 0, 1, 1, 0, 1, 0, 0, 2, 0, 1]
+3 omissions [1, 1, 1] singleton options per required anchor [0, 2, 0, 0, 1, 0, 1, 1, 0, 1, 0, 2, 0, 0, 1]
+4 omissions [1, 1, 1] singleton options per required anchor [0, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0, 1]
+5 omissions [1, 1, 1] singleton options per required anchor [0, 2, 1, 0, 1, 0, 2, 1, 0, 1, 0, 2, 1, 0, 1]
+6 omissions [1, 1, 1] singleton options per required anchor [0, 1, 2, 0, 1, 0, 1, 2, 0, 1, 0, 1, 2, 0, 1]
+No partner in group 3. Required points 10 and 26 already meet on plain row 12
+No partner in group 3. Required points 16 and 26 already meet on plain row 4
+No partner in group 3. Required points 10 and 26 already meet on plain row 8
+No partner in group 3. Required points 16 and 28 already meet on plain row 8
+No partner in group 3. Required points 10 and 28 already meet on plain row 12
+No partner in group 3. Required points 16 and 28 already meet on plain row 4
+layouts 259649 on 31558 cores
+layouts by number of three-anchor groups 0 66972 139651 50122 2866 38
+partial 259649 488503 1143953 2077401 1439015 230332 6682 6
+work 2113606 7078087 19557150 19628958 6231741 1145575 11227
+final 6
+Input core 48991 020031042053115121132140200211233244301312324343402410423434504 arrays 3
+Input core 48998 020031042053115121132140200211234243301312323344402410424433504 arrays 3
+1 omissions [1, 1, 1] singleton options per required anchor [0, 0, 2, 0, 1, 0, 0, 2, 0, 1, 0, 0, 1, 1, 1]
+2 omissions [1, 1, 1] singleton options per required anchor [0, 0, 0, 2, 1, 0, 0, 0, 2, 1, 0, 0, 1, 1, 1]
+3 omissions [1, 1, 1] singleton options per required anchor [0, 0, 2, 0, 1, 0, 0, 2, 0, 1, 0, 0, 1, 1, 1]
+4 omissions [1, 1, 1] singleton options per required anchor [0, 0, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0, 1, 2, 1]
+5 omissions [1, 1, 1] singleton options per required anchor [0, 0, 2, 1, 1, 0, 0, 2, 1, 1, 0, 0, 2, 1, 1]
+6 omissions [1, 1, 1] singleton options per required anchor [0, 0, 1, 2, 1, 0, 0, 1, 2, 1, 0, 0, 1, 2, 1]
+005010021032100113124142202214233241301323334340411422430453544 3
+005010021032102113124140201214233242300323334341411422430453544 3
+Patterns 52666
+With groupings 31558
+Groupings 259649
+Plain arrays 6
+detail: OK
+The two searches give the same six arrays up to relabeling.
+020031042053115121132140200211233244301312324343402410423434504 3
+020031042053115121132140200211234243301312323344402410424433504 3
+Patterns 52666
+With groupings 31558
+Groupings 259649
+Plain arrays 6
+The two searches give the same six arrays up to relabeling.
+Synthetic positive and negative tests passed.
+Fast filter
+instances 6
+failed_anchor_filter 6
+empty_slot 0
+failed_exact_cover 0
+search_nodes 0
+extendible 0
+Exact search without the fast filter
+instances 6
+failed_anchor_filter 0
+empty_slot 6
+failed_exact_cover 0
+search_nodes 0
+extendible 0
+Independent Cartesian product check
+instances 6
+active anchors 90
+candidate counts by anchor [(0, 42), (1, 33), (2, 15)]
+impossible anchor counts by instance [(6, 3), (8, 3)]
+45 lines use 945 distinct pairs. Point 45 unused: True
+A 81 rejected
+Candidate lines and frequencies [(0, 26), (3, 16), (6, 8), (9, 21), (12, 5), (18, 2), (27, 1), (36, 2)]
+Fewest deficient points in any arrangement 2
+B 6 rejected
+Candidate lines and frequencies [(12, 3), (15, 3)]
+Fewest deficient points in any arrangement 23
+All candidate lists, computational checks and expected counts agree.

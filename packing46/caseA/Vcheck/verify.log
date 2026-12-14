@@ -1,0 +1,6 @@
+Number of distinct plain witnesses 81
+Rows checked 1620
+Distribution of possible six-sets among witnesses [(0, 26), (1, 16), (2, 8), (3, 21), (4, 5), (6, 2), (9, 1), (12, 2)]
+Largest count for each omitted group [1, 3, 3, 3, 3, 3, 3]
+Largest combined count omitting an H group 6
+Largest combined count omitting a V group 9

@@ -1,0 +1,7 @@
+projection 00: 1 classes from 24 labelings
+projection 01: 2 classes from 360 labelings
+projection 11: 3 classes from 4320 labelings
+000 raw=9408 weighted=5419008 classes=123
+001 raw=93888 weighted=270397440 classes=2059
+011 raw=506736 weighted=10914048000 classes=16248
+111 raw=1971856 weighted=348496819200 classes=34236

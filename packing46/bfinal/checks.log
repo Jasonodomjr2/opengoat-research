@@ -1,0 +1,20 @@
+Synthetic positive and negative tests passed.
+Fast filter
+instances 6
+failed_anchor_filter 6
+empty_slot 0
+failed_exact_cover 0
+search_nodes 0
+extendible 0
+Exact search without the fast filter
+instances 6
+failed_anchor_filter 0
+empty_slot 6
+failed_exact_cover 0
+search_nodes 0
+extendible 0
+Independent Cartesian product check
+instances 6
+active anchors 90
+candidate counts by anchor [(0, 42), (1, 33), (2, 15)]
+impossible anchor counts by instance [(6, 3), (8, 3)]

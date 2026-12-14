@@ -1,0 +1,33 @@
+Labelled support graphs 8520, representatives 8
+Support 257800031 orbit 600 colored Z full 9408 Z one blank 93888
+Support 257800062 orbit 600 colored Z full 31296 Z one blank 255552
+Support 257800188 orbit 1200 colored Z full 31296 Z one blank 251184
+Support 1331541854 orbit 600 colored Z full 31296 Z one blank 255552
+Support 1331541918 orbit 1200 colored Z full 31296 Z one blank 251184
+Support 1331541948 orbit 2400 colored Z full 105456 Z one blank 674016
+Support 1331554233 orbit 1800 colored Z full 105248 Z one blank 673072
+Support 34617538398 orbit 120 colored Z full 101760 Z one blank 624768
+Orbits 52666
+Blanks 0 labelled 677376000 orbits 123
+Blanks 1 labelled 20279808000 orbits 2059
+Blanks 2 labelled 163710720000 orbits 16248
+Blanks 3 labelled 348496819200 orbits 34236
+Rows missing 1,2,3 anchors 0 0 0 orbits 123
+Rows missing 1,2,3 anchors 0 0 1 orbits 40
+Rows missing 1,2,3 anchors 0 1 0 orbits 527
+Rows missing 1,2,3 anchors 1 0 0 orbits 2059
+Rows missing 1,2,3 anchors 1 1 0 orbits 2641
+Rows missing 1,2,3 anchors 2 0 0 orbits 15721
+Rows missing 1,2,3 anchors 3 0 0 orbits 31555
+Stabilizer 1 orbits 50319
+Stabilizer 2 orbits 2095
+Stabilizer 3 orbits 77
+Stabilizer 4 orbits 67
+Stabilizer 6 orbits 67
+Stabilizer 8 orbits 21
+Stabilizer 9 orbits 1
+Stabilizer 12 orbits 10
+Stabilizer 18 orbits 5
+Stabilizer 24 orbits 2
+Stabilizer 36 orbits 1
+Stabilizer 40 orbits 1
