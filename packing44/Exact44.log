@@ -1,0 +1,32 @@
+CSV matches the Lean witness. 38 blocks, 798 distinct point pairs.
+703 block pairs. 672 at distance 12 and 31 at distance 14.
+All 373 Lean source hashes match the 43-point audit.
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling Exact43 d3302436fdcb1ab974fc7807e979587541ba7652bcb24c7dd075ab1626e50987
+Packing43.A43 : IsGreatest {m | Packing43.Binary.HasCode 43 12 7 m} 32
+Packing43.exact32 : Packing43.HasBlocks 32 ∧ ¬Packing43.HasBlocks 33 ∧ Packing43.Bound 32 ∧ ¬Packing43.Bound 31
+Packing43.maximum : IsGreatest {m | Packing43.HasBlocks m} 32
+Packing43.packing43_le32 (B : Fin 33 → Finset (Fin 43)) :
+  (∀ (i : Fin 33), (B i).card = 7) → (∀ (i j : Fin 33), i ≠ j → {t ∈ B i | t ∈ B j}.card ≤ 1) → False
+'Packing43.exists32' depends on axioms: [propext, Quot.sound]
+'Packing43.Sparse.noPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.Mixed.noMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.packing43_le32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.exact32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing43.A43' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Exact43
+Compiling Witness44 9b8f8eb36a7fbb024064aedc1b90fd72673153a61ee20dc39061e724e919d237
+'Packing44.exists38' depends on axioms: [propext, Quot.sound]
+replaying Witness44
+Compiling Exact44 87d63779b9b586d319e25d6957a71cd10596d6b603d227715beb17550b39df59
+Packing44.maximum : IsGreatest {k | Packing44.HasBlocks 44 k} 38
+Packing44.A44 : IsGreatest {k | Packing43.Binary.HasCode 44 12 7 k} 38
+'Packing44.exists38' depends on axioms: [propext, Quot.sound]
+'Packing44.point_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing44.packing44_le38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing44.no39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing44.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing44.A44' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Exact44
+PASS: A(44,12,7) = 38. All three modules compiled and passed kernel replay.
