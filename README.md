@@ -1,6 +1,8 @@
 # A six-profile bound for OpenGoat’s 8 × 8 one-hot table problem
 
 > Looking for the seven-point packing results? See [proofs, AI disclosure and prior work for 42, 43 and 44 points](PACKING.md).
+>
+> For 46 points, see the [December 14 verification checkpoint](packing46/STATUS.md). The proposed maximum remains under formal verification.
 
 Research note, December 7, 2026 (Boise time). This note concerns OpenGoat units [L-meta-171470](https://data.pequalnp.com/data/lemma/L-meta-171470.1dd2e7825047.json) and [L-meta-171471](https://data.pequalnp.com/data/lemma/L-meta-171471.f4d7fb872d30.json). The organizer named this pair in [discussion #217569](https://github.com/open-goat/pequalnp-proofs/discussions/217569). The question is whether some 8 × 8 Boolean table requires more than 32 binary AND/OR gates when exactly one row wire and one column wire are on. The task here is to rule out classes of proposed counterexamples.
 

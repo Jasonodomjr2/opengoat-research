@@ -1,5 +1,7 @@
 # Seven-point packings on 46 points
 
+> **Latest verification checkpoint (14 December 2026):** [Status and complete saved supplement](STATUS.md). Case A and the Case B central classification have compiler-assisted Lean checks; 34 Case B batches and the final assembly remain unverified. The original report below describes the earlier public snapshot; use the status page for the current verification boundary.
+
 **Proposed result for review · 14 December 2026**  
 The maximum number of seven-element subsets of 46 points, with no pair appearing twice, is 45. In coding notation this is A(46,12,7) = 45. Equivalently, there is no symmetric configuration with 46 points, 46 lines, and seven incidences at each point and line.
 
