@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling CutInequality
+'Packing46.Cut.cut_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packing46.Cut.cut_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CutInequality
+Compiling ConfigCut
+'Packing46.Cut.config_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ConfigCut
+Compiling MinStar
+'Packing46.Cut.minimum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MinStar
+All three proof modules compiled and passed kernel replay.
