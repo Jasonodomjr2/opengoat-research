@@ -1,0 +1,3 @@
+'Rectangle44.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rectangle44.small_q' depends on axioms: [propext, Quot.sound]
+'Rectangle44.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

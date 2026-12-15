@@ -3,6 +3,8 @@
 > Looking for the seven-point packing results? See [proofs, AI disclosure and prior work for 42, 43 and 44 points](PACKING.md).
 >
 > For 46 points, see the [December 14 verification checkpoint](packing46/STATUS.md). The proposed maximum remains under formal verification.
+>
+> For the 44 × 44 Zarankiewicz problem, see the [proof for review](grid44/Grid44.pdf), [verification files](grid44/) and [downloadable archive](grid44/Grid44-Checks.zip). The proposed maximum is **302 marks**. The proof uses the 43-point packing theorem and includes partial Lean checks.
 
 Research note, December 7, 2026 (Boise time). This note concerns OpenGoat units [L-meta-171470](https://data.pequalnp.com/data/lemma/L-meta-171470.1dd2e7825047.json) and [L-meta-171471](https://data.pequalnp.com/data/lemma/L-meta-171471.f4d7fb872d30.json). The organizer named this pair in [discussion #217569](https://github.com/open-goat/pequalnp-proofs/discussions/217569). The question is whether some 8 × 8 Boolean table requires more than 32 binary AND/OR gates when exactly one row wire and one column wire are on. The task here is to rule out classes of proposed counterexamples.
 

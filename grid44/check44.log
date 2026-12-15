@@ -1,0 +1,6 @@
+PASS 302 ones, 946 row pairs and 946 column pairs checked.
+PASS inequality 1 minimum slacks [0, 1, 0, 9, 28, 57, 96]
+PASS inequality 2 minimum slacks [0, 2, 0, 6, 24, 54, 96]
+PASS inequality 3 minimum slacks [0, 1, 0, 9, 32, 69, 120]
+PASS surviving (h,E,F,q) before symmetry [(7, 7, 7, 4)]
+PASS final obstruction 30 < 35
