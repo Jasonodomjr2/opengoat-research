@@ -1,0 +1,7 @@
+Packing46.Review.maximum_packing :
+  IsGreatest {m | ∃ S, S.card = m ∧ (∀ B ∈ S, B.card = 7) ∧ ∀ B ∈ S, ∀ C ∈ S, B ≠ C → (B ∩ C).card ≤ 1} 45
+'Packing46.Review.maximum_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packing46.KernelContinuation.maximum_46_kernel : IsGreatest {n | Packing46.HasBlocks 46 n} 45
+'Packing46.KernelContinuation.maximum_46_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Packing46.HasBlocks : ℕ → ℕ → Prop :=
+fun n m => ∃ B, (∀ (i : Fin m), (B i).card = 7) ∧ ∀ (i j : Fin m), i ≠ j → (B i ∩ B j).card ≤ 1

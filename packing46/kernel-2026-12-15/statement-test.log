@@ -1,0 +1,13 @@
+Signed-off sources matched 1987
+Fresh compilation and replay of Base46 passed
+Fresh compilation and replay of Bounds46 passed
+Fresh compilation and replay of Family46 passed
+Fresh compilation and replay of Kernel46 passed
+Fresh compilation and replay of Maximum46 passed
+Fresh compilation and replay of CheckPublicClaim passed
+StatementAudit.exact_answer :
+  (∃ S, StatementAudit.admissible S ∧ #S = 45) ∧ ∀ (S : Finset (Finset (Fin 46))), StatementAudit.admissible S → #S ≤ 45
+StatementAudit.no_46 : ¬∃ S, StatementAudit.admissible S ∧ #S = 46
+'StatementAudit.exact_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.no_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+

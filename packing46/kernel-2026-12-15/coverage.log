@@ -1,0 +1,6 @@
+Tue Dec 15 00:00:16 MST 2026
+A 2169 21601 363 ranges
+G 1552 52666 964 ranges
+A completed windows 363 of 363 contiguous end 21601 distinct entries including the starting proof 21601 of 21601
+G completed windows 964 of 964 contiguous end 52666 distinct entries including the starting proof 52666 of 52666
+Saved records checked. A combined proof requires a separate Lean run.

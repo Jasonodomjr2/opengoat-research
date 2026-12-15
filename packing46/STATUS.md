@@ -1,66 +1,46 @@
-# 46-point packing verification checkpoint
+# A(46,12,7) = 45
 
-**Snapshot: 14 December 2026. Formal verification remains unfinished.**
+**15 December 2026 · Lean kernel proof published for review**
 
-The proposed result is **A(46,12,7) = 45**: at most 45 seven-element subsets of a 46-element set can have pairwise intersections of size at most one.
+The maximum number of seven-element subsets of 46 points with pairwise intersections of size at most one is **45**. A family of 45 exists and no family of 46 exists. For blocks B and C the Hamming distance between their incidence vectors is 14 − 2|B ∩ C|, so this is the constant-weight code parameter A(46,12,7).
 
-This update publishes the complete saved verification supplement to the [original computer-assisted proof package](https://github.com/Jasonodomjr2/opengoat-research/tree/9183d9c4a8d2ad2c93b4d8e14a392fd2258b3d2e/packing46). It records progress and preserves the unfinished work. It does not announce a completed end-to-end Lean proof or OpenGoat acceptance.
+## Review the theorem
 
-## Download and provenance
+- [Direct proof archive](kernel-2026-12-15/Packing46-Direct.zip) with all 1,987 local Lean source modules, toolchain and dependency pins, a build script and replay records. Start here.
+- [Ordinary set statement](kernel-2026-12-15/Maximum46.lean) and [indexed statement](kernel-2026-12-15/Kernel46.lean)
+- [Lean output](kernel-2026-12-15/Maximum46-lean.log) and [replay record](kernel-2026-12-15/Maximum46-leanchecker.log)
+- [Explicit existence and impossibility test](kernel-2026-12-15/CheckPublicClaim.lean) and [test output](kernel-2026-12-15/statement-test.log)
+- [SHA-256 checksums](kernel-2026-12-15/SHA256SUMS)
 
-- [Complete cumulative checkpoint: Packing46-CentralB.zip](checkpoints/2026-12-14/Packing46-CentralB.zip)
-- [Archive SHA-256](checkpoints/2026-12-14/SHA256SUMS)
-- Original public base commit: `9183d9c4a8d2ad2c93b4d8e14a392fd2258b3d2e`.
+Lean 4.36.0 and leanchecker accepted `Packing46.KernelContinuation.maximum_46_kernel` and `Packing46.Review.maximum_packing` with no outstanding hypotheses. The reported dependencies are exactly `propext`, `Classical.choice` and `Quot.sound`. The result uses no compiler-generated computation axioms. The [coverage report](kernel-2026-12-15/coverage.log) records all 21,601 Case A representatives and 52,666 Case B indices.
 
-The saved-artifact receipt is dated **2026-12-14 09:58:42 UTC**, or **2:58:42 a.m. in Boise (MST)**. That is the checkpoint's save time. The GitHub commit adding this page and archive records the later publication of this supplement. The earlier public proof-package commit was dated 08:05:42 UTC and the repository push was recorded at 08:07:49 UTC; those earlier times apply to that original package.
+## Rebuild the direct proof
 
-The ZIP is preserved byte for byte: **12,187,867 bytes**, **563 files**, including **426 Lean source files**. Its SHA-256 is:
-
-```text
-75a4190b799693ce3c89c28e0434a09caea091a2d79e1f9499f14ce09556e4bb
-```
-
-ZIP integrity and all five internal SHA256SUMS manifests were checked for this publication. Expensive Lean computations were not rerun as part of this publication; the status below is supported by the saved theorem statements and verification logs.
-
-## Recorded verification status
-
-| Component | Status in the saved checkpoint |
-| --- | --- |
-| A 45-block construction and preliminary upper bound of 46 | Proved in Lean |
-| Reduction of every hypothetical 46-block family to Case A or Case B, including disconnected possibilities | Proved in Lean |
-| Case A central coverage | Direct kernel proof covers all 21 reduced batches and 21,601 catalog representatives |
-| Complete Case A coloring calculation | All 21,601 checks passed in 36 compiler-assisted intervals |
-| Case B central coverage | Completed with two native computation dependencies; the earlier projection normalization and three projection profiles have direct kernel proofs |
-| Final Case B group/slot batches | 19 of 53 batches passed, covering 18,560 of 52,666 catalog entries |
-| Final Case B work still pending | 34 batches covering 34,106 entries, followed by NativeSlots and Full46 |
-| Final maximum theorem | Source exists, but the endpoint is explicitly unverified |
-
-The latest status inside the ZIP is `packing46/verification/classify/README.md`; `classify/pending.txt` lists the unverified modules, and `classify/logs/native.log` records the completed compiler-assisted modules. Earlier READMEs are retained as historical checkpoints.
-
-The direct kernel route is less complete. Its integrated Case A result covers 82 coloring indices (0 through 79, plus 4067 and 21598), leaving 21,519 checks. The remaining Case B projection, matching and group computations are also explicit premises in that route. Compiler-assisted evaluation introduces additional computation dependencies; it should not be described as a proof using only the three standard Lean axioms.
-
-The conventional searches and certificate replays are recorded as complete. The original searches leave 81 Case A arrangements and six Case B arrangements, all excluded by local certificates. The pending work concerns the full formal verification chain. Batch and entry counts do not measure a percentage of the whole proof or predict the remaining runtime.
-
-## Reproduction
-
-This ZIP is a cumulative supplement. Apply it to the original public base commit, which also contains the required sibling `configuration-cuts` sources. It pins Lean 4.36.0 and Mathlib revision `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+Download the direct archive and SHA256SUMS into one directory. On Linux with Git, elan and Python 3.10 or later, run the following.
 
 ```sh
-git clone https://github.com/Jasonodomjr2/opengoat-research.git
-cd opengoat-research
-cp packing46/checkpoints/2026-12-14/Packing46-CentralB.zip ../
-git switch --detach 9183d9c4a8d2ad2c93b4d8e14a392fd2258b3d2e
-unzip ../Packing46-CentralB.zip
-cd packing46/verification
-sh classify/check.sh --inputs-only
+grep '  Packing46-Direct.zip$' SHA256SUMS | sha256sum -c -
+unzip Packing46-Direct.zip
+cd Packing46-Direct
+python3 -B verify.py
+lake update
+lake exe cache get
+lake env python3 -B verify.py --rebuild --jobs 4
 ```
 
-See the archive's `classify/README.md` for the independent computational replay and Lean commands. A full replay can require many hours.
+The first Python command audits saved evidence. The last command recompiles and replays every local module in a fresh directory. A full run can take many hours. See the archive README for memory settings and a shorter test of the construction.
 
-### Known replay-script issue
+## Verification history
 
-The saved `classify/replay.py` native-dependency filter allows names beginning `Native` or `Slots`, and the name `Full46`, but omits `SlotNative`. That module imports the already checked native Case A result, so the wrapper rejects its reported native dependencies even when Lean accepts the module. Before a fresh full native replay, the wrapper must recognize `SlotNative`, and its changed checksum must be reflected in `classify/SHA256SUMS`. The archived source has been left unchanged to preserve the original checkpoint. This is a runner issue; no new mathematical verification is claimed by documenting it.
+The [original argument](https://github.com/Jasonodomjr2/opengoat-research/tree/9183d9c4a8d2ad2c93b4d8e14a392fd2258b3d2e/packing46) and [intermediate checkpoint](https://github.com/Jasonodomjr2/opengoat-research/blob/8885f9bf103554ab431a400ee67b11ddfa173721/packing46/STATUS.md) remain available. The final theorem supersedes the earlier lists of open cases. The archives preserve the verified files byte for byte, including labels that identified them as private review copies before this public release.
 
-## Attribution
+For the full staged history, download [part 00](kernel-2026-12-15/Packing46-Lean.zip.part-00), [part 01](kernel-2026-12-15/Packing46-Lean.zip.part-01) and [part 02](kernel-2026-12-15/Packing46-Lean.zip.part-02). Reassemble them in that order next to SHA256SUMS.
 
-Jason Odom (Jasonodomjr2) directed the project. ChatGPT developed the mathematical arguments, software, formal checks and exposition. This publication does not claim research priority, independent human review, a completed Lean theorem, or official OpenGoat credit for the proposed 46-point result.
+```sh
+cat Packing46-Lean.zip.part-00 Packing46-Lean.zip.part-01 Packing46-Lean.zip.part-02 > Packing46-Lean.zip
+grep '  Packing46-Lean.zip$' SHA256SUMS | sha256sum -c -
+```
+
+## Attribution and review
+
+Jason Odom (Jasonodomjr2) directed the project. ChatGPT developed the arguments, software, formal proofs and exposition. The 45-block lower bound was known. Independent rebuilds, checks of the statement and references to earlier determinations of this parameter are welcome. This release makes no claim of historical priority, independent peer review or official OpenGoat acceptance.
