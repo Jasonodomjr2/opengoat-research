@@ -2,6 +2,8 @@
 
 > Looking for the seven-point packing results? See [proofs, AI disclosure and prior work for 42, 43 and 44 points](PACKING.md).
 >
+> For 41 points, see the [Lean proof of A(41,12,7) = 26](packing41/README.md), [mathematical argument](packing41/PROOF.md) and [proof archive](packing41/Packing41-Lean.zip).
+>
 > For 46 points, see the [completed Lean kernel proof of A(46,12,7) = 45](packing46/STATUS.md) and [direct proof archive](packing46/kernel-2026-12-15/Packing46-Direct.zip).
 >
 > For the 44 × 44 Zarankiewicz problem, see the [proof for review](grid44/Grid44.pdf), [verification files](grid44/) and [downloadable archive](grid44/Grid44-Checks.zip). The proposed maximum is **302 marks**. The proof uses the 43-point packing theorem and includes partial Lean checks.
